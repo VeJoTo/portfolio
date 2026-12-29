@@ -774,6 +774,21 @@
   /* the envelope itself becomes the red paper envelope from the reference */
   .env-back { background:#b8332c !important; } .env-front { background:#d63f36 !important; } .env-flap { background:#c4392f !important; }
   .env-seal { background: radial-gradient(circle at 40% 35%, #f3e6d0, #d9c49c 70%) !important; color:#8a2a24 !important; }
+
+  /* ---- closed book: name and "Work with me" sit beside the book instead of above it ---- */
+  .side-id { display:none; }
+  @media (min-width:1100px){
+    body.is-closed .who .name, body.is-closed .who .cta { opacity:0; pointer-events:none; }
+    .who .name, .who .cta { transition: opacity 220ms ease; }
+    body.is-closed .side-id { display:flex; }
+    .side-id { position:absolute; right:calc(100% + 56px); top:0; flex-direction:column; align-items:flex-end; gap:6px; text-align:right; white-space:nowrap;
+      background:rgba(250,246,238,.9); padding:18px 22px 20px; border-radius:12px; box-shadow:0 4px 16px rgba(43,35,32,.14); backdrop-filter:blur(4px); }
+    .side-name { font-family:"Instrument Serif", serif; font-size:40px; line-height:1; letter-spacing:-.02em; color:var(--ink); text-decoration:none; }
+    .side-role { font-family:"Instrument Serif", serif; font-size:17px; color:var(--muted); }
+    .side-cta { margin-top:14px; display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:999px; background:var(--ink); color:var(--pearl); text-decoration:none; font-family:"DM Mono", monospace; font-size:14px; letter-spacing:.04em; transition: transform 160ms var(--ease); }
+    .side-cta:hover, .side-cta:focus-visible { transform:translateY(-2px); }
+    .closed.is-opening .side-id { opacity:0; transition: opacity 120ms; }
+  }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
@@ -796,6 +811,11 @@
 
   <div class="desk">
     <section class="closed hidden" id="closed" aria-label="Notebook cover">
+      <div class="side-id">
+        <a class="side-name" href="#cover">Vera Tornes</a>
+        <span class="side-role">UX design portfolio</span>
+        <a class="side-cta" href="#contact">Work with me</a>
+      </div>
       <div class="backboard" aria-hidden="true"></div>
       <div class="pages" aria-hidden="true"></div>
       <span class="ribbon2" aria-hidden="true"></span>
