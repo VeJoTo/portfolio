@@ -677,6 +677,8 @@
   /* paper must stay warm cream: the grain only tints, it never darkens. Warm tan specks at low strength, no grey shadow */
   #flip .page::before, .padpage::before, .idc::before, .bcard::before, .flyer::before { opacity:.28 !important; mix-blend-mode:normal !important; filter: sepia(.6) saturate(1.4) hue-rotate(-10deg); }
   #flip .page { box-shadow: inset 0 0 30px rgba(196,160,110,.10) !important; }
+  .tabs { transition: opacity 220ms ease; }
+  body.is-closed .tabs { opacity:0; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
@@ -955,8 +957,8 @@ function showClosed(){ setTimeout(slapStickers, 250);
   requestAnimationFrame(alignClosed);
 }
 function openTo(k){
-  document.body.classList.remove('is-closed');
-  const reveal = () => { closedEl.classList.remove('is-opening'); closedEl.classList.add('hidden'); bookEl.classList.remove('hidden');
+  // the tab row stays hidden until the book is actually open, then fades in
+  const reveal = () => { document.body.classList.remove('is-closed'); closedEl.classList.remove('is-opening'); closedEl.classList.add('hidden'); bookEl.classList.remove('hidden');
     if (!book && !pad) initBook(k); else if (pad) padGo(k); else { book.turnToPage(order.indexOf(k) * 2); markTab(k); }
     spread.focus({ preventScroll:true }); };
   if (reduce()) { reveal(); return; }
