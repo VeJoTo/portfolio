@@ -1009,6 +1009,10 @@
   .click-star { position:fixed; width:30px; height:30px; margin:-15px 0 0 -15px; pointer-events:none; z-index:9999;
     animation: clickSpin 520ms cubic-bezier(.22,1,.36,1) forwards; }
   @keyframes clickSpin { 0% { transform:scale(.4) rotate(0deg); opacity:1; } 70% { opacity:1; } 100% { transform:scale(1.25) rotate(360deg); opacity:0; } }
+
+  /* cover buttons: exactly the card's width, two equal halves, aligned to the card edges */
+  .sb-actions.one { padding:0 !important; gap:12px !important; justify-content:stretch !important; }
+  .sb-actions.one .ticket, .sb-actions.one .ticket.primary { flex:1 1 0 !important; min-width:0; padding:14px 10px !important; justify-content:center !important; text-align:center; white-space:nowrap; transform:none !important; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
