@@ -197,3 +197,5 @@ Built up from Vera's references (brand guideline, notebook, tear-off flyer, type
 - Tear-off strips no longer swing out over the page edge, and nothing moves while a page is turning.
 
 - UX review and full content inventory: `docs/superpowers/specs/2026-12-29-ux-review-and-content.md`.
+
+- **Cursor:** the red felt star from the 2027 badge. Clickable things get a bigger, tilted star, text fields keep the text caret, and touch screens are unaffected.
