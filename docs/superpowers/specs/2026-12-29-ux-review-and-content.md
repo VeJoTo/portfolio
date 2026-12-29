@@ -12,7 +12,7 @@ Ordered by impact on the two goals, "see my work" and "work with me".
 2. **Placeholder content is visible.** The two client quotes show "[A short quote … To be supplied.]". The results on the project cards (+38% sales, −50% tickets, 5 of 5 testers) were written as examples and must be replaced with real, sourced numbers or removed.
 3. **The contact form doesn't send.** It needs:
    - a backend (Codehooks + Resend)
-   - a loading state on "Send letter"
+   - a loading state on "Send mail"
    - a clear error message with a retry option
    - spam protection (a honeypot field, plus a rate limit)
    - a short privacy line saying what happens to the message (GDPR)
