@@ -654,6 +654,9 @@
   .sb-actions .ticket:hover, .sb-actions .ticket:focus-visible { transform:translateY(-3px) !important; }
   /* stamp sits on the photo's bottom-left corner, off the text */
   .stamp { left:-30px !important; top:auto !important; bottom:-22px !important; }
+  /* the side tabs leave the moment the cover starts to open, so no menu floats beside the opening book */
+  .closed .sidetabs { transition: opacity 120ms ease, transform 160ms var(--ease); }
+  .closed.is-opening .sidetabs { opacity:0; transform:translateX(-12px); pointer-events:none; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
@@ -925,7 +928,7 @@ function initBook(k){
 const closedEl = document.getElementById('closed'), bookEl = document.getElementById('book'), front = document.getElementById('front');
 function showClosed(){ setTimeout(slapStickers, 250);
 
-  cur = 'cover'; front.classList.remove('opening');
+  cur = 'cover'; front.classList.remove('opening'); closedEl.classList.remove('is-opening');
   closedEl.classList.remove('hidden'); bookEl.classList.add('hidden'); document.body.classList.add('is-closed');
   [...tabs.children].forEach(t => t.removeAttribute('aria-current'));
   document.title = 'Vera Tornes · UX Design Portfolio';
@@ -933,11 +936,11 @@ function showClosed(){ setTimeout(slapStickers, 250);
 }
 function openTo(k){
   document.body.classList.remove('is-closed');
-  const reveal = () => { closedEl.classList.add('hidden'); bookEl.classList.remove('hidden');
+  const reveal = () => { closedEl.classList.remove('is-opening'); closedEl.classList.add('hidden'); bookEl.classList.remove('hidden');
     if (!book && !pad) initBook(k); else if (pad) padGo(k); else { book.turnToPage(order.indexOf(k) * 2); markTab(k); }
     spread.focus({ preventScroll:true }); };
   if (reduce()) { reveal(); return; }
-  front.classList.add('opening'); setTimeout(reveal, 420);
+  closedEl.classList.add('is-opening'); front.classList.add('opening'); setTimeout(reveal, 420);
 }
 function show(k){
   if (syncing) { syncing = false; return; }
