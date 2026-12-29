@@ -204,3 +204,11 @@ Built up from Vera's references (brand guideline, notebook, tear-off flyer, type
 - **Name:** 42px, no glow. Below 1440px wide it gets its own row above the book.
 - **Cover colour:** red only; the prototype colour picker is removed.
 - **Live prototype:** https://vejoto.github.io/portfolio/ (GitHub Pages, republished on every push).
+- **About CV (from Vera's LinkedIn profile PDF, 2026-12-29):**
+  - Experience: TinkerTank UX designer since June 2024; Guru Finans UX consultant Jun–Oct 2026 (Skien); everviz UX consultant Oct 2024–Aug 2026 (Bergen). Plantasjen and Konow are left out on purpose (not relevant).
+  - Education: HVL master in responsible innovation & entrepreneurship 2026–2028; University of Bergen bachelor in media & interaction design 2023–2026; Utrecht University exchange 2025–2026; SKAP Kreativ Folkehøyskole, creative media 2022–2023; Langhaugen, high school (dance) 2019–2022.
+  - LinkedIn: https://www.linkedin.com/in/vera-tornes-a713b6263
+- **Contact needs:** visitors can pick several. Options: Understand my users, A new design, UX redesign, Not sure yet.
+- **Type floor:** reading text 16px, small capital labels 13px, nothing smaller.
+- **Click feedback:** a red star spins out from the pointer on click (mouse only, skipped with Reduce Motion).
+- Cover ID card no longer has "Believes in".

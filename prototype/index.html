@@ -954,6 +954,61 @@
     .tabs .tab[aria-current="page"] { font-weight:700; box-shadow: inset 0 -4px 0 #2b2320 !important; }
     .tabs .tab:not([aria-current="page"]) { filter:saturate(.45) brightness(1.06) !important; }
   }
+
+  /* several picked needs wrap neatly on the Re: line */
+  .re { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
+  .re .tab-on-letter { transform:rotate(-1deg); }
+  .re .tab-on-letter:nth-of-type(2n) { transform:rotate(1.2deg); }
+
+  /* Re: line — tags wrap aligned after the label, with room before "From" */
+  .re { display:grid !important; grid-template-columns:auto 1fr; column-gap:12px; align-items:start; margin-bottom:22px !important; }
+  .re .lbl { padding-top:8px; }
+  .re .tags { display:flex; flex-wrap:wrap; gap:10px 12px; }
+  .re .none { padding-top:8px; }
+
+  /* stamp: up beside the photo's left edge */
+  .stamp { top:30% !important; bottom:auto !important; left:-50px !important; right:auto !important; }
+
+  /* ---- type floor: reading text 16px, small caps labels 13px, nothing smaller ---- */
+  .page p, .page li p, .svc-body p, .st-body > p, .bcard blockquote, .padsheet p { font-size:16px !important; line-height:1.6 !important; }
+  .tab { font-size:15px !important; }
+  .label, .badge, .lbl, .what, .help, .meta, .hero-obj .meta, .st-row span:first-child, .foot span, .foot .lbl { font-size:13px !important; }
+  .pr, .prow .pr, .cite, cite, .go.small { font-size:15px !important; }
+  .re .tab-on-letter { font-size:15px !important; }
+  /* cover */
+  .closed .front .mono, .idc-fields dt { font-size:13px !important; letter-spacing:.05em !important; }
+  .idc-fields dd:not(:has(h1)) { white-space:nowrap !important; font-size:16px !important; }
+  .sb-actions.one { padding-right:26px !important; gap:10px !important; }
+  .sidetab, .sidetabs a { font-size:13px !important; }
+  .closed .ticket { font-size:13px !important; letter-spacing:.06em !important; }
+  .sb-actions.one .ticket, .sb-actions.one .ticket.primary { padding:14px 16px !important; }
+
+  /* ---- About: photo beside "How I work", compact CV lists ---- */
+  .about-mid { display:grid; grid-template-columns:150px 1fr; gap:22px; align-items:start; margin:14px 0 18px; }
+  .about-mid .booth { width:150px !important; margin:6px 0 0 6px !important; padding:8px 8px 26px !important; }
+  .about-mid .booth img { height:165px !important; }
+  .about-mid .label { margin-top:4px; }
+  .cv { list-style:none; margin:6px 0 14px; padding:0; }
+  .cv-row { display:grid; grid-template-columns:96px 1fr; gap:14px; padding:8px 0; border-bottom:1px dashed rgba(43,35,32,.25); align-items:baseline; }
+  .cv-row:last-child { border-bottom:0; }
+  .cv .yr { font-family:"DM Mono", monospace; font-size:13px; color:#4a3f3a; letter-spacing:.02em; }
+  .cv-what { display:flex; flex-direction:column; gap:1px; }
+  .cv .org { font-family:"Instrument Serif", Georgia, serif; font-size:21px; line-height:1.15; color:var(--ink); }
+  .cv .role { font-family:"DM Mono", monospace; font-size:14px; line-height:1.4; color:#4a3f3a; }
+  @media (max-width:640px){ .about-mid { grid-template-columns:1fr; } .cv-row { grid-template-columns:82px 1fr; } }
+
+  /* compact CV rows so both pages fit */
+  .cv-row { padding:6px 0 !important; grid-template-columns:84px 1fr !important; gap:10px !important; }
+  .cv-what { flex-direction:column !important; }
+  .about-links { margin-top:18px !important; padding-top:0 !important; border-top:0 !important; }
+  .cv .org { font-size:19px !important; }
+  .cv .role { font-size:14px !important; }
+  .page .work-at p { margin-bottom:6px; }
+
+  /* click: a red star spins out from the pointer */
+  .click-star { position:fixed; width:30px; height:30px; margin:-15px 0 0 -15px; pointer-events:none; z-index:9999;
+    animation: clickSpin 520ms cubic-bezier(.22,1,.36,1) forwards; }
+  @keyframes clickSpin { 0% { transform:scale(.4) rotate(0deg); opacity:1; } 70% { opacity:1; } 100% { transform:scale(1.25) rotate(360deg); opacity:0; } }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
@@ -1005,7 +1060,6 @@
           <dl class="idc-fields">
             <div><dt class="mono">Name:</dt><dd><h1 class="hand big">Vera Tornes</h1></dd></div>
             <div><dt class="mono">Specialty:</dt><dd class="hand">insight, UI &amp; UX fixes</dd></div>
-            <div><dt class="mono">Believes in:</dt><dd class="hand">users over guesses</dd></div>
             <div><dt class="mono">Works at:</dt><dd class="hand">TinkerTank</dd></div>
             <div><dt class="mono">Worked with:</dt><dd class="hand">Everviz, Guru Finans</dd></div>
           </dl>
@@ -1031,6 +1085,19 @@
   </div>
 
 <script>
+// click feedback: the star cursor spins at the click point (fine pointers only, not with Reduce Motion)
+(() => {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const svg = '<svg viewBox="0 0 100 100" width="30" height="30"><path d="M50 4l13.6 29.4 32 3.6-23.8 21.8 6.6 31.6L50 74.2 21.6 90.4l6.6-31.6L4.4 37l32-3.6z" fill="#a8352a" stroke="#efe5d3" stroke-width="6" stroke-linejoin="round"/><path d="M50 16l10 21.6 23.4 2.7-17.5 16 4.8 23.2L50 67.6 29.3 79.5l4.8-23.2-17.5-16 23.4-2.7z" fill="none" stroke="#efe5d3" stroke-width="3.5" stroke-dasharray="7 5" stroke-linejoin="round"/></svg>';
+  document.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (e.target.closest('input, textarea')) return;
+    const st = document.createElement('div'); st.className = 'click-star'; st.innerHTML = svg;
+    st.style.left = e.clientX + 'px'; st.style.top = e.clientY + 'px';
+    document.body.appendChild(st); setTimeout(() => st.remove(), 560);
+  }, { passive:true });
+})();
+
 // place the identity panel to the left of whichever book is showing; if there isn't room, use the top bar instead
 function placeSide(){
   const el = document.getElementById('sideId'); if (!el) return;
@@ -1134,20 +1201,36 @@ const S = {
   about: { color:'var(--mist)', label:'About', left:`
       <h1>Who you'd be working with.</h1>
       <p>Adaptive, creative and responsible. I start by listening, because the real problem is rarely the one on the brief.</p>
-      <figure class="booth">
-        <img src="vera.png" alt="Vera Tornes, smiling, in a green scarf" style="object-position:50% 20%"></figure>`,
+      <div class="about-mid">
+        <figure class="booth">
+          <img src="vera.png" alt="Vera Tornes, smiling, in a green scarf" style="object-position:50% 20%"></figure>
+        <div>
+          <div class="label">How I work</div>
+          <p>You get a clear plan up front, a short update every week, and designs you can test before anything gets built.</p>
+        </div>
+      </div>
+      <div class="label">Experience</div>
+      <ol class="cv">
+        <li class="cv-row"><span class="yr">2026</span><span class="cv-what"><span class="org">Guru Finans</span><span class="role">UX consultant · Skien</span></span></li>
+        <li class="cv-row"><span class="yr">2024–2026</span><span class="cv-what"><span class="org">everviz</span><span class="role">UX consultant · Bergen</span></span></li>
+      </ol>
+      <p class="next about-links" style="display:flex;gap:24px;flex-wrap:wrap"><a class="go" href="https://www.linkedin.com/in/vera-tornes-a713b6263" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11L11 5M6 5h5v5"/></svg></span></a><a class="go" href="#contact">Work with me <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`,
     right:`
       <div class="label">Currently</div>
       <div class="bcard work-at"><span class="clipped" aria-hidden="true"></span>
         <div class="logo">TinkerTank</div>
-        <div class="what">UX consultant · product studio in Bergen</div>
-        <p>A small studio that builds, designs and invests in simple products. I work on the design side: user research, interaction design and UI.</p>
+        <div class="what">UX designer · since 2024</div>
+        <p>A small product studio in Bergen. I do user research, interaction design and UI.</p>
         <a class="go" href="https://tinkertank.no/" target="_blank" rel="noopener">tinkertank.no<span class="visually-hidden"> (opens in a new tab)</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11L11 5M6 5h5v5"/></svg></span></a>
       </div>
-      <div class="label">How I work</div>
-      <p>You get a clear plan up front, a short update every week, and designs you can test before anything gets built.</p>
-      <p class="hand" style="font-size:30px;margin-top:8px">Vera Tornes</p>
-      <p class="next" style="display:flex;gap:24px;flex-wrap:wrap"><a class="go" href="#work">See my work <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="go" href="#contact">Work with me <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
+      <div class="label">Education</div>
+      <ol class="cv">
+        <li class="cv-row"><span class="yr">2026–2028</span><span class="cv-what"><span class="org">HVL</span><span class="role">Master, responsible innovation &amp; entrepreneurship</span></span></li>
+        <li class="cv-row"><span class="yr">2023–2026</span><span class="cv-what"><span class="org">University of Bergen</span><span class="role">Bachelor, media &amp; interaction design</span></span></li>
+        <li class="cv-row"><span class="yr">2025–2026</span><span class="cv-what"><span class="org">Utrecht University</span><span class="role">Exchange semester</span></span></li>
+        <li class="cv-row"><span class="yr">2022–2023</span><span class="cv-what"><span class="org">SKAP Kreativ Folkehøyskole</span><span class="role">Creative media</span></span></li>
+        <li class="cv-row"><span class="yr">2019–2022</span><span class="cv-what"><span class="org">Langhaugen</span><span class="role">High school, dance</span></span></li>
+      </ol>`},
   contact: { color:'var(--coral)', label:'Contact', left:`
       <div class="flyer" role="group" aria-labelledby="q">
         <span class="tape" style="left:42%; top:-11px; transform:rotate(2deg)" aria-hidden="true"></span>
@@ -1155,7 +1238,7 @@ const S = {
         <div class="strips">
           <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>Understand my users</span></button>
           <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>A new design</span></button>
-          <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>Fix what's broken</span></button>
+          <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>UX redesign</span></button>
           <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>Not sure yet</span></button>
         </div>
       </div>
@@ -1310,30 +1393,34 @@ window.addEventListener('hashchange', () => show(location.hash.slice(1)));
 show(location.hash.slice(1));
 
 function stage(b){ const open = b.getAttribute('aria-expanded') === 'true'; b.closest('.proc').querySelectorAll('.st-row').forEach(x => x.setAttribute('aria-expanded','false')); b.setAttribute('aria-expanded', String(!open)); }
+// tear-off strips: pick as many needs as you like; each lands on the letter as its own tab
+function pickedTags(){ return [...document.querySelectorAll('.strip[aria-pressed="true"]')].map(s => s.textContent.trim()); }
+function renderPicked(focusName){
+  const box = document.getElementById('picked'), tags = pickedTags();
+  box.innerHTML = '<span class="lbl">Re:</span>' + (tags.length ? '<span class="tags">' + tags.map(t => `<span class="tab-on-letter">${t}<button type="button" aria-label="Remove ${t}" onclick="untear(this)">×</button></span>`).join('') + '</span>' : '<span class="none">—</span>');
+  if (focusName) document.getElementById('n').focus({ preventScroll:true });
+}
 function tear(el){
-  if (el.getAttribute('aria-pressed') === 'true') return;
-  el.parentElement.querySelectorAll('.strip').forEach(s => s.setAttribute('aria-pressed','false'));
+  if (el.getAttribute('aria-pressed') === 'true') { el.setAttribute('aria-pressed','false'); renderPicked(); return; } // tap the stub again to put it back
   const label = el.textContent.trim(), from = el.getBoundingClientRect(), box = document.getElementById('picked');
   el.setAttribute('aria-pressed','true'); el.blur();
-  const land = () => {
-    box.innerHTML = `<span class="lbl">Re:</span><span class="tab-on-letter">${label}<button type="button" aria-label="Remove ${label}" onclick="untear()">×</button></span>`;
-    document.getElementById('n').focus({ preventScroll:true });
-  };
+  const land = () => renderPicked(pickedTags().length === 1 && !document.getElementById('n').value);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { land(); return; }
   const to = box.getBoundingClientRect();
   const f = document.createElement('div'); f.className = 'flying';
   f.style.cssText = `left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px`;
   f.innerHTML = `<span>${label}</span>`; document.body.appendChild(f);
-  const dx = to.left + 60 - from.left, dy = to.top - from.top - from.height / 2 + 22;
+  const dx = to.left + 60 + (pickedTags().length - 1) * 40 - from.left, dy = to.top - from.top - from.height / 2 + 22;
   f.animate([
     { transform:'translate(0,0) rotate(0deg)' },
     { transform:`translate(${dx * .5}px, ${dy * .5 - 60}px) rotate(50deg)`, offset:.5 },
     { transform:`translate(${dx}px, ${dy}px) rotate(90deg) scale(.6)`, opacity:.2 }
   ], { duration:550, easing:'cubic-bezier(.22,1,.36,1)' }).finished.then(() => { f.remove(); land(); });
 }
-function untear(){
-  document.querySelectorAll('.strip').forEach(s => s.setAttribute('aria-pressed','false'));
-  document.getElementById('picked').innerHTML = '<span class="lbl">Re:</span><span class="none">—</span>';
+function untear(btn){
+  const label = btn ? btn.parentElement.firstChild.textContent.trim() : null;
+  document.querySelectorAll('.strip').forEach(s => { if (!label || s.textContent.trim() === label) s.setAttribute('aria-pressed','false'); });
+  renderPicked();
 }
 function send(e){
   e.preventDefault();
