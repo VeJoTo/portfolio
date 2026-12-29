@@ -727,20 +727,20 @@
   #letter.folding { transform-origin:50% 100%; animation: fold 450ms cubic-bezier(.55,0,.25,1) forwards; }
   @keyframes fold { to { transform: translateY(60px) scale(.45) rotateX(30deg); opacity:.0; } }
   .envelope { position:absolute; left:50%; top:46%; width:240px; height:150px; margin:-75px 0 0 -120px; opacity:0; pointer-events:none; perspective:600px; z-index:5; transition: opacity 200ms; }
-  .envelope.show { opacity:1; }
+  .envelope.env-show { opacity:1; }
   .env-back, .env-front, .env-flap { position:absolute; inset:0; }
   .env-back { background:#8aa0b4; border-radius:4px; }
   .env-paper { position:absolute; left:14px; right:14px; top:-40px; height:120px; background:var(--paper); border-radius:2px; box-shadow:0 2px 4px rgba(0,0,0,.12); transition: transform 300ms var(--ease); }
-  .envelope.filled .env-paper { transform:translateY(46px); }
+  .envelope.env-filled .env-paper { transform:translateY(46px); }
   .env-front { background:#b4c0cd; clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); border-radius:4px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.06); }
   .env-flap { background:#9fb1c2; clip-path: polygon(0 0, 100% 0, 50% 58%); transform-origin:50% 0; transform: rotateX(180deg); transition: transform 380ms cubic-bezier(.4,0,.2,1); z-index:2; }
-  .envelope.closed .env-flap { transform: rotateX(0deg); }
+  .envelope.env-shut .env-flap { transform: rotateX(0deg); }
   .env-seal { position:absolute; left:50%; top:52%; width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; z-index:3;
     background: radial-gradient(circle at 40% 35%, #d9675b, #a8382f 70%); color:#f6d9d3; font-family:"Instrument Serif", serif; font-size:16px; display:flex; align-items:center; justify-content:center;
     box-shadow: 0 2px 4px rgba(0,0,0,.3), inset 0 0 0 4px rgba(0,0,0,.08); transform: scale(0); }
-  .envelope.sealed .env-seal { animation: seal 380ms cubic-bezier(.2,1.6,.4,1) forwards; }
+  .envelope.env-sealed .env-seal { animation: seal 380ms cubic-bezier(.2,1.6,.4,1) forwards; }
   @keyframes seal { 0% { transform: scale(1.6); opacity:0; } 100% { transform: scale(1); opacity:1; } }
-  .envelope.away { transition: transform 500ms cubic-bezier(.55,0,.2,1), opacity 500ms; transform: translateX(160px) rotate(8deg); opacity:0; }
+  .envelope.env-away { transition: transform 500ms cubic-bezier(.55,0,.2,1), opacity 500ms; transform: translateX(160px) rotate(8deg); opacity:0; }
   .typed { opacity:0; transition: opacity 300ms ease; font-family:"Nothing You Could Do", cursive !important; font-size:24px !important; line-height:1.4 !important; margin-top:40px; }
   .typed.show { opacity:1; }
   .page.right[data-k="contact"], .padsheet { position:relative; }
@@ -1498,11 +1498,11 @@ function send(e){
   const thanks = () => { f.style.display='none'; env.style.display='none'; t.textContent = "Thanks, I'll get back to you within 2 days. — V."; t.classList.add('show'); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { f.style.display='none'; thanks(); return; }
   // 1 the letter folds down into the envelope, 2 the flap closes, 3 the wax seal is pressed, 4 the envelope slides away, 5 thanks
-  f.classList.add('folding'); env.classList.add('show');
-  setTimeout(() => { f.style.visibility='hidden'; env.classList.add('filled'); }, 450);
-  setTimeout(() => env.classList.add('closed'), 750);
-  setTimeout(() => env.classList.add('sealed'), 1150);
-  setTimeout(() => env.classList.add('away'), 1900);
+  f.classList.add('folding'); env.classList.add('env-show');
+  setTimeout(() => { f.style.visibility='hidden'; env.classList.add('env-filled'); }, 450);
+  setTimeout(() => env.classList.add('env-shut'), 750);
+  setTimeout(() => env.classList.add('env-sealed'), 1150);
+  setTimeout(() => env.classList.add('env-away'), 1900);
   setTimeout(thanks, 2350);
 }
 // Work: pick a project; its hero object glides in on the right page
