@@ -128,6 +128,8 @@ At `/admin`, a single account (email + password) with no sign-up. **After launch
 - **The cover holds:** PORTFOLIO, "UX designer", the photo with its stamp, then Name / Specialty / Believes in / Works at (TinkerTank) / Worked with, and two side-by-side sticker-style buttons that line up with the card's edges. There's no "Open the notebook" link, because the tabs and buttons already do that.
 - **About** has a "Currently" business card: TinkerTank, UX consultant at a product studio in Bergen, with a link to tinkertank.no that opens in a new tab.
 - **The closed book and the open book start at the same height**, so nothing moves when the book opens. The programmatic focus target (the book) shows no focus ring, while real controls keep theirs.
+- **Palette v2 (Vera, built around a paper-envelope red):** red `#d63f36` (cover with cream stripes, wax seal, asterisk, active project marker), deep red `#a92e28`, blush `#f6c4bc`, poppy `#ee8a7c`, sky `#bfd0e0`, butter `#f2dc9f`, cream `#f1e8d7`, paper `#fbf7f0`, ink `#2b2320`. Tabs: Home cream, Work sky, Clients blush, Services butter, About cream, Contact poppy. Every tab label passes ≥6:1 contrast.
+- **Background:** a summer photo of Bryggen in Bergen (Pexels, Tugce Turan), cropped wide with a 2px blur, warm tint and soft vignette. It's about 780 KB at 2000px and served at the right size in production.
 - **Touch targets:** every clickable element is **at least 44×44px**, with **at least 8px between targets**. This is checked automatically on every view.
 
 ## 5. Project content model

@@ -761,6 +761,19 @@
   .swatches { background:rgba(255,255,255,.92) !important; }
   @media (max-width:820px){ body::before { filter: blur(1.5px) saturate(.8) sepia(.15); } }
   @media (prefers-reduced-transparency: reduce){ body::before { display:none; } }
+
+  /* ===== Palette v2, built around the paper-envelope red =====
+     red #d63f36 (cover, seal, accents) · deep red #a92e28 · blush #f6c4bc · poppy #ee8a7c · sky #bfd0e0 · butter #f2dc9f · cream #f1e8d7 · paper #fbf7f0 · ink #2b2320 */
+  :root { --ink:#2b2320; --paper:#fbf7f0; --cream:#f1e8d7; --sky:#bfd0e0; --slate:#a9bccd; --coral:#ee8a7c; --pink:#f6c4bc; --butter:#f2dc9f; --sage:#b9c4a0; --olive2:#e6c56f; --red:#d63f36; --rose:#a92e28; --navy:#2f4a7a; }
+  body[data-cover="terra"] { --cover:#d63f36; --cover-l:#e04c42; --cover-d:#bf352e; --cover-dd:#9f2a25; --on-cover:#fffaf2; }
+  /* the second sticker button picks up the blush; the wax seal and the asterisk use the new red */
+  .sb-actions .ticket:not(.primary) { background:#f6c4bc !important; }
+  .env-seal { background: radial-gradient(circle at 40% 35%, #e85a50, #b0302a 70%) !important; }
+  .asterisk { color:#d63f36 !important; }
+  .prow[aria-pressed="true"] { box-shadow: inset 4px 0 0 var(--red) !important; }
+  /* the envelope itself becomes the red paper envelope from the reference */
+  .env-back { background:#b8332c !important; } .env-front { background:#d63f36 !important; } .env-flap { background:#c4392f !important; }
+  .env-seal { background: radial-gradient(circle at 40% 35%, #f3e6d0, #d9c49c 70%) !important; color:#8a2a24 !important; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
@@ -768,7 +781,7 @@
   <div class="swatches" role="group" aria-label="Try a cover colour">Cover:
     <button type="button" aria-label="Kraft" title="Kraft" style="background:#b8956a" aria-pressed="false" onclick="cov('kraft',this)"></button>
     <button type="button" aria-label="Sage" title="Sage" style="background:#8e9a74" onclick="cov('sage',this)"></button>
-    <button type="button" aria-label="Terracotta" title="Terracotta" style="background:#a8604a" aria-pressed="true" onclick="cov('terra',this)"></button>
+    <button type="button" aria-label="Red" title="Red" style="background:#d63f36" aria-pressed="true" onclick="cov('terra',this)"></button>
     <button type="button" aria-label="Cream linen" title="Cream linen" style="background:#e3d6bf" onclick="cov('cream',this)"></button>
   </div>
   <a class="skip" href="#main">Skip to content</a>
@@ -877,7 +890,7 @@ const S = {
     right:`
       <div class="hero-stage" id="heroStage" aria-live="polite"></div>
       <p class="next"><a class="go" href="#contact">Like what you see? Work with me <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
-  clients: { color:'var(--coral)', label:'Clients', left:`
+  clients: { color:'var(--pink)', label:'Clients', left:`
       <h1>Teams who trusted me with their product.</h1>
       <a class="bcard" href="#work" style="transform:rotate(-1.5deg)"><span class="clipped" aria-hidden="true"></span>
         <div class="logo">Everviz</div><div class="what">UX improvement · UI design</div>
@@ -887,7 +900,7 @@ const S = {
         <div class="logo">Guru Finans</div><div class="what">User insight · UX improvement</div>
         <blockquote>[A short quote from someone at Guru Finans goes here. To be supplied.]</blockquote><cite>Name, role at Guru Finans</cite></a>
       <p class="next"><a class="go" href="#contact">Your team could be next <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
-  services: { color:'var(--sage)', label:'Services', left:`
+  services: { color:'var(--butter)', label:'Services', left:`
       <h1>What I can do for you.</h1>
       <p class="hand svc-note" aria-hidden="true">see how we can work together</p>
       <ol class="svc-list">
