@@ -917,6 +917,43 @@
   .sb-actions.one { display:flex !important; flex-direction:row !important; justify-content:center; align-items:center; gap:14px; flex-wrap:nowrap !important; }
   .sb-actions.one .ticket { justify-content:center; }
   .sb-actions.one .ticket, .sb-actions.one .ticket.primary { flex:0 0 auto !important; padding:14px 18px !important; min-height:48px; width:auto !important; }
+
+  /* stamp sits a bit higher on the photo's lower-left corner */
+  .stamp { bottom:4px !important; }
+
+  /* ---- process stack: bigger, clearer, no link-style underlines ---- */
+  .proc-title { font-size:52px !important; margin-bottom:6px !important; }
+  .proc-sub { font-size:14px !important; margin-bottom:22px !important; }
+  .st { margin-top:-12px !important; }
+  .st:first-child { margin-top:0 !important; }
+  .st-row { min-height:72px !important; padding:26px 22px 16px !important; text-decoration:none !important; align-items:baseline !important; }
+  .st-row span:first-child { font-size:12px; letter-spacing:.1em; color:#4a3f3a; }
+  .st-row span:last-child { font-family:"Instrument Serif", Georgia, serif; font-size:28px; letter-spacing:-.01em; text-transform:none; line-height:1; }
+  .st-row:hover span:last-child, .st-row:focus-visible span:last-child { transform:translateX(-4px); }
+  .st-body > p { font-size:15px !important; padding:0 22px !important; }
+  .st-row[aria-expanded="true"] + .st-body > p { padding:0 22px 22px !important; }
+
+  /* selected tab: no dot; it's raised and full-colour instead */
+  .tab[aria-current="page"]::before { content:none !important; display:none !important; }
+
+  /* phones: all six tabs visible, in two rows of three, no hidden scroll */
+  @media (max-width:640px){
+    .tabs { display:grid !important; grid-template-columns:repeat(3, 1fr); gap:6px !important; overflow:visible !important; padding:8px 12px 0 !important; }
+    .tabs .tab { width:100%; justify-content:center; text-align:center; padding:12px 6px 14px !important; font-size:12px !important; border-radius:10px 10px 0 0; }
+    .tabs .tab[aria-current="page"] { transform:none !important; margin-bottom:0 !important; padding-bottom:14px !important; }
+  }
+
+  /* text fields: obvious when you're in one */
+  input[type=text], input[type=email], textarea { transition: box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+  input[type=text]:hover, input[type=email]:hover, textarea:hover { background-color:#fff !important; }
+  input[type=text]:focus, input[type=email]:focus, textarea:focus {
+    outline:none !important; background-color:#fff !important; border-bottom-color:#2b2320 !important;
+    box-shadow: 0 0 0 2px #2b2320, 0 0 0 5px rgba(201,85,62,.28) !important; border-radius:4px; caret-color:#c9553e; }
+  /* phones: selected tab gets a clear marker now that the dot is gone */
+  @media (max-width:640px){
+    .tabs .tab[aria-current="page"] { font-weight:700; box-shadow: inset 0 -4px 0 #2b2320 !important; }
+    .tabs .tab:not([aria-current="page"]) { filter:saturate(.45) brightness(1.06) !important; }
+  }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
@@ -1084,7 +1121,6 @@ const S = {
       <p class="next"><a class="go" href="#contact">Your team could be next <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
   services: { color:'var(--butter)', label:'Services', left:`
       <h1>What I can do for you.</h1>
-      <p class="hand svc-note" aria-hidden="true">see how we can work together</p>
       <ol class="svc-list">
         <li><button type="button" class="svc-row" aria-expanded="false" onclick="svcRow(this)"><span class="n">001.</span><span class="t">User insight</span><span class="a" aria-hidden="true">→</span></button><div class="svc-body"><p>Find out what your users actually need, and why they get stuck.</p></div></li>
         <li><button type="button" class="svc-row" aria-expanded="false" onclick="svcRow(this)"><span class="n">002.</span><span class="t">UI design</span><span class="a" aria-hidden="true">→</span></button><div class="svc-body"><p>A product that looks trustworthy and is easy to use.</p></div></li>
@@ -1329,12 +1365,15 @@ function heroHTML(i){ const p = PROJECTS[i];
     <figcaption><span class="hand cap">{${p.title}}</span><span class="mono meta">${p.meta}</span><a class="go small" href="#work">Case study ${'<span class="arr" aria-hidden="true">→</span>'}</a></figcaption>
     <span class="pi hero-pi" aria-hidden="true">${p.note}</span></figure>`; }
 function pickProject(btn){
-  const i = +btn.dataset.p, stage = document.getElementById('heroStage'); if (!stage) return;
-  btn.closest('.plist').querySelectorAll('.prow').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-  const old = stage.querySelector('.hero-obj'); if (old && +old.dataset.i === i) return;
-  const fresh = document.createRange().createContextualFragment(heroHTML(i)).firstElementChild; fresh.classList.add('enter');
-  if (old) { old.classList.add('leave'); old.addEventListener('animationend', () => old.remove(), { once:true }); }
-  stage.appendChild(fresh); fresh.addEventListener('animationend', () => fresh.classList.remove('enter'), { once:true });
+  const i = +btn.dataset.p;
+  document.querySelectorAll('.plist').forEach(l => l.querySelectorAll('.prow').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.p === i))));
+  document.querySelectorAll('#heroStage').forEach(stage => {
+    const cur = stage.querySelector('.hero-obj:not(.leave)'); if (cur && +cur.dataset.i === i) return;
+    // every object that is not the new one goes, even if its exit animation never runs (reduced motion, page turn, fast hovering)
+    stage.querySelectorAll('.hero-obj').forEach(o => { if (o.classList.contains('leave')) { o.remove(); return; } o.classList.add('leave'); setTimeout(() => o.remove(), 280); });
+    const fresh = document.createRange().createContextualFragment(heroHTML(i)).firstElementChild; fresh.classList.add('enter');
+    stage.appendChild(fresh); setTimeout(() => fresh.classList.remove('enter'), 440);
+  });
 }
 document.addEventListener('mouseover', e => { const b = e.target.closest && e.target.closest('.prow'); if (b && b.getAttribute('aria-pressed') !== 'true') pickProject(b); });
 function initHero(){ document.querySelectorAll('#heroStage').forEach(st => { if (!st.children.length) st.innerHTML = heroHTML(0); }); }
