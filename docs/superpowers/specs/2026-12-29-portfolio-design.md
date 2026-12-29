@@ -187,3 +187,11 @@ Built up from Vera's references (brand guideline, notebook, tear-off flyer, type
 - Spam protection (suggested: honeypot field plus rate limiting, no CAPTCHA).
 - Placeholder content until Vera supplies real projects.
 - Testing approach and deployment scripts.
+
+### Update 2026-12-29 (evening)
+- **Palette v3, sampled from the Bergen photo:** roof red #c9553e (cover), deep roof #9e3f2f, roof soft #e79a7f, pink house #ecc0b9, sky #a9d3e3, fjord teal #2f5f6a (handwriting), sand #dcc7a4, mist #dbe8e4, cream house #efe5d3, paper #fbf7f0, ink #2b2320. All text pairs pass 4.5:1.
+- **Name:** plain "Vera Tornes / UX design portfolio" text in the top-left corner, with no card and no header CTA. The CTAs live on the cover and the pages.
+- **Responsive:** 1024px and up shows the two-page book, which also sizes to fit the screen width. Below 1024px (phones and tablets) it becomes the top-bound notepad. There is no horizontal scroll, and touch targets are at least 44px at 375, 768, 1024 and 1440.
+- **Cover:** a "2★27" badge under the buttons: tilted dark number cards with a stitched red felt star in place of the 0.
+- **Clients:** a taped paper map of southern Norway (real coastline, Natural Earth via world-atlas) with pins for Bergen and Skien and a dashed route between them. The Everviz = Bergen and Guru Finans = Skien pairing needs Vera's confirmation.
+- Tear-off strips no longer swing out over the page edge, and nothing moves while a page is turning.
