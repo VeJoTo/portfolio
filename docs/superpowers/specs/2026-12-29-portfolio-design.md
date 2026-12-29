@@ -210,7 +210,7 @@ Built up from Vera's references (brand guideline, notebook, tear-off flyer, type
   - LinkedIn: https://www.linkedin.com/in/vera-tornes-a713b6263
 - **Contact needs:** visitors can pick several. Options: Understand my users, A new design, UX redesign, Not sure yet.
 - **Type floor:** reading text 16px, small capital labels 13px, nothing smaller.
-- **Click feedback:** a red star spins out from the pointer on click (mouse only, skipped with Reduce Motion).
+- **Click feedback:** the star cursor itself does one spin on click (mouse only, skipped with Reduce Motion).
 - Cover ID card no longer has "Believes in".
 
 ## Future ideas

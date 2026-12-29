@@ -1006,9 +1006,10 @@
   .page .work-at p { margin-bottom:6px; }
 
   /* click: a red star spins out from the pointer */
-  .click-star { position:fixed; width:30px; height:30px; margin:-15px 0 0 -15px; pointer-events:none; z-index:9999;
-    animation: clickSpin 520ms cubic-bezier(.22,1,.36,1) forwards; }
-  @keyframes clickSpin { 0% { transform:scale(.4) rotate(0deg); opacity:1; } 70% { opacity:1; } 100% { transform:scale(1.25) rotate(360deg); opacity:0; } }
+  .cursor-spin { position:fixed; pointer-events:none; z-index:10000; animation: cursorSpin 460ms cubic-bezier(.3,.7,.3,1) forwards; }
+  .cursor-spin svg { display:block; }
+  @keyframes cursorSpin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+  html.spinning, html.spinning * { cursor:none !important; }
 
   /* cover buttons: exactly the card's width, two equal halves, aligned to the card edges */
   .sb-actions.one { padding:0 !important; gap:12px !important; justify-content:stretch !important; }
@@ -1101,16 +1102,25 @@
   </div>
 
 <script>
-// click feedback: the star cursor spins at the click point (fine pointers only, not with Reduce Motion)
+// click feedback: the cursor itself spins. The real cursor hides for a moment and an identical star
+// takes its exact place (same size, same tip position), turns once while following the mouse, then hands back.
 (() => {
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  const svg = '<svg viewBox="0 0 100 100" width="30" height="30"><path d="M50 4l13.6 29.4 32 3.6-23.8 21.8 6.6 31.6L50 74.2 21.6 90.4l6.6-31.6L4.4 37l32-3.6z" fill="#a8352a" stroke="#efe5d3" stroke-width="6" stroke-linejoin="round"/><path d="M50 16l10 21.6 23.4 2.7-17.5 16 4.8 23.2L50 67.6 29.3 79.5l4.8-23.2-17.5-16 23.4-2.7z" fill="none" stroke="#efe5d3" stroke-width="3.5" stroke-dasharray="7 5" stroke-linejoin="round"/></svg>';
+  const star = (size, rot) => `<svg viewBox="0 0 100 100" width="${size}" height="${size}"><g transform="rotate(${rot} 50 50)"><path d="M50 4l13.6 29.4 32 3.6-23.8 21.8 6.6 31.6L50 74.2 21.6 90.4l6.6-31.6L4.4 37l32-3.6z" fill="#a8352a" stroke="#efe5d3" stroke-width="6" stroke-linejoin="round"/><path d="M50 16l10 21.6 23.4 2.7-17.5 16 4.8 23.2L50 67.6 29.3 79.5l4.8-23.2-17.5-16 23.4-2.7z" fill="none" stroke="#efe5d3" stroke-width="3.5" stroke-dasharray="7 5" stroke-linejoin="round"/></g></svg>`;
+  let el = null, timer = 0, hx = 0, hy = 0;
+  const follow = e => { if (el) { el.style.left = (e.clientX - hx) + 'px'; el.style.top = (e.clientY - hy) + 'px'; } };
+  const done = () => { el && el.remove(); el = null; document.documentElement.classList.remove('spinning'); removeEventListener('pointermove', follow); };
   document.addEventListener('pointerdown', e => {
     if (e.button !== 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (e.target.closest('input, textarea')) return;
-    const st = document.createElement('div'); st.className = 'click-star'; st.innerHTML = svg;
-    st.style.left = e.clientX + 'px'; st.style.top = e.clientY + 'px';
-    document.body.appendChild(st); setTimeout(() => st.remove(), 560);
+    const big = !!e.target.closest('a, button, [role="button"], label[for], .prow, .strip, .tab, summary');
+    const size = big ? 34 : 26; hx = big ? 17 : 13; hy = big ? 3 : 2;   // same hotspots as the CSS cursors
+    done(); clearTimeout(timer);
+    el = document.createElement('div'); el.className = 'cursor-spin'; el.innerHTML = star(size, big ? 12 : 0);
+    el.style.width = el.style.height = size + 'px'; el.style.transformOrigin = '50% 50%';
+    document.body.appendChild(el); follow(e);
+    document.documentElement.classList.add('spinning'); addEventListener('pointermove', follow, { passive:true });
+    timer = setTimeout(done, 480);
   }, { passive:true });
 })();
 
