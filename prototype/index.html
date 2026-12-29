@@ -294,7 +294,7 @@
   .idc-fields dd { margin:0; flex:1; min-width:0; border-bottom:1.5px solid var(--ink); font-family:"Nothing You Could Do", cursive; font-size:19px; line-height:1.3; color:#1f2a44; padding:0 2px 2px; }
   .idc-fields .hand.big { font-size:34px; line-height:1.05; margin:0; }
   .idc-photo { position:relative; width:132px; padding:8px; }
-  .idc-photo img { display:block; width:116px; height:148px; object-fit:cover; object-position:50% 18%; filter:grayscale(1) contrast(1.05); }
+  .idc-photo img { display:block; width:116px; height:148px; object-fit:cover; object-position:50% 18%; }
   .idc-photo .corners { position:absolute; inset:0; pointer-events:none;
     background:
       linear-gradient(var(--ink),var(--ink)) top left/14px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) top left/2px 14px no-repeat,
@@ -351,7 +351,7 @@
     box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 6px 12px -4px rgba(0,0,0,.18) !important; }
   .pi b { font-weight:400; text-decoration:underline; text-underline-offset:3px; }
   /* every photo is a black-and-white instant print */
-  .page img, .bcard img { filter:grayscale(1) contrast(1.05); }
+
 
   /* active tab must win: inactive tabs sit lower and quieter, tucked behind the page; the current one rises, is full colour and is marked */
   .tabs { position:relative; z-index:7 !important; }
@@ -892,6 +892,10 @@
 
   /* right-page arrow keeps a clear gap from the elastic band */
   @media (min-width:1024px){ .page.right .foot{ padding-right:62px !important; } }
+
+  /* About: one photo, polaroid style */
+  .booth { width:190px !important; padding:10px 10px 34px !important; margin:18px 0 0 16px !important; transform:rotate(-3deg); }
+  .booth img { height:210px !important; filter:none !important; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
@@ -1079,9 +1083,8 @@ const S = {
   about: { color:'var(--mist)', label:'About', left:`
       <h1>Who you'd be working with.</h1>
       <p>Adaptive, creative and responsible. I start by listening, because the real problem is rarely the one on the brief.</p>
-      <div class="booth" role="img" aria-label="Photo-booth strip of Vera Tornes"><span class="tape" style="left:28px;top:-10px;transform:rotate(4deg)" aria-hidden="true"></span>
-        <img src="vera.png" alt="" style="object-position:50% 14%"><img src="vera.png" alt="" style="object-position:46% 30%; transform:scale(1.25)"><img src="vera.png" alt="" style="object-position:50% 55%">
-        <span class="booth-foot">V.T. · 2026</span></div>`,
+      <figure class="booth"><span class="tape" style="left:56px;top:-10px;transform:rotate(4deg)" aria-hidden="true"></span>
+        <img src="vera.png" alt="Vera Tornes, smiling, in a green scarf" style="object-position:50% 20%"></figure>`,
     right:`
       <div class="label">Currently</div>
       <div class="bcard work-at"><span class="clipped" aria-hidden="true"></span>
