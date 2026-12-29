@@ -904,16 +904,22 @@
   /* cover text in warm brown */
   .closed .front .hand, .closed .front .idc-fields dd, .closed .front .hand.big, .closed .front h1.hand { color:#6b4a35 !important; }
   .closed .front .stamp { color:rgba(107,74,53,.6) !important; }
+
+  /* name: no glow, bigger */
+  .who .name { text-shadow:none !important; font-size:42px !important; }
+  .who .name small { font-size:19px !important; margin-top:6px; color:#2b2320 !important; }
+  @media (max-width:1023px){ .who .name { font-size:32px !important; } .who .name small { font-size:16px !important; } }
+
+  /* narrower laptops: name gets its own row above the book instead of floating beside it */
+  @media (min-width:1024px) and (max-width:1439px){ .who { position:static; margin:16px 24px 0; } }
+
+  /* cover: one CTA that opens the book on Home */
+  .sb-actions.one { display:flex !important; justify-content:center; }
+  .sb-actions.one .ticket { min-width:260px; justify-content:center; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
 <body data-cover="terra">
-  <div class="swatches" role="group" aria-label="Try a cover colour">Cover:
-    <button type="button" aria-label="Kraft" title="Kraft" style="background:#b8956a" aria-pressed="false" onclick="cov('kraft',this)"></button>
-    <button type="button" aria-label="Sage" title="Sage" style="background:#8e9a74" onclick="cov('sage',this)"></button>
-    <button type="button" aria-label="Roof red" title="Roof red" style="background:#c9553e" aria-pressed="true" onclick="cov('terra',this)"></button>
-    <button type="button" aria-label="Cream linen" title="Cream linen" style="background:#e3d6bf" onclick="cov('cream',this)"></button>
-  </div>
   <a class="skip" href="#main">Skip to content</a>
   <p class="proto">Prototype v15: the <b>real page curl</b>. Pages keep their content while they turn and are all the same height, so nothing jumps. Turn pages with the corner arrows, the ← → keys, the tabs, or by dragging a page corner.</p>
 
@@ -966,9 +972,8 @@
             <div><dt class="mono">Worked with:</dt><dd class="hand">Everviz, Guru Finans</dd></div>
           </dl>
         </div>
-        <div class="sb-actions">
-          <a class="ticket primary" href="#work">See my work <span class="go-i" aria-hidden="true">→</span></a>
-          <a class="ticket" href="#contact">Work with me <span class="go-i" aria-hidden="true">→</span></a>
+        <div class="sb-actions one">
+          <a class="ticket primary" href="#home">Open the book <span class="go-i" aria-hidden="true">→</span></a>
         </div>
         <div class="year" role="img" aria-label="2027">
           <span class="yc" style="--r:-5deg">2</span><span class="ys"><svg class="y-star" viewBox="0 0 100 96" aria-hidden="true"><path class="felt" d="M50 3l13.6 29.4 32 3.6-23.8 21.8 6.6 31.6L50 73.2 21.6 89.4l6.6-31.6L4.4 36l32-3.6z"/><path class="stitch" d="M50 13l10.4 22.4 24.4 2.8-18.2 16.6 5 24.2L50 66.6 28 79l5-24.2-18.2-16.6 24.4-2.8z"/></svg></span><span class="yc" style="--r:1deg">2</span><span class="yc" style="--r:-7deg;--x:-6px">7</span>

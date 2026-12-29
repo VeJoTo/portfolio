@@ -199,3 +199,8 @@ Built up from Vera's references (brand guideline, notebook, tear-off flyer, type
 - UX review and full content inventory: `docs/superpowers/specs/2026-12-29-ux-review-and-content.md`.
 
 - **Cursor:** the red felt star from the 2027 badge. Clickable things get a bigger, tilted star, text fields keep the text caret, and touch screens are unaffected.
+
+- **Cover CTA:** one "Open the book →" button that opens on Home. The side tabs still jump straight to any page.
+- **Name:** 42px, no glow. Below 1440px wide it gets its own row above the book.
+- **Cover colour:** red only; the prototype colour picker is removed.
+- **Live prototype:** https://vejoto.github.io/portfolio/ (GitHub Pages, republished on every push).
