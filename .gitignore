@@ -1,0 +1,5 @@
+# brainstorm mockups, downloaded asset packs (Craftwork license forbids sharing the files)
+.superpowers/
+node_modules/
+.env*
+.DS_Store

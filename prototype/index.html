@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vera Tornes · UX Design Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+<style>
+  :root { --pearl:#f6f1e4; --ink:#3d3128; --muted:#5f5a52; --line:#d8d2c6; --paper:#fbf9f4;
+    --rose:#c8564b; --pink:#eba38c; --slate:#9fadbd; --sky:#b4c0cd; --butter:#ecdcaa; --olive:#aab38f; --lav:#ece3d1; --cream:#efe6d4; --coral:#eba38c; --sage:#aab38f; --navy:#34497a; --red:#c8564b; --cover:#3b4a56;
+    --ease: cubic-bezier(.22,1,.36,1); --turn: 600ms; }
+  * { box-sizing:border-box; }
+  /* form controls never fall back to the browser's own font */
+  button, input, textarea, select { font-family:inherit; }
+  .strip { font-family:"DM Mono", ui-monospace, monospace; }
+  body { margin:0; background:var(--pearl); color:var(--ink); font-family:"DM Mono", ui-monospace, monospace; font-size:16px; overflow-x:hidden; }
+  :focus-visible { outline:3px solid var(--slate); outline-offset:3px; border-radius:4px; }
+  .skip { position:absolute; left:-9999px; } .skip:focus { left:16px; top:8px; background:#fff; padding:8px 12px; z-index:100; }
+  .proto { text-align:center; font-size:13px; color:var(--muted); margin:12px 16px 0; }
+
+  /* identity bar: always says whose portfolio this is */
+  .who { display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:1040px; margin:18px auto 0; padding:0 16px; }
+  .who .name { font-weight:700; font-size:20px; letter-spacing:-.01em; text-decoration:none; color:var(--ink); }
+  .who .name small { display:block; font-weight:400; font-size:14px; letter-spacing:0; color:var(--muted); margin-top:2px; }
+  .who .role { font-family:"DM Mono", ui-monospace, monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .who .cta { padding:10px 18px; border-radius:999px; background:var(--ink); color:var(--pearl); text-decoration:none; font-size:14px; min-height:44px; display:inline-flex; align-items:center; }
+
+  /* index tabs along the top edge: horizontal, readable, always visible */
+  .tabs { display:flex; gap:6px; max-width:1000px; margin:22px auto 0; padding:0 30px; position:relative; z-index:2; flex-wrap:wrap; }
+  .tab { min-height:44px; padding:10px 18px 14px; border:0; border-radius:10px 10px 0 0; cursor:pointer; font-family:"DM Mono", ui-monospace, monospace; font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink);
+    transform:translateY(6px); transition:transform 200ms var(--ease); box-shadow:0 -2px 6px rgba(0,0,0,.06); text-decoration:none; }
+  .tab:hover { transform:translateY(2px); }
+  .tab[aria-current="page"] { transform:translateY(0); font-weight:700; }
+
+  /* the notebook: height follows content, so long case studies just scroll the page */
+  .desk { padding:0 16px 80px; }
+  .book { position:relative; max-width:1000px; margin:0 auto; perspective:2400px; }
+  .cover { position:absolute; inset:-14px -14px -20px -14px; background:var(--cover); border-radius:14px; box-shadow:0 24px 50px rgba(35,35,35,.22); }
+  .plate { position:absolute; left:50%; bottom:-17px; transform:translateX(-50%); background:#e9e3d6; color:var(--ink); font-family:"DM Mono", ui-monospace, monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; padding:3px 12px; border-radius:2px; z-index:3; white-space:nowrap; }
+  .elastic { position:absolute; right:22px; top:-20px; bottom:-24px; width:12px; background:#2a2f33; border-radius:3px; z-index:30; box-shadow:-2px 0 4px rgba(0,0,0,.2); }
+  .stack { position:absolute; left:0; right:0; bottom:-8px; height:10px; background:repeating-linear-gradient(#f3efe6 0 1px, #ddd7cb 1px 2px); border-radius:0 0 6px 6px; }
+  .spread { position:relative; display:grid; grid-template-columns:1fr 1fr; min-height:600px; z-index:5; }
+  .page { position:relative; padding:44px 48px 56px; background-color:var(--paper); }
+  .page.left { border-radius:6px 0 0 6px; box-shadow: inset -26px 0 30px -26px rgba(0,0,0,.22);
+    background-image: radial-gradient(#d6d0c3 1px, transparent 1.2px); background-size:20px 20px; }
+  .page.right { border-radius:0 6px 6px 0; box-shadow: inset 26px 0 30px -26px rgba(0,0,0,.22); padding-left:72px;
+    background-image: linear-gradient(to right, transparent 54px, rgba(176,122,124,.4) 54px 55px, transparent 55px), repeating-linear-gradient(transparent 0 31px, #e2dccf 31px 32px); background-position:0 0, 0 40px; }
+  .rings { position:absolute; left:50%; top:22px; bottom:22px; width:34px; margin-left:-17px; display:flex; flex-direction:column; justify-content:space-between; z-index:25; pointer-events:none; }
+  .rings i { display:block; height:12px; border:3px solid #9aa0a4; border-radius:8px; background:linear-gradient(#c9cdd0,#8e9498); box-shadow:0 2px 2px rgba(0,0,0,.25); }
+
+  .label { font-weight:500; font-family:"DM Mono", ui-monospace, monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .foot { position:absolute; left:48px; right:48px; bottom:20px; display:flex; justify-content:space-between; font-family:"DM Mono", ui-monospace, monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .right .foot { left:72px; }
+  h1 { font-size:clamp(26px,3.2vw,38px); line-height:1.12; margin:14px 0 14px; font-weight:700; letter-spacing:-.015em; }
+  h2 { font-size:20px; margin:20px 0 6px; font-weight:600; }
+  p { font-size:16px; line-height:1.6; margin:0 0 14px; max-width:60ch; }
+  .right p { line-height:32px; }
+  .page a:not(.btn):not(.card):not(.chip) { color:var(--ink); text-decoration:none; }
+  /* arrow links: no underline, a circle arrow that slides on hover */
+  .go { display:inline-flex; align-items:center; gap:12px; font-weight:600; font-size:16px; min-height:44px; }
+  .go .arr { width:32px; height:32px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--ink); display:inline-flex; align-items:center; justify-content:center; transition:transform 200ms var(--ease), background 200ms, color 200ms; }
+  .go .arr svg { width:14px; height:14px; }
+  .go:hover .arr, .go:focus-visible .arr { transform:translateX(4px); background:var(--ink); color:var(--pearl); }
+  /* service chips */
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .chip { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 16px; border-radius:999px; background:#fff; box-shadow:inset 0 0 0 1px var(--line); color:var(--ink); text-decoration:none; font-size:15px; transition:box-shadow 200ms, transform 200ms var(--ease); }
+  .chip:hover { box-shadow:inset 0 0 0 1.5px var(--ink); transform:translateY(-1px); }
+  .trust { margin-top:30px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .trust .names { display:flex; gap:22px; font-weight:700; font-size:19px; letter-spacing:-.01em; color:#4a4640; }
+  .bcard { position:relative; background:#fff; border-radius:4px; padding:22px 22px 18px; box-shadow:0 6px 18px rgba(0,0,0,.09); margin:26px 0 30px; color:var(--ink); text-decoration:none; display:block; transition:transform 250ms var(--ease), box-shadow 250ms; }
+  .bcard:hover { transform:rotate(0deg) translateY(-3px) !important; box-shadow:0 10px 24px rgba(0,0,0,.12); }
+  .bcard .logo { font-weight:700; font-size:24px; letter-spacing:-.015em; }
+  .bcard .what { font-family:"DM Mono", ui-monospace, monospace; font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin:4px 0 12px; }
+  .bcard blockquote { margin:0; font-size:16px; line-height:1.55; color:#3a3732; }
+  .bcard cite { display:block; margin-top:8px; font-style:normal; font-size:14px; color:var(--muted); }
+  .bcard .clipped { position:absolute; top:-12px; right:28px; width:16px; height:52px; border:2px solid #8f8a82; border-radius:9px; }
+  .bcard .clipped::after { content:""; position:absolute; left:3px; top:6px; width:6px; height:34px; border:2px solid #8f8a82; border-radius:5px; }
+  .chip i { width:8px; height:8px; border-radius:50%; }
+  .hl { background: linear-gradient(transparent 58%, var(--butter) 58%); }
+  .btn { display:inline-flex; align-items:center; min-height:44px; margin-top:6px; padding:10px 20px; background:var(--ink); color:var(--pearl); border-radius:999px; font-size:15px; border:0; cursor:pointer; font-family:"DM Mono", ui-monospace, monospace; text-decoration:none; transition:transform 150ms var(--ease); }
+  .btn:active { transform:scale(.97); }
+  .btn.ghost { background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink); margin-left:8px; }
+  .ctas { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; } .ctas .btn.ghost { margin-left:0; }
+  .card.work-card { display:flex; gap:14px; align-items:center; }
+  .work-card .thumb { width:84px; height:64px; border-radius:4px; flex-shrink:0; }
+  .next { margin-top:22px; padding-top:14px; border-top:1px solid var(--line); font-size:16px; }
+  .pi { padding:14px; width:220px; font-family:"Nothing You Could Do", cursive; font-size:22px; line-height:1.15; box-shadow:0 3px 8px rgba(0,0,0,.10); transition:transform 250ms var(--ease); margin-top:22px; }
+  .pi:hover { transform:rotate(0deg) translateY(-3px) !important; }
+  .tape { position:absolute; height:24px; width:96px; z-index:5; background:#c9ad88 radial-gradient(rgba(255,255,255,.18) 1px, transparent 1.5px) 0 0/6px 6px; opacity:.93; clip-path: polygon(0 20%, 5% 6%, 10% 14%, 30% 4%, 60% 10%, 90% 2%, 100% 18%, 96% 40%, 100% 62%, 95% 82%, 100% 100%, 70% 94%, 40% 100%, 10% 92%, 0 100%, 4% 70%, 0 46%); }
+  .card { display:block; border:1px solid var(--ink); border-radius:6px; padding:14px 16px; margin-bottom:14px; background:#fff; color:inherit; text-decoration:none; transition:transform 200ms var(--ease), box-shadow 200ms; }
+  a.card:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.08); }
+  .card h2 { margin:6px 0 2px; } .card p { margin:0; line-height:1.5; }
+  .before { border:1px dashed #8c867b; color:var(--muted); background:transparent; }
+  .row { display:flex; gap:14px; } .row > div { flex:1; }
+  .badge { display:inline-block; font-family:"DM Mono", ui-monospace, monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:3px; background:var(--sky); }
+  .badge.school { background:var(--lav); }
+
+  /* page turn: 600ms, interruptible, purely visual */
+  .turner { position:absolute; top:0; bottom:0; width:50%; transform-style:preserve-3d; z-index:22; pointer-events:none; visibility:hidden; }
+  .turner .face { position:absolute; inset:0; background:var(--paper); backface-visibility:hidden; box-shadow: inset 24px 0 30px -22px rgba(0,0,0,.22); }
+  .turner .back { transform:rotateY(180deg); }
+  .fadein { animation: fade 250ms var(--ease); }
+  @keyframes fade { from { opacity:0 } to { opacity:1 } }
+
+  /* first-visit cover: shows the name, opens by itself, never blocks */
+  .coverlid { position:absolute; inset:-14px -14px -20px 50%; background:var(--cover); border-radius:0 14px 14px 0; z-index:40; transform-origin:left center; transition: transform 700ms cubic-bezier(.65,0,.35,1) 250ms; display:flex; align-items:center; justify-content:center; backface-visibility:hidden; }
+  .coverlid .lbl { background:#e9e3d6; padding:22px 30px; text-align:center; border-radius:3px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
+  .coverlid .lbl b { display:block; font-size:26px; font-weight:700; letter-spacing:-.01em; }
+  .coverlid .lbl span { font-family:"DM Mono", ui-monospace, monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .opened .coverlid { transform: rotateY(-180deg); pointer-events:none; }
+
+  /* tear-off flyer */
+  .flyer { position:relative; background:#fff; margin-top:18px; box-shadow:0 4px 14px rgba(0,0,0,.08); transform:rotate(-1deg); }
+  .flyer .q { font-weight:600; font-size:clamp(24px,2.6vw,30px); text-align:center; padding:26px 10px 18px; letter-spacing:-.01em; margin:0; }
+  .strips { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px dashed #cfc8ba; }
+  /* each strip hinges at the top; hover swings it to the side so the text turns toward horizontal and is easier to read */
+  .strip { position:relative; height:170px; border:0; border-right:1px dashed #cfc8ba; background:#fff; cursor:pointer; padding:12px 0; color:var(--ink);
+    transform-origin: 50% 0; transition: transform 300ms var(--ease), box-shadow 300ms, opacity 300ms;
+    clip-path: polygon(0 0,100% 0,100% 96%,85% 100%,70% 96%,50% 100%,30% 96%,15% 100%,0 96%); }
+  .strip span { display:inline-block; writing-mode:vertical-rl; transform:rotate(180deg); font-family:"DM Mono", ui-monospace, monospace; font-size:14px; letter-spacing:.04em; text-transform:uppercase; }
+  .strip:last-child { border-right:0; }
+  .strip:hover { z-index:3; clip-path:none; transform: rotate(14deg) translateY(4px); box-shadow:0 8px 18px rgba(0,0,0,.14); border-right-color:transparent; }
+  .strip:focus-visible { outline-offset:-4px; }
+  /* once picked, the strip is gone from the flyer: only a torn stub is left */
+  .strip[aria-pressed="true"] { background:transparent; cursor:default; transform:none; box-shadow:none; clip-path: polygon(0 0,100% 0,100% 9%,85% 12%,70% 8%,50% 12%,30% 8%,15% 12%,0 9%); background:#fff; }
+  .strip[aria-pressed="true"] span { visibility:hidden; }
+  .flying { position:fixed; z-index:200; pointer-events:none; background:var(--butter); box-shadow:0 10px 24px rgba(0,0,0,.18); display:flex; align-items:center; justify-content:center; }
+  .flying span { writing-mode:vertical-rl; transform:rotate(180deg); font-family:"DM Mono", ui-monospace, monospace; font-size:14px; text-transform:uppercase; letter-spacing:.04em; }
+  /* the picked strip lands on the letter as a taped tab */
+  .re { display:flex; align-items:center; gap:10px; min-height:44px; flex-wrap:wrap; }
+  .re .lbl { color:var(--muted); }
+  .tab-on-letter { position:relative; display:inline-flex; align-items:center; gap:10px; background:var(--butter); padding:4px 10px 4px 14px; font-family:"DM Mono", ui-monospace, monospace; font-size:14px; text-transform:uppercase; letter-spacing:.04em; transform:rotate(-1.5deg); box-shadow:0 3px 8px rgba(0,0,0,.1); }
+  .tab-on-letter::before { content:""; position:absolute; left:-8px; top:50%; width:22px; height:12px; margin-top:-6px; background:rgba(255,255,255,.65); transform:rotate(-8deg); }
+  .tab-on-letter button { border:0; background:none; cursor:pointer; font:inherit; font-size:18px; line-height:1; min-width:32px; min-height:32px; color:var(--ink); border-radius:50%; }
+  .tab-on-letter button:hover { background:rgba(0,0,0,.08); }
+  .re .none { font-family:"Nothing You Could Do", cursive; font-size:22px; color:var(--rose); }
+  .hint { font-size:14px; color:var(--muted); margin-top:12px; }
+
+  /* typed letter */
+  .letter { font-family:"DM Mono", ui-monospace, monospace; font-size:16px; line-height:32px; }
+  .letter .ln { display:flex; gap:10px; align-items:baseline; }
+  .letter label { color:var(--muted); white-space:nowrap; }
+  /* fields look like blanks on a form: a white strip with a solid writing line, lighter hint text */
+  .letter .ln { margin-top:8px; }
+  .letter input, .letter textarea { flex:1; min-width:0; font:inherit; color:var(--ink); caret-color:var(--ink);
+    background:rgba(255,255,255,.85); border:0; border-bottom:2px solid #8c867b; border-radius:4px 4px 0 0; padding:6px 10px; line-height:28px; min-height:44px; cursor:text;
+    transition: border-color 150ms, background 150ms, box-shadow 150ms; }
+  .letter input::placeholder, .letter textarea::placeholder { color:#a8a296; font-style:italic; }
+  .letter input:hover, .letter textarea:hover { border-bottom-color:var(--ink); background:#fff; }
+  .letter input:focus, .letter textarea:focus { outline:none; border-bottom-color:var(--ink); background:#fff; box-shadow:0 0 0 3px rgba(236,220,170,.9); }
+  .letter input[aria-invalid="true"], .letter textarea[aria-invalid="true"] { border-bottom-color:#a03a32; }
+  .letter textarea { width:100%; resize:vertical; height:150px; margin-top:6px; border:1px solid #cfc8ba; border-bottom:2px solid #8c867b; border-radius:4px;
+    background-image: repeating-linear-gradient(transparent 0 27px, #ece6da 27px 28px); background-position:0 6px; background-attachment:local; }
+  .letter .help { font-family:"DM Mono", ui-monospace, monospace; font-size:13px; color:var(--muted); line-height:18px; margin-top:4px; }
+  .err { color:#a03a32; font-family:"DM Mono", ui-monospace, monospace; font-size:14px; line-height:20px; min-height:20px; }
+  .picked { font-family:"Nothing You Could Do", cursive; font-size:24px; color:var(--rose); line-height:32px; }
+  .typed { font-family:"DM Mono", ui-monospace, monospace; font-size:17px; line-height:32px; min-height:32px; }
+  .snd { background:none; border:0; font-family:"DM Mono", ui-monospace, monospace; font-size:13px; color:var(--muted); cursor:pointer; text-transform:uppercase; letter-spacing:.06em; min-height:44px; padding:0 8px; }
+
+
+  /* closed notebook = the landing view. It is not a gate: the key info and both main actions are on the cover */
+  .closed { position:relative; width:min(560px, 100%); margin:10px auto 0; aspect-ratio: 0.74; perspective:2000px; }
+  .closed .pages { position:absolute; inset:8px -6px -8px 8px; border-radius:6px 14px 14px 6px; background:repeating-linear-gradient(90deg, #f3efe6 0 1px, #ddd7cb 1px 2px); box-shadow:0 24px 50px rgba(35,35,35,.22); }
+  .closed .front { position:absolute; inset:0; background:var(--cover); border-radius:6px 16px 16px 6px; transform-origin:left center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:48px 40px; text-align:center;
+    box-shadow: inset 14px 0 18px -10px rgba(0,0,0,.35); }
+  .closed .front::after { content:""; position:absolute; right:42px; top:-6px; bottom:-6px; width:12px; background:#2a2f33; border-radius:3px; box-shadow:-2px 0 4px rgba(0,0,0,.25); }
+  .closed .photo { position:relative; width:170px; height:200px; background:#fff; padding:8px 8px 30px; box-shadow:0 6px 16px rgba(0,0,0,.3); transform:rotate(-3deg); }
+  .closed .photo img { width:100%; height:100%; object-fit:cover; object-position:50% 25%; display:block; }
+  .closed .photo .sig { position:absolute; left:0; right:0; bottom:2px; text-align:center; font-family:"Nothing You Could Do", cursive; font-size:20px; color:var(--ink); }
+  .closed .photo .tape { left:40px; top:-11px; transform:rotate(4deg); }
+  .closed .plate2 { background:#e9e3d6; padding:18px 26px 16px; border-radius:3px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); max-width:380px; }
+  .closed .plate2 h1 { margin:0; font-size:34px; font-weight:700; letter-spacing:-.015em; }
+  .closed .plate2 .label { display:block; margin-top:4px; }
+  .closed .plate2 p { margin:10px 0 0; font-size:16px; line-height:1.45; color:#3a3732; }
+  .closed .actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .closed .actions .btn { background:var(--pearl); color:var(--ink); }
+  .closed .actions .btn.ghost { background:transparent; color:var(--pearl); box-shadow:inset 0 0 0 1.5px var(--pearl); margin-left:0; }
+  .closed .open { font-family:"DM Mono", ui-monospace, monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#d7d2c7; background:none; border:0; cursor:pointer; min-height:44px; display:inline-flex; align-items:center; gap:8px; }
+  .closed .open:hover { color:#fff; }
+  .closed .front.opening { transition: transform 700ms cubic-bezier(.65,0,.35,1), opacity 700ms; transform: rotateY(-110deg); opacity:0; }
+  .hidden { display:none !important; }
+  body.is-closed .tabs { display:none; }
+  /* when closed, the sections are divider tabs sticking out of the book's right edge */
+  .closed { transform:translateX(-80px); }
+  .sidetabs { position:absolute; top:72px; right:-136px; display:flex; flex-direction:column; gap:4px; z-index:-1; }
+  .sidetab { display:flex; align-items:center; width:156px; min-height:44px; padding:0 12px 0 30px; border-radius:0 6px 6px 0; white-space:nowrap;
+    font-family:"DM Mono", ui-monospace, monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:none;
+    /* shading at the root so each tab looks tucked between the pages */
+    box-shadow: inset 22px 0 14px -12px rgba(0,0,0,.28), 2px 2px 5px rgba(0,0,0,.10); transition:transform 200ms var(--ease); }
+  .sidetab:hover, .sidetab:focus-visible { transform:translateX(8px); }
+  @media (max-width:820px){ .closed { aspect-ratio:auto; transform:none; } .sidetabs { position:static; z-index:auto; margin-top:16px; flex-direction:row; flex-wrap:wrap; justify-content:center; } .sidetab { width:auto; padding:0 16px; border-radius:10px; justify-content:center; } .sidetab:hover { transform:translateY(-2px); } .closed .front { position:relative; padding:40px 22px; } .closed .front::after { right:18px; } }
+
+  /* ---- scrapbook cover: clear hierarchy ---- */
+  .front.sb { display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:28px; padding:48px 84px 34px 44px; text-align:left; }
+  .front .tape { position:absolute; height:24px; background:rgba(236,220,170,.88); display:flex; align-items:center; justify-content:center; font-family:"Nothing You Could Do", cursive; font-size:17px; color:rgba(120,105,60,.9); letter-spacing:.15em; z-index:3; }
+  /* 1. name: biggest thing on the cover */
+  .sb-label { position:relative; background:var(--cream); background-image: linear-gradient(to right, transparent 22px, rgba(200,86,75,.55) 22px 23px, transparent 23px), repeating-linear-gradient(transparent 0 29px, rgba(52,73,122,.25) 29px 30px); background-position:0 0, 0 18px; padding:22px 26px 20px 40px; box-shadow:0 6px 14px rgba(0,0,0,.28); transform:rotate(-.8deg);
+    clip-path: polygon(0 4%, 6% 0, 14% 3%, 24% 0, 36% 3%, 48% 0, 60% 3%, 72% 0, 84% 3%, 94% 0, 100% 3%, 100% 100%, 0 100%); }
+  .front .t2 { width:84px; right:30px; top:-10px; transform:rotate(-4deg); background:rgba(170,179,143,.85); }
+  .sb-label h1 { font-size:clamp(38px,5vw,52px); font-weight:700; letter-spacing:-.025em; line-height:1; margin:8px 0 10px; }
+  .sb-label .lede { font-size:18px; line-height:1.4; margin:0; color:#3a3732; max-width:none; }
+  /* 2. supporting info: photo + three facts */
+  .sb-mid { display:grid; grid-template-columns:auto 1fr; gap:26px; align-items:center; }
+  .sb-photo { position:relative; width:170px; background:#fff; padding:8px 8px 32px; box-shadow:0 8px 18px rgba(0,0,0,.32); transform:rotate(-3deg); }
+  .sb-photo img { width:100%; height:190px; object-fit:cover; object-position:50% 22%; display:block; position:relative; z-index:1; }
+  .sb-photo .sig { position:absolute; left:0; right:0; bottom:3px; text-align:center; font-family:"Nothing You Could Do", cursive; font-size:20px; color:var(--ink); }
+  .front .t1 { width:90px; left:40px; top:-12px; transform:rotate(3deg); }
+  .sb-swatch { position:absolute; left:-18px; top:-14px; width:96px; height:80px; transform:rotate(-9deg); z-index:-1;
+    background: linear-gradient(135deg, var(--coral) 0 33%, var(--cream) 33% 66%, var(--sage) 66%); box-shadow:0 3px 8px rgba(0,0,0,.25); }
+  .sb-facts { list-style:none; margin:0; padding:0; color:#e9e3d6; }
+  .sb-facts li { padding:10px 0; border-top:1px solid rgba(233,227,214,.22); font-size:16px; line-height:1.4; }
+  .sb-facts li:first-child { border-top:0; }
+  .sb-facts .label { display:block; color:#b9b3a8; font-size:11px; margin-bottom:2px; }
+  /* 3. actions: primary is visibly stronger */
+  .sb-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .sb-actions > a { min-width:0; }
+  .ticket { position:relative; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:56px; padding:0 22px 0 24px; color:var(--ink); text-decoration:none; background:var(--sky);
+    font-family:"DM Mono", ui-monospace, monospace; font-weight:600; font-size:18px; white-space:nowrap; box-shadow:0 4px 10px rgba(0,0,0,.25); transition:transform 200ms var(--ease), box-shadow 200ms;
+    -webkit-mask: radial-gradient(circle 4px at 0 50%, transparent 97%, #000) left/8px 12px repeat-y, radial-gradient(circle 4px at 100% 50%, transparent 97%, #000) right/8px 12px repeat-y, linear-gradient(#000,#000) center/calc(100% - 14px) 100% no-repeat; }
+  .ticket.primary { background:var(--coral); }
+  .ticket:hover, .ticket:focus-visible { transform:translateY(-3px); box-shadow:0 8px 16px rgba(0,0,0,.3); }
+  .ticket .go-i { font-size:18px; transition:transform 200ms var(--ease); }
+  .ticket:hover .go-i { transform:translateX(4px); }
+  /* 4. tertiary */
+  .front.sb .open { align-self:center; }
+  @media (max-width:820px){
+    .front.sb { padding:36px 22px 28px; }
+    .sb-mid { grid-template-columns:1fr; justify-items:center; }
+    .sb-actions { grid-template-columns:1fr; }
+  }
+
+  /* archive card cover (printed labels, handwritten answers) */
+  .closed { aspect-ratio:auto; }
+  .front.sb { position:relative; gap:24px; padding:44px 84px 30px 44px; }
+  .sb-card { position:relative; background:#f4f2ee; color:var(--ink); padding:30px 22px 24px; box-shadow:0 10px 24px rgba(0,0,0,.35); transform:rotate(-1.2deg);
+    background-image: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1.2px); background-size:5px 5px; }
+  .sb-card .card-top { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:12px; }
+  .sb-card .brand { font-size:34px; font-weight:600; letter-spacing:-.04em; line-height:1; }
+  .sb-card .grid { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--ink); }
+  .sb-card .cell { position:relative; min-height:64px; padding:10px 12px 22px; border-right:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+  .sb-card .cell:nth-child(2n+1):not(.full) { }
+  .sb-card .cell.full { grid-column:1 / -1; border-right:0; }
+  .sb-card .grid .cell:nth-child(3) { border-right:0; }
+  .sb-card .grid .cell:last-child { border-bottom:0; }
+  .sb-card .cell .label { position:absolute; left:8px; bottom:5px; font-size:10px; letter-spacing:.04em; color:var(--ink); }
+  .hand { font-family:"Nothing You Could Do", cursive; font-size:21px; line-height:1.35; color:#1f2a44; display:block; }
+  .hand.big { font-size:40px; line-height:1.1; margin:2px 0 0; font-weight:400; letter-spacing:0; }
+  .sb-card .window { position:relative; margin-top:16px; border:1px solid var(--ink); padding:16px; display:flex; justify-content:center; }
+  .sb-card .sleeve { position:relative; width:220px; padding:10px; background:rgba(255,255,255,.55); box-shadow:inset 0 0 0 1px rgba(255,255,255,.9), 0 2px 6px rgba(0,0,0,.08); }
+  .sb-card .sleeve img { display:block; width:100%; height:200px; object-fit:cover; object-position:50% 22%; }
+  .sb-card .clip2 { position:absolute; right:calc(50% - 128px); top:6px; width:16px; height:56px; border:2px solid #6c6a66; border-radius:9px; z-index:2; }
+  .sb-card .clip2::after { content:""; position:absolute; left:3px; top:6px; width:6px; height:38px; border:2px solid #6c6a66; border-radius:5px; }
+  .ticket { font-weight:600; }
+
+  /* ---- washi tapes (pure CSS, from the tape reference) ---- */
+  .washi { position:absolute; display:block; height:26px; width:112px; z-index:4; pointer-events:none; opacity:.93;
+    clip-path: polygon(0 12%, 3% 0, 97% 0, 100% 14%, 97% 32%, 100% 52%, 96% 72%, 100% 100%, 3% 100%, 0 84%, 3% 64%, 0 44%, 3% 26%);
+    box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .w-gingham-coral { background:
+      linear-gradient(90deg, rgba(235,163,140,.55) 50%, transparent 0) 0 0/12px 12px,
+      linear-gradient(rgba(235,163,140,.55) 50%, transparent 0) 0 0/12px 12px, #fbefe9; }
+  .w-gingham-navy { background:
+      linear-gradient(90deg, rgba(52,73,122,.75) 50%, transparent 0) 0 0/10px 10px,
+      linear-gradient(rgba(52,73,122,.75) 50%, transparent 0) 0 0/10px 10px, #f4f2ee; }
+  .w-gingham-lav { background:
+      linear-gradient(90deg, rgba(180,170,215,.5) 50%, transparent 0) 0 0/12px 12px,
+      linear-gradient(rgba(180,170,215,.5) 50%, transparent 0) 0 0/12px 12px, #f6f4fb; }
+  .w-grid { background:
+      linear-gradient(90deg, rgba(35,35,35,.55) 1px, transparent 1px) 0 0/11px 11px,
+      linear-gradient(rgba(35,35,35,.55) 1px, transparent 1px) 0 0/11px 11px, #f7f5f1; }
+  .w-grid-kraft { background:
+      linear-gradient(90deg, rgba(60,45,30,.55) 1px, transparent 1px) 0 0/12px 12px,
+      linear-gradient(rgba(60,45,30,.55) 1px, transparent 1px) 0 0/12px 12px, #c9ad88; }
+  .w-kraft { background:#c9ad88 radial-gradient(rgba(255,255,255,.18) 1px, transparent 1.5px) 0 0/6px 6px;
+    clip-path: polygon(0 20%, 5% 6%, 10% 14%, 30% 4%, 60% 10%, 90% 2%, 100% 18%, 96% 40%, 100% 62%, 95% 82%, 100% 100%, 70% 94%, 40% 100%, 10% 92%, 0 100%, 4% 70%, 0 46%); }
+  .w-sage { background:#aab38f; }
+  .w-blush { background:#efc9c3; }
+
+  /* ---- ID card cover (inspired by an ID-card reference: underlined fill-in lines, mono print, photo-booth photo, rubber stamp) ---- */
+  .mono { font-family:"DM Mono", ui-monospace, monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink); margin:0; line-height:1.5; }
+  .mono.b { font-weight:500; }
+  .idc { position:relative; background:#f8f6f1; color:var(--ink); padding:22px 22px 16px; border-radius:6px; box-shadow:0 12px 26px rgba(0,0,0,.35); transform:rotate(-1deg); }
+  .idc-top { display:grid; grid-template-columns:1fr auto; gap:16px; align-items:start; }
+  .idc-head .idc-valid { margin-top:12px; flex-direction:row; align-items:baseline; gap:6px; }
+  .idc-fields { margin-top:16px !important; }
+  .idc-fields dd { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .idc-brand { font-weight:700; font-size:26px; letter-spacing:-.02em; line-height:1; margin-bottom:8px; }
+  .idc-top .mono { max-width:22ch; }
+  .idc-valid { display:flex; flex-direction:column; align-items:flex-start; white-space:nowrap; }
+  .idc-valid .hand { font-size:18px; margin-top:-2px; }
+  .idc-body { display:grid; grid-template-columns:1fr auto; gap:18px; align-items:end; margin-top:18px; }
+  .idc-fields { margin:0; display:flex; flex-direction:column; gap:12px; }
+  .idc-fields > div { display:flex; align-items:flex-end; gap:8px; }
+  .idc-fields dt { white-space:nowrap; padding-bottom:4px; }
+  .idc-fields dd { margin:0; flex:1; min-width:0; border-bottom:1.5px solid var(--ink); font-family:"Nothing You Could Do", cursive; font-size:19px; line-height:1.3; color:#1f2a44; padding:0 2px 2px; }
+  .idc-fields .hand.big { font-size:34px; line-height:1.05; margin:0; }
+  .idc-photo { position:relative; width:132px; padding:8px; }
+  .idc-photo img { display:block; width:116px; height:148px; object-fit:cover; object-position:50% 18%; filter:grayscale(1) contrast(1.05); }
+  .idc-photo .corners { position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(var(--ink),var(--ink)) top left/14px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) top left/2px 14px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) top right/14px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) top right/2px 14px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) bottom left/14px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) bottom left/2px 14px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) bottom right/14px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) bottom right/2px 14px no-repeat; }
+  .stamp { position:absolute; width:84px; height:84px; left:-46px; bottom:-26px; color:rgba(52,73,122,.62); transform:rotate(-14deg); font-family:"DM Mono", monospace; mix-blend-mode:multiply; }
+  .idc-foot { display:flex; justify-content:space-between; margin-top:16px; padding-top:10px; border-top:1px solid #d8d2c6; }
+  @media (max-width:820px){ .idc-body { grid-template-columns:1fr; } .idc-photo { justify-self:center; } .idc-top { flex-direction:column; } }
+
+  /* ---- type roles (3 fonts) ----
+     Instrument Serif: big display words only. DM Mono: all reading text, labels, nav, buttons. Nothing You Could Do: handwriting. */
+  body { font-size:15px; letter-spacing:.01em; }
+  h1, h2, .idc-brand, .who .name, .flyer .q, .card h2, .bcard .logo { font-family:"Instrument Serif", Georgia, serif !important; font-weight:400 !important; letter-spacing:-.01em !important; }
+  h1 { font-size:clamp(34px,4.2vw,52px); line-height:1; }
+  h2 { font-size:26px; line-height:1.1; }
+  .who .name { font-size:30px; }
+  .idc-brand { font-size:40px; line-height:.9; }
+  .label, .tab, .sidetab, .btn, .ticket, .open { text-transform:uppercase; letter-spacing:.08em; }
+  .ticket { font-size:14px; font-weight:500; }
+  p { font-size:15px; line-height:1.65; }
+  .hand.big, .idc-fields .hand.big { font-family:"Nothing You Could Do", cursive !important; }
+
+  /* ---- from the "fonts your audience will read" reference ---- */
+  h1, h2, .idc-brand { letter-spacing:-.025em !important; }
+  /* highlighted words sit on a halftone paper block instead of a marker swipe */
+  .hl { background: radial-gradient(rgba(61,49,40,.16) .8px, transparent 1.1px) 0 0/4px 4px, var(--sky); padding:0 .14em; border-radius:2px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .hl.pink { background: radial-gradient(rgba(61,49,40,.14) .8px, transparent 1.1px) 0 0/4px 4px, #f4b6b0; color:#a3271f; }
+  .hl.ink { background: radial-gradient(rgba(255,255,255,.08) .8px, transparent 1.1px) 0 0/4px 4px, var(--ink); color:var(--pearl); }
+  /* dotted oval badge for tiny notes */
+  .oval { display:inline-flex; align-items:center; justify-content:center; text-align:center; padding:14px 22px; border-radius:50%; border:3px dotted var(--navy); font-family:"DM Mono", monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; line-height:1.3; }
+  .asterisk { display:inline-block; width:34px; height:34px; color:#b3261e; }
+
+  /* ---- process stack: perforated stage tickets, one open at a time ---- */
+  :root { --olive2:#c9ad5a; }
+  .proc-title { font-size:44px !important; text-transform:uppercase; text-align:center; margin:0 0 4px; }
+  .proc-sub { text-align:center; font-size:13px; color:var(--muted); margin:0 auto 16px; }
+  .proc { list-style:none; margin:0; padding:0; filter: drop-shadow(0 3px 4px rgba(0,0,0,.12)); }
+  .st { background:var(--c); margin-top:-10px; position:relative;
+    -webkit-mask: radial-gradient(circle 6px at 50% 0, transparent 96%, #000) top/18px 100% repeat-x;
+    mask: radial-gradient(circle 6px at 50% 0, transparent 96%, #000) top/18px 100% repeat-x; }
+  .st:first-child { margin-top:0; }
+  .st-row { width:100%; display:flex; justify-content:space-between; gap:12px; align-items:center; min-height:52px; padding:16px 16px 10px; border:0; background:none; cursor:pointer;
+    font-family:"DM Mono", monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:underline; text-underline-offset:3px; text-align:left; }
+  .st-row:hover span:last-child { transform:translateX(-3px); }
+  .st-row span:last-child { text-align:right; transition:transform 200ms var(--ease); }
+  .st-body { display:grid; grid-template-rows:0fr; transition: grid-template-rows 300ms var(--ease); }
+  .st-body > p { overflow:hidden; margin:0; padding:0 16px; font-size:14px; line-height:1.55; max-width:none; }
+  .st-row[aria-expanded="true"] + .st-body { grid-template-rows:1fr; }
+  .st-row[aria-expanded="true"] + .st-body > p { padding:0 16px 16px; }
+
+  /* post-its: classic yellow squares with pen handwriting, like the polaroid + post-it reference */
+  .pi { background:#f6c94e !important; font-family:"Nothing You Could Do", cursive !important; font-size:20px !important; line-height:1.35 !important; color:#1d1a16; padding:18px 18px 22px !important;
+    box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 6px 12px -4px rgba(0,0,0,.18) !important; }
+  .pi b { font-weight:400; text-decoration:underline; text-underline-offset:3px; }
+  /* every photo is a black-and-white instant print */
+  .page img, .bcard img { filter:grayscale(1) contrast(1.05); }
+
+  /* active tab must win: inactive tabs sit lower and quieter, tucked behind the page; the current one rises, is full colour and is marked */
+  .tabs { position:relative; z-index:7 !important; }
+  .tab { position:relative; z-index:1; transform:translateY(0); box-shadow: inset 0 -10px 10px -8px rgba(0,0,0,.22) !important; filter:saturate(.55) brightness(1.04); opacity:.78; box-shadow:none; transition:transform 200ms var(--ease), filter 200ms, opacity 200ms; }
+  .tab:hover { transform:translateY(-3px); filter:none; opacity:1; }
+  .tab[aria-current="page"] { transform:translateY(-10px); padding-bottom:24px; margin-bottom:-10px; filter:none; opacity:1; font-weight:500; box-shadow:0 -3px 8px rgba(0,0,0,.10); position:relative; z-index:10; }
+  .tab[aria-current="page"]::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--ink); margin-right:8px; vertical-align:middle; transform:translateY(-1px); }
+
+  /* page-turn arrows, like the corner of a book page */
+  .foot { align-items:center; }
+  .turn { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 4px; color:var(--ink); text-decoration:none; font-family:"DM Mono", monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  .turn .arr { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--ink); font-size:16px; transition:transform 200ms var(--ease), background 200ms, color 200ms; }
+  .turn:hover .arr, .turn:focus-visible .arr { background:var(--ink); color:var(--pearl); }
+  .turn.prev:hover .arr { transform:translateX(-3px); }
+  .turn.next:hover .arr { transform:translateX(3px); }
+  .turn .lbl { opacity:.75; }
+  .page { padding-bottom:84px !important; }
+
+  /* ---- real page curl (StPageFlip): every page carries its content while it turns; all pages share one height ---- */
+  #main.spread { display:block; min-height:0; }
+  #flip .page { overflow:hidden; }
+  #flip .page.left { border-radius:6px 0 0 6px; }
+  #flip .page.right { border-radius:0 6px 6px 0; }
+  .turner { display:none !important; }
+  .stf__parent { margin:0 auto; }
+
+  /* ---- smaller book that fits a laptop screen ---- */
+  .book { max-width:100%; }
+  .closed { width:min(440px, 100%); }
+  .desk { padding-bottom:40px; }
+  .who { margin-top:10px; }
+  .tabs { margin-top:12px; max-width:900px; }
+  .page { padding:30px 32px 70px !important; }
+  .page.right { padding-left:52px !important; }
+  #flip .page h1 { font-size:clamp(30px,3.2vw,40px); }
+  #flip .page p { font-size:14px; line-height:1.6; }
+  #flip .card { padding:10px 12px; margin-bottom:10px; }
+  .foot { left:32px !important; right:32px !important; bottom:12px !important; }
+  .right .foot { left:52px !important; }
+  .proc-title { font-size:34px !important; }
+  .st-row { min-height:44px; padding:12px 14px 8px; }
+  .front.sb { padding:34px 64px 26px 34px; gap:18px; }
+  .idc-brand { font-size:32px; }
+  .idc-fields .hand.big { font-size:28px; }
+  .idc-photo img { width:96px; height:122px; }
+  .idc-photo { width:112px; }
+  .proto { display:none; }
+  /* ---- cover colour options (pick one; prototype switcher bottom-left) ---- */
+  :root, body[data-cover="kraft"] { --cover:#b8956a; --cover-l:#c4a277; --cover-d:#a58358; --cover-dd:#8a6c46; --on-cover:#3d3128; }
+  body[data-cover="sage"]  { --cover:#8e9a74; --cover-l:#9aa680; --cover-d:#7f8a66; --cover-dd:#6a7454; --on-cover:#1c2216; }
+  body[data-cover="terra"] { --cover:#a8604a; --cover-l:#b56c55; --cover-d:#95533f; --cover-dd:#7b4331; --on-cover:#ffffff; }
+  body[data-cover="cream"] { --cover:#e3d6bf; --cover-l:#ebdfca; --cover-d:#d6c7ad; --cover-dd:#c2b193; --on-cover:#3d3128; }
+  .closed .front .open { color:var(--on-cover) !important; opacity:.85; }
+  .elastic, .closed .front::after { background:#3d3128 !important; }
+  /* keep the tickets clear of the band now that there is a spine */
+  .front.sb { padding:34px 60px 26px 44px !important; }
+  .ticket { padding:0 14px 0 18px !important; font-size:13px !important; }
+  /* shorter, slimmer divider tabs: only the label sticks out */
+  .sidetabs { right:auto !important; left:calc(100% - 18px) !important; align-items:flex-start; gap:5px !important; top:64px !important; }
+  .sidetab { width:146px !important; min-height:40px !important; padding:0 12px 0 30px !important; font-size:11px !important; letter-spacing:.06em !important; justify-content:flex-start !important; }
+  /* tickets stack, so the label and arrow always fit (primary first) */
+  .sb-actions { grid-template-columns:1fr !important; gap:10px !important; max-width:300px; margin:0 auto; width:100%; }
+  .ticket { justify-content:space-between !important; min-height:50px !important; padding:0 22px 0 24px !important; font-size:13px !important; }
+  /* tickets: strong contrast against any cover colour. Primary = ink with cream text, secondary = cream with ink */
+  .ticket.primary { background:#3d3128 !important; color:#f6f1e4 !important; }
+  .ticket:not(.primary) { background:#f6f1e4 !important; color:#3d3128 !important; box-shadow: inset 0 0 0 2px #3d3128, 0 4px 10px rgba(0,0,0,.2) !important; }
+  .closed .front .open { opacity:1 !important; font-weight:500; }
+  /* compact project cards so every spread fits its page */
+  #flip .card.work-card { gap:12px; padding:10px 12px; }
+  #flip .card.work-card .thumb { width:64px; height:52px; }
+  #flip .card h2 { font-size:22px !important; margin:4px 0 2px; }
+  #flip .card p { font-size:13px; }
+  #flip .letter .ln { margin-top:2px; }
+  #flip .letter .err { min-height:14px; line-height:14px; font-size:12px; }
+  #flip .letter .help { font-size:12px; line-height:16px; margin:2px 0 4px; }
+
+  /* ---- phone: a top-bound notepad, one sheet per section, flips up over the spiral ---- */
+  @media (max-width:820px){
+    .book { width:auto !important; }
+    .book .cover, .book .rings, .book .elastic, .book .stack, .book .plate { display:none !important; }
+    .pad { position:relative; background:var(--cover); border-radius:14px; padding:26px 10px 14px; box-shadow:0 14px 30px rgba(35,30,25,.25); }
+    .padtop { position:absolute; left:0; right:0; top:-10px; height:32px; z-index:5; display:flex; justify-content:center; }
+    .padrings { display:flex; justify-content:space-between; width:86%; }
+    .padrings i { display:block; width:12px; height:30px; border:3px solid #9aa0a4; border-radius:8px; background:linear-gradient(90deg,#c9cdd0,#8e9498); box-shadow:0 2px 2px rgba(0,0,0,.25); }
+    .padstack { position:relative; perspective:1600px; }
+    .padpage { background:var(--paper); border-radius:4px; box-shadow:0 2px 0 #e7e0d2, 0 4px 0 #ddd6c7, 0 6px 8px rgba(0,0,0,.08);
+      background-image: linear-gradient(to right, transparent 22px, rgba(176,122,124,.4) 22px 23px, transparent 23px), repeating-linear-gradient(transparent 0 29px, #e6e0d4 29px 30px);
+      background-position:0 0, 0 18px; transform-origin:50% 0; backface-visibility:hidden; }
+    .padstack .padpage:not(:last-child) { position:absolute; inset:0 0 auto 0; }
+    .padsheet { padding:30px 18px 10px 34px; }
+    .padsheet .page, .padsheet .foot { display:none; }
+    .padsheet h1 { font-size:34px !important; }
+    .padsheet .pi { position:relative !important; transform:rotate(-1deg) !important; }
+    .padrule { border:0; border-top:1px dashed #cfc8ba; margin:24px 0; }
+    .padnav { display:flex; justify-content:space-between; align-items:center; padding:10px 14px 14px; border-top:1px solid var(--line); }
+    .padno { font-family:"DM Mono", monospace; font-size:12px; color:var(--muted); }
+    .padnav .turn .lbl { display:inline; }
+    .flip-up { z-index:3; animation: padUp 420ms cubic-bezier(.55,0,.25,1) forwards; }
+    .flip-down { z-index:3; animation: padDown 420ms cubic-bezier(.2,.7,.3,1); }
+    @keyframes padUp { to { transform: rotateX(100deg); opacity:.2; } }
+    @keyframes padDown { from { transform: rotateX(100deg); opacity:.2; } to { transform:none; opacity:1; } }
+    /* closed notepad: bound at the top */
+    .closed .front::before { left:0 !important; right:0 !important; top:-14px !important; bottom:auto !important; width:auto !important; height:26px !important; border-radius:10px 10px 0 0 !important;
+      background: linear-gradient(180deg, var(--cover-dd), var(--cover-d)) !important; }
+    .closed .front > .hinge { left:0 !important; right:0 !important; top:12px !important; bottom:auto !important; width:auto !important; height:2px !important; }
+    .closed .front::after, .closed .ribbon2 { display:none !important; }
+    .closed { padding-left:0 !important; margin-top:20px; }
+    .closed .front { border-radius:4px 4px 12px 12px !important; }
+    .closed { display:flex; flex-direction:column; }
+    .closed .pages { display:none !important; }
+    .closed .front { order:1; box-shadow: 0 3px 0 #efe8da, 0 6px 0 #e3dccd, 0 9px 0 #efe8da, 0 18px 30px rgba(35,30,25,.25) !important; }
+    .sidetabs { order:2; position:static !important; left:auto !important; margin-top:26px !important; flex-direction:row !important; flex-wrap:wrap; justify-content:center; gap:8px !important; }
+    .sidetab { width:auto !important; padding:0 14px !important; border-radius:8px !important; box-shadow:0 2px 5px rgba(0,0,0,.1) !important; }
+    .swatches { bottom:auto; top:auto; position:static; margin:24px auto 0; width:max-content; }
+  }
+  .swatches { position:fixed; left:16px; bottom:16px; z-index:200; display:flex; gap:8px; align-items:center; background:#fff; padding:8px 12px; border-radius:999px; box-shadow:0 4px 14px rgba(0,0,0,.12); font-family:"DM Mono", monospace; font-size:12px; }
+  .swatches button { width:30px; height:30px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.2); cursor:pointer; }
+  .swatches button[aria-pressed="true"] { box-shadow:0 0 0 2px var(--ink); }
+  /* ---- the closed cover reads as a real hardback book ---- */
+  .closed { padding-left:18px; }
+  /* page block: visible paper edges on the right and bottom, slightly offset like a real book */
+  .closed .pages { inset:6px -10px -10px 22px !important; border-radius:2px 8px 8px 2px !important;
+    background: repeating-linear-gradient(90deg, #fbf8f1 0 1px, #e3dccd 1px 2px) right/12px 100% no-repeat,
+                repeating-linear-gradient(0deg, #fbf8f1 0 1px, #e3dccd 1px 2px) bottom/100% 12px no-repeat, #efe8da !important;
+    box-shadow: 0 28px 50px -10px rgba(35,30,25,.35), 0 8px 14px rgba(35,30,25,.18) !important; }
+  /* cover board: linen texture, rounded fore-edge, bevel */
+  .closed .front { border-radius:4px 12px 12px 4px !important;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 1px, transparent 1px 3px),
+      linear-gradient(100deg, var(--cover-d) 0%, var(--cover-l) 30%, var(--cover) 70%, var(--cover-d) 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset -3px 0 6px rgba(0,0,0,.25), inset 0 -3px 6px rgba(0,0,0,.2) !important; }
+  /* spine with a hinge groove */
+  .closed .front::before { content:""; position:absolute; left:-18px; top:0; bottom:0; width:30px; border-radius:6px 0 0 6px; pointer-events:none;
+    background: linear-gradient(90deg, var(--cover-dd) 0%, var(--cover-d) 45%, var(--cover-dd) 70%, var(--cover) 100%);
+    box-shadow: inset 2px 0 3px rgba(255,255,255,.08); }
+  .closed .front > .hinge { position:absolute; left:16px; top:0; bottom:0; width:2px; background:rgba(0,0,0,.28); box-shadow:1px 0 0 rgba(255,255,255,.06); pointer-events:none; }
+  /* ribbon bookmark peeking out at the bottom */
+  .closed .ribbon2 { position:absolute; left:58%; bottom:-34px; width:16px; height:44px; background:#c8564b; z-index:-1;
+    clip-path: polygon(0 0,100% 0,100% 100%,50% 78%,0 100%); box-shadow:0 2px 3px rgba(0,0,0,.2); }
+  /* Vera's photo stays in full colour (Vera) */
+  .idc-photo img, img[alt="Vera Tornes"] { filter:none !important; }
+  /* cover answers must never be cut off */
+  .idc-fields dd { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; font-size:16px !important; }
+  .idc-fields .hand.big { font-size:28px !important; }
+  /* stamp sits on the photo's lower corner, away from the text */
+  .stamp { left:auto !important; right:-12px !important; bottom:-34px !important; width:76px !important; height:76px !important; }
+  #flip .page.right { padding-right:48px !important; }
+  #flip .letter textarea { height:80px; }
+  #flip .letter .help { margin-bottom:6px; }
+  #flip .letter .btn { margin-top:4px; }
+  @media (max-width:820px){
+    .who { flex-wrap:wrap; } .who .role { order:3; width:100%; }
+    .tabs { padding:0 8px; position:sticky; top:0; background:var(--pearl); padding-top:8px; z-index:50; overflow-x:auto; flex-wrap:nowrap; }
+    .tab { flex:0 0 auto; padding:10px 14px 14px; font-size:13px; }
+    .spread { grid-template-columns:1fr; min-height:0; }
+    .page.left { border-radius:6px 6px 0 0; box-shadow:none; } .page.right { border-radius:0 0 6px 6px; box-shadow: inset 0 18px 20px -18px rgba(0,0,0,.18); }
+    .page { padding:32px 22px 56px; } .page.right { padding-left:44px; background-image: linear-gradient(to right, transparent 30px, rgba(176,122,124,.4) 30px 31px, transparent 31px), repeating-linear-gradient(transparent 0 31px, #e2dccf 31px 32px); }
+    .foot { left:22px; right:22px; } .right .foot { left:44px; }
+    .rings, .elastic, .turner, .coverlid { display:none; }
+    .row { flex-direction:column; }
+  }
+  @media (prefers-reduced-motion: reduce){ *, *::before, *::after { transition-duration:1ms !important; animation-duration:1ms !important; } .coverlid { display:none; } }
+  /* ---- chosen cover: terracotta, striped on computers ---- */
+  @media (min-width:821px){
+    body[data-cover="terra"] .closed .front {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, transparent 0 22px, rgba(251,243,234,.55) 22px 26px, transparent 26px 34px, rgba(251,243,234,.22) 34px 36px, transparent 36px 58px),
+        linear-gradient(100deg, var(--cover-d) 0%, var(--cover-l) 30%, var(--cover) 70%, var(--cover-d) 100%) !important; }
+    body[data-cover="terra"] .book .cover {
+      background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(251,243,234,.55) 22px 26px, transparent 26px 34px, rgba(251,243,234,.22) 34px 36px, transparent 36px 58px), var(--cover) !important; }
+  }
+  /* on terracotta the dark primary ticket gets a cream rim so its edge still stands out */
+  body[data-cover="terra"] .ticket.primary { box-shadow: inset 0 0 0 2px #f6f1e4, 0 4px 10px rgba(0,0,0,.25) !important; }
+  @media (max-width:820px){ .swatches { position:static !important; margin:24px auto 0 !important; width:max-content; } }
+  .idc-brand { white-space:nowrap; }
+  .idc-brand .asterisk { width:20px !important; height:20px !important; }
+  /* side tabs fit their label: short words, short tabs */
+  @media (min-width:821px){ .sidetab { width:auto !important; padding:0 16px 0 32px !important; } }
+  /* ---- hardback build: front board / page block / back board, like a real closed book ---- */
+  @media (min-width:821px){
+    .closed { isolation:isolate; }
+    .closed .backboard { position:absolute; z-index:-2; top:8px; right:-9px; bottom:-11px; left:2px; border-radius:4px 13px 13px 4px;
+      background: linear-gradient(90deg, var(--cover-dd), var(--cover-d)); box-shadow: 0 26px 44px -12px rgba(35,30,25,.38), 0 6px 10px rgba(35,30,25,.18); }
+    /* pages sit inside the boards: only a thin, slightly curved edge shows on the right and bottom */
+    .closed .pages { z-index:-1 !important; top:4px !important; right:-6px !important; bottom:-7px !important; left:26px !important; border-radius:2px 10px 10px 2px !important; box-shadow:none !important;
+      background:
+        repeating-linear-gradient(90deg, #fbf8f1 0 1px, #e6dfd0 1px 2px) right / 7px 100% no-repeat,
+        repeating-linear-gradient(0deg, #fbf8f1 0 1px, #e6dfd0 1px 2px) bottom / 100% 8px no-repeat,
+        #efe8da !important; }
+    .closed .pages::after { content:""; position:absolute; inset:0; border-radius:inherit; box-shadow: inset -2px -2px 3px rgba(0,0,0,.12); }
+    /* the front board is a touch thicker: a dark lip along its right and bottom edge */
+    .closed .front { box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset -3px 0 6px rgba(0,0,0,.22), inset 0 -3px 6px rgba(0,0,0,.18), 1px 2px 0 var(--cover-dd) !important; }
+    .closed .ribbon2 { bottom:-40px !important; z-index:-3 !important; }
+  }
+  /* ---- size to the screen and centre: the cover scales up on big screens; the book is centred on the page ---- */
+  @media (min-width:821px){
+    .closed { transform: translateX(0) scale(var(--cover-scale, 1)) !important; transform-origin: top center; margin-left:auto; margin-right:auto;
+      margin-bottom: calc((var(--cover-scale, 1) - 1) * 640px + 40px); }
+  }
+  @media (min-width:821px){
+    .closed { width:440px !important; }
+    .closed .front { position:relative !important; height:var(--front-h, auto); justify-content:center; }
+    .closed { margin-bottom: calc((var(--front-h, 640px) * var(--cover-scale, 1)) - var(--front-h, 640px) + 40px) !important; }
+  }
+  /* ---- touch targets: everything clickable is at least 44x44px with at least 8px between targets ---- */
+  .swatches button { width:44px !important; height:44px !important; }
+  .skip:focus { min-height:44px; display:inline-flex; align-items:center; }
+  .tab-on-letter button { min-width:44px !important; min-height:44px !important; }
+  .sidetabs { gap:8px !important; }
+  .sidetab { min-height:44px !important; }
+  .tabs { gap:8px !important; }
+  .chips, .ctas { gap:10px !important; }
+  .padnav .turn, .turn { min-height:44px; min-width:44px; }
+  .turn .arr { width:44px !important; height:44px !important; }
+  .rings { transition: opacity 120ms ease; }
+  body.turning .rings, body.turning .elastic { opacity:0; }
+  .who { margin-bottom:6px; }
+  /* ---- cover buttons as die-cut stickers that still read as buttons ----
+     clear label + arrow, white die-cut edge, lifted shadow, hover lifts and peels a corner, press pushes it flat */
+  .sb-actions { gap:16px !important; }
+  .ticket { -webkit-mask:none !important; mask:none !important; border-radius:999px !important; min-height:54px !important;
+    padding:0 22px 0 26px !important; font-size:14px !important; letter-spacing:.08em;
+    box-shadow: 0 0 0 4px #fffdf8, 0 6px 14px -4px rgba(35,30,25,.45), 0 2px 3px rgba(35,30,25,.25) !important;
+    position:relative; overflow:visible; transition: transform 180ms var(--ease), box-shadow 180ms !important; }
+  .ticket.primary { background:#3d3128 !important; color:#fffdf8 !important; transform:rotate(-1.5deg); }
+  .ticket:not(.primary) { background:#f4b6b0 !important; color:#3d3128 !important; transform:rotate(1.2deg); }
+  .ticket .go-i { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.16); font-size:16px; }
+  .ticket:not(.primary) .go-i { background:rgba(61,49,40,.10); }
+  /* peel: a little folded corner appears on hover */
+  .ticket::after { content:""; position:absolute; right:10px; bottom:-2px; width:0; height:0; border-radius:0 0 10px 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0) 50%, #fffdf8 50%); box-shadow:-2px -2px 3px rgba(0,0,0,.12); transition: width 180ms var(--ease), height 180ms var(--ease); }
+  .ticket:hover, .ticket:focus-visible { transform: rotate(0deg) translateY(-3px) !important;
+    box-shadow: 0 0 0 4px #fffdf8, 0 12px 20px -6px rgba(35,30,25,.5), 0 3px 5px rgba(35,30,25,.25) !important; }
+  .ticket:hover::after, .ticket:focus-visible::after { width:18px; height:18px; }
+  .ticket:active { transform: rotate(0deg) translateY(0) scale(.98) !important; box-shadow: 0 0 0 4px #fffdf8, 0 2px 4px rgba(35,30,25,.3) !important; }
+  body[data-cover="terra"] .ticket.primary { box-shadow: 0 0 0 4px #fffdf8, 0 6px 14px -4px rgba(35,30,25,.45) !important; }
+  /* first visit: the two stickers are slapped onto the cover, one after the other */
+  .slap { animation: slap 420ms cubic-bezier(.2,1.4,.4,1) both; }
+  .slap.second { animation-delay: 140ms; }
+  @keyframes slap { 0% { opacity:0; transform: translateY(-14px) scale(1.25) rotate(-8deg); } 70% { opacity:1; } 100% { opacity:1; } }
+  @media (prefers-reduced-motion: reduce){ .slap { animation:none; } }
+  .sb-actions .ticket:not(.primary) { box-shadow: 0 0 0 4px #fffdf8, 0 6px 14px -4px rgba(35,30,25,.45), 0 2px 3px rgba(35,30,25,.25) !important; }
+  .sb-actions .ticket:not(.primary):hover { box-shadow: 0 0 0 4px #fffdf8, 0 12px 20px -6px rgba(35,30,25,.5), 0 3px 5px rgba(35,30,25,.25) !important; }
+  /* no fake peel corner: hover just straightens and lifts the sticker */
+  .ticket::after { display:none !important; }
+  /* smaller stickers: still well above the 44px minimum */
+  .sb-actions { max-width:250px !important; gap:12px !important; }
+  .sb-actions .ticket { min-height:44px !important; padding:0 8px 0 18px !important; font-size:12px !important; box-shadow: 0 0 0 3px #fffdf8, 0 5px 10px -4px rgba(35,30,25,.45), 0 1px 2px rgba(35,30,25,.25) !important; }
+  .sb-actions .ticket .go-i { width:28px; height:28px; font-size:14px; }
+  .sb-actions { max-width:214px !important; }
+  .sb-actions .ticket { min-height:40px !important; font-size:11px !important; padding:0 6px 0 16px !important; }
+  .sb-actions .ticket .go-i { width:26px; height:26px; font-size:13px; }
+  /* stickers run parallel with an even gap (opposite tilts made a wedge) */
+  .sb-actions { gap:16px !important; transform:rotate(-1.2deg); }
+  .sb-actions .ticket.primary, .sb-actions .ticket:not(.primary) { transform:none; }
+  .sb-actions .ticket:hover, .sb-actions .ticket:focus-visible { transform:translateY(-3px) !important; }
+  .sb-actions .ticket:active { transform:scale(.98) !important; }
+  /* ---- CTAs side by side, each with one illustrated sticker (Open Stickers by Craftwork) ---- */
+  .sb-actions { grid-template-columns:1fr 1fr !important; max-width:none !important; width:100%; gap:14px !important; transform:none !important; }
+  .sb-actions .ticket { justify-content:center !important; gap:8px; padding:0 12px !important; font-size:11px !important; min-height:44px !important; }
+  .sb-actions .ticket.primary { transform:rotate(-2deg) !important; }
+  .sb-actions .ticket:not(.primary) { transform:rotate(1.5deg) !important; }
+  .sb-actions .ticket:hover, .sb-actions .ticket:focus-visible { transform:rotate(0) translateY(-3px) !important; }
+  .sb-actions .ticket .go-i { width:auto; height:auto; background:none !important; font-size:13px; }
+  /* the illustrated sticker sits on the button's corner, with a white die-cut edge, colours softened to suit the palette */
+  .stk { position:absolute; top:-22px; right:-12px; width:40px; height:40px; object-fit:contain; pointer-events:none;
+    filter: saturate(.7) drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fffdf8) drop-shadow(-2px 0 0 #fffdf8) drop-shadow(0 2px 0 #fffdf8) drop-shadow(0 -2px 0 #fffdf8) drop-shadow(0 3px 3px rgba(0,0,0,.25));
+    transform:rotate(12deg); transition:transform 180ms var(--ease); }
+  .ticket:not(.primary) .stk { right:auto; left:-14px; transform:rotate(-10deg); }
+  .ticket:hover .stk { transform:rotate(0deg) scale(1.08); }
+  /* stickers on the outer corners so they never bump into each other */
+  .ticket.primary .stk { right:auto; left:-16px; transform:rotate(-12deg); }
+  .ticket:not(.primary) .stk { left:auto; right:-14px; transform:rotate(10deg); }
+  .sb-actions { padding-right:14px; box-sizing:border-box; }
+  .ticket:not(.primary) .stk { right:18px !important; top:-26px; }
+  .stk { display:none !important; }
+  .bcard.work-at { margin:10px 0 20px; transform:rotate(-1deg); padding:18px 18px 10px; }
+  .bcard.work-at .logo { font-family:"Instrument Serif", serif; font-weight:400; font-size:30px; }
+  .bcard.work-at p { font-size:13px; line-height:1.5; margin:0 0 4px; }
+  .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+</head>
+<body data-cover="terra">
+  <div class="swatches" role="group" aria-label="Try a cover colour">Cover:
+    <button type="button" aria-label="Kraft" title="Kraft" style="background:#b8956a" aria-pressed="false" onclick="cov('kraft',this)"></button>
+    <button type="button" aria-label="Sage" title="Sage" style="background:#8e9a74" onclick="cov('sage',this)"></button>
+    <button type="button" aria-label="Terracotta" title="Terracotta" style="background:#a8604a" aria-pressed="true" onclick="cov('terra',this)"></button>
+    <button type="button" aria-label="Cream linen" title="Cream linen" style="background:#e3d6bf" onclick="cov('cream',this)"></button>
+  </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="proto">Prototype v15: the <b>real page curl</b>. Pages keep their content while they turn and are all the same height, so nothing jumps. Turn pages with the corner arrows, the ← → keys, the tabs, or by dragging a page corner.</p>
+
+  <header class="who">
+    <a class="name" href="#cover">Vera Tornes<small>UX design portfolio</small></a>
+    <a class="cta" href="#contact">Work with me</a>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Notebook sections"></nav>
+
+  <div class="desk">
+    <section class="closed hidden" id="closed" aria-label="Notebook cover">
+      <div class="backboard" aria-hidden="true"></div>
+      <div class="pages" aria-hidden="true"></div>
+      <span class="ribbon2" aria-hidden="true"></span>
+      <nav class="sidetabs" id="sidetabs" aria-label="Notebook sections"></nav>
+      <div class="front sb" id="front">
+        <span class="hinge" aria-hidden="true"></span>
+        <!-- hierarchy: 1 name, 2 what I do, 3 primary actions, 4 open notebook. Decoration stays small and behind. -->
+        <div class="idc">
+          <span class="washi w-gingham-coral" style="left:-30px; top:-8px; transform:rotate(-30deg); width:92px" aria-hidden="true"></span>
+          <span class="washi w-grid" style="right:-28px; top:-6px; transform:rotate(30deg); width:86px" aria-hidden="true"></span>
+          <div class="idc-top">
+            <div class="idc-head">
+              <div class="idc-brand">PORTFOLIO <svg class="asterisk" style="width:26px;height:26px;vertical-align:top;margin-left:2px" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="9" rx="4.2" ry="9" transform="rotate(0 20 20)"/><ellipse cx="20" cy="9" rx="4.2" ry="9" transform="rotate(60 20 20)"/><ellipse cx="20" cy="9" rx="4.2" ry="9" transform="rotate(120 20 20)"/><ellipse cx="20" cy="9" rx="4.2" ry="9" transform="rotate(180 20 20)"/><ellipse cx="20" cy="9" rx="4.2" ry="9" transform="rotate(240 20 20)"/><ellipse cx="20" cy="9" rx="4.2" ry="9" transform="rotate(300 20 20)"/></g></svg></div>
+              <p class="mono">The holder of this card is a certified UX designer</p>
+            </div>
+            <div class="idc-photo">
+              <span class="corners" aria-hidden="true"></span>
+              <img src="vera.png" alt="Vera Tornes" width="116" height="148">
+              <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+                <defs><path id="ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+                <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <text font-size="11" letter-spacing="2.2" fill="currentColor"><textPath href="#ring">UX DESIGN · NORWAY · USERS FIRST ·</textPath></text>
+                <text x="60" y="67" text-anchor="middle" font-size="20" fill="currentColor" font-weight="600">V.T.</text>
+              </svg>
+            </div>
+          </div>
+          <dl class="idc-fields">
+            <div><dt class="mono">Name:</dt><dd><h1 class="hand big">Vera Tornes</h1></dd></div>
+            <div><dt class="mono">Specialty:</dt><dd class="hand">insight, UI &amp; UX fixes</dd></div>
+            <div><dt class="mono">Believes in:</dt><dd class="hand">users over guesses</dd></div>
+            <div><dt class="mono">Works at:</dt><dd class="hand">TinkerTank</dd></div>
+            <div><dt class="mono">Worked with:</dt><dd class="hand">Everviz, Guru Finans</dd></div>
+          </dl>
+        </div>
+        <div class="sb-actions">
+          <a class="ticket primary" href="#work">See my work <span class="go-i" aria-hidden="true">→</span></a>
+          <a class="ticket" href="#contact">Work with me <span class="go-i" aria-hidden="true">→</span></a>
+        </div>
+        <button type="button" class="open" onclick="location.hash='home'">Open the notebook <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <div class="book" id="book">
+      <div class="cover" aria-hidden="true"></div>
+      <div class="stack" aria-hidden="true"></div>
+      <div class="plate" aria-hidden="true">Vera Tornes · UX Portfolio</div>
+      <main class="spread" id="main" tabindex="-1"><div id="flip"></div></main>
+      <div class="rings" id="rings" aria-hidden="true"></div>
+      <div class="elastic" aria-hidden="true"></div>
+      <div class="turner" id="turner" aria-hidden="true"><div class="face"></div><div class="face back"></div></div>
+      
+    </div>
+  </div>
+
+<script>
+// slap the stickers on once per visit, after the cover has appeared
+function slapStickers(){ try { if (sessionStorage.getItem('slapped')) return; sessionStorage.setItem('slapped','1'); } catch(e) {}
+  const t = document.querySelectorAll('.sb-actions .ticket'); t.forEach((el,i) => { el.classList.add('slap'); if (i) el.classList.add('second');
+    el.addEventListener('animationend', () => el.classList.remove('slap','second'), { once:true }); }); }
+
+// fit the closed cover to the screen height (never smaller than designed, at most 1.4x)
+function bookSize(){ const h = Math.max(600, Math.min(780, window.innerHeight - 170)); return { h, w: Math.round(h * 0.72) }; }
+// the closed book is exactly one page of the open book (plus its cover board), so it doesn't change size when it opens
+function fitCover(){
+  if (isPhone()) { document.documentElement.style.removeProperty('--cover-scale'); document.documentElement.style.removeProperty('--front-h'); return; }
+  const { h, w } = bookSize(), naturalW = 440, sc = (w + 28) / naturalW;
+  document.documentElement.style.setProperty('--cover-scale', sc.toFixed(4));
+  document.documentElement.style.setProperty('--front-h', ((h + 28) / sc).toFixed(1) + 'px');
+}
+window.addEventListener('DOMContentLoaded', fitCover); window.addEventListener('resize', fitCover);
+function cov(c,b){ document.body.dataset.cover=c; document.querySelectorAll('.swatches button').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); }
+const S = {
+  home: { color:'var(--cream)', label:'Home', left:`
+      <div class="label">UX designer · Norway</div>
+      <h1>Hi, I'm Vera. I turn <span class="hl">messy problems</span> into products people enjoy.</h1>
+      <p>I find out what your users need, design the interface, and fix what's in the way, and I show you the difference.</p>
+      <div class="ctas"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="#contact">Work with me</a></div>
+      <div class="label" style="margin-top:34px">What I do</div>
+      <div class="chips"><a class="chip" href="#services"><i style="background:var(--pink)"></i>User insight</a><a class="chip" href="#services"><i style="background:var(--sky)"></i>UI design</a><a class="chip" href="#services"><i style="background:var(--butter)"></i>UX improvement</a></div>`,
+    right:`
+      <div class="label">Selected work</div>
+      <a class="card work-card" href="#work" style="margin-top:14px"><span class="thumb" style="background:var(--sky)"></span><span><span class="badge">Client work</span><h2>Checkout, rebuilt</h2><p>6 steps → 2 · <b>+38% sales</b></p></span></a>
+      <a class="card work-card" href="#work"><span class="thumb" style="background:var(--butter)"></span><span><span class="badge">Client work</span><h2>Support tickets halved</h2><p><b>−50% tickets</b> in 2 months</p></span></a>
+      <a class="card work-card" href="#work"><span class="thumb" style="background:var(--lav)"></span><span><span class="badge school">School project</span><h2>Library app redesign</h2><p><b>5 of 5</b> testers finished the task</p></span></a>
+      <p class="next"><a class="go" href="#work">See all my work <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
+  work: { color:'var(--sky)', label:'Work', left:`
+      <div class="label">Section 02 · Work</div>
+      <h1>Things I've made better.</h1>
+      <p>Client work first. School projects are labelled, because honest beats impressive.</p>
+      <a class="card" href="#work" style="position:relative"><span class="tape" style="left:40%;top:-11px;transform:rotate(-3deg)"></span><span class="badge">Client work</span><h2>Checkout, rebuilt</h2><p>6 steps → 2 · +38% sales</p></a>`,
+    right:`
+      <a class="card" href="#work"><span class="badge">Client work</span><h2>Support tickets halved</h2><p>−50% tickets in 2 months</p></a>
+      <a class="card" href="#work"><span class="badge school">School project</span><h2>Library app redesign</h2><p>5 of 5 testers finished the task</p></a>
+      <p class="next"><a class="go" href="#contact">Like what you see? Work with me <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
+  clients: { color:'var(--coral)', label:'Clients', left:`
+      <div class="label">Section 03 · Who I've worked with</div>
+      <h1>Teams who trusted me with their product.</h1>
+      <a class="bcard" href="#work" style="transform:rotate(-1.5deg)"><span class="clipped" aria-hidden="true"></span>
+        <div class="logo">Everviz</div><div class="what">UX improvement · UI design</div>
+        <blockquote>[A short quote from someone at Everviz goes here. To be supplied.]</blockquote><cite>Name, role at Everviz</cite></a>`,
+    right:`
+      <a class="bcard" href="#work" style="transform:rotate(1.2deg); margin-top:40px"><span class="clipped" aria-hidden="true"></span>
+        <div class="logo">Guru Finans</div><div class="what">User insight · UX improvement</div>
+        <blockquote>[A short quote from someone at Guru Finans goes here. To be supplied.]</blockquote><cite>Name, role at Guru Finans</cite></a>
+      <p class="next"><a class="go" href="#contact">Your team could be next <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
+  services: { color:'var(--sage)', label:'Services', left:`
+      <div class="label">Section 04 · Services</div>
+      <h1>What I can do for you.</h1>
+      <h2>User insight</h2><p>Find out what your users actually need, and why they get stuck.</p>
+      <h2>UI design</h2><p>A product that looks trustworthy and is easy to use.</p>
+      <h2>UX improvement</h2><p>Fix what's costing you customers.</p>
+      <a class="btn" href="#contact">Ask what I'd do for you</a>`,
+    right:`
+      <h2 class="proc-title">The (process)</h2>
+      <p class="proc-sub">Click a stage to see what happens.</p>
+      <ol class="proc"><li class="st" style="--c:var(--olive2)"><button type="button" class="st-row" aria-expanded="true" onclick="stage(this)"><span>Stage One</span><span>Listen</span></button><div class="st-body"><p>We talk about your product, your goals and what's not working. You get a short written plan.</p></div></li><li class="st" style="--c:var(--sky)"><button type="button" class="st-row" aria-expanded="false" onclick="stage(this)"><span>Stage Two</span><span>Learn from users</span></button><div class="st-body"><p>I interview and observe real users, so we know where they get stuck and why.</p></div></li><li class="st" style="--c:var(--cream)"><button type="button" class="st-row" aria-expanded="false" onclick="stage(this)"><span>Stage Three</span><span>Sketch & test</span></button><div class="st-body"><p>Quick sketches and clickable prototypes, tested with users before anything is built.</p></div></li><li class="st" style="--c:#f6efcf"><button type="button" class="st-row" aria-expanded="false" onclick="stage(this)"><span>Stage Four</span><span>Design</span></button><div class="st-body"><p>Polished screens and a simple design system your developers can build from.</p></div></li><li class="st" style="--c:var(--sage)"><button type="button" class="st-row" aria-expanded="false" onclick="stage(this)"><span>Stage Five</span><span>Measure</span></button><div class="st-body"><p>After launch we check the numbers: did sign-ups, sales or support tickets move?</p></div></li><li class="st" style="--c:var(--coral)"><button type="button" class="st-row" aria-expanded="false" onclick="stage(this)"><span>Stage Six</span><span>Hand off</span></button><div class="st-body"><p>Files, notes and a walkthrough, so your team can keep going without me.</p></div></li></ol>`},
+  about: { color:'var(--cream)', label:'About', left:`
+      <div class="label">Section 05 · About</div>
+      <h1>Who you'd be working with.</h1>
+      <p>Adaptive, creative and responsible. I start by listening, because the real problem is rarely the one on the brief.</p>
+      <div style="position:relative;width:180px;height:210px;background:#fff;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,.1);transform:rotate(-3deg);margin:18px 0 0 12px"><span class="tape" style="left:44px;top:-10px;transform:rotate(3deg)"></span><img src="vera.png" alt="Vera Tornes" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block"></div>`,
+    right:`
+      <div class="label">Currently</div>
+      <div class="bcard work-at"><span class="clipped" aria-hidden="true"></span>
+        <div class="logo">TinkerTank</div>
+        <div class="what">UX consultant · product studio in Bergen</div>
+        <p>A small studio that builds, designs and invests in simple products. I work on the design side: user research, interaction design and UI.</p>
+        <a class="go" href="https://tinkertank.no/" target="_blank" rel="noopener">tinkertank.no<span class="visually-hidden"> (opens in a new tab)</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11L11 5M6 5h5v5"/></svg></span></a>
+      </div>
+      <div class="label">How I work</div>
+      <p>You get a clear plan up front, a short update every week, and designs you can test before anything gets built.</p>
+      <p class="hand" style="font-size:30px;margin-top:8px">Vera Tornes</p>
+      <p class="next" style="display:flex;gap:24px;flex-wrap:wrap"><a class="go" href="#work">See my work <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="go" href="#contact">Work with me <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
+  contact: { color:'var(--coral)', label:'Contact', left:`
+      <div class="label">Section 06 · Contact</div>
+      <div class="flyer" role="group" aria-labelledby="q">
+        <span class="tape" style="left:42%; top:-11px; transform:rotate(2deg)" aria-hidden="true"></span>
+        <h1 class="q" id="q">what do you need?</h1>
+        <div class="strips">
+          <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>Understand my users</span></button>
+          <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>A new design</span></button>
+          <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>Fix what's broken</span></button>
+          <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>Not sure yet</span></button>
+        </div>
+      </div>
+      <p class="hint">Tear off a strip. It goes on your letter. Change your mind any time.</p>
+      <div class="pi" style="background:var(--butter); transform:rotate(-1.5deg); width:280px"><b>My promise:</b> a clear plan up front, weekly updates, no surprises.</div>`,
+    right:`
+      <div class="label">A letter to Vera</div>
+      <form class="letter" id="letter" novalidate onsubmit="send(event)">
+        <div class="re" id="picked" aria-live="polite"><span class="lbl">Re:</span><span class="none">← tear off what you need</span></div>
+        <div class="ln"><label for="n">From: *</label><input id="n" required autocomplete="name" placeholder="Type your name"></div>
+        <div class="err" id="n-err"></div>
+        <div class="ln"><label for="e">Email: *</label><input id="e" type="email" required autocomplete="email" placeholder="you@company.com"></div>
+        <div class="err" id="e-err"></div>
+        <label for="m">Dear Vera, *</label>
+        <textarea id="m" required placeholder="What's going on with your product? What would you like to change?"></textarea>
+        <div class="help">A few sentences is plenty. I'll reply by email.</div>
+        <div class="err" id="m-err"></div>
+        <button class="btn" id="sendbtn">Send letter</button>
+      </form>
+      <div class="typed" id="typed" aria-live="polite"></div>`},
+};
+const order = Object.keys(S);
+let cur = null, timer;
+const spread = document.getElementById('main'), tabs = document.getElementById('tabs'), turner = document.getElementById('turner');
+for (let i = 0; i < 16; i++) document.getElementById('rings').appendChild(document.createElement('i'));
+order.forEach(k => { const t = document.createElement('a'); t.className='sidetab'; t.href='#'+k; t.textContent=S[k].label; t.style.background=S[k].color; document.getElementById('sidetabs').appendChild(t); });
+order.forEach(k => { const a = document.createElement('a'); a.className='tab'; a.href='#'+k; a.dataset.k=k; a.textContent=S[k].label; a.style.background=S[k].color; tabs.appendChild(a); });
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(max-width:820px)').matches;
+
+function pageHTML(k, side){
+  const s = S[k], i = order.indexOf(k);
+  if (side === 'left') {
+    const prevK = i === 0 ? 'cover' : order[i-1], prevLbl = i === 0 ? 'Cover' : S[prevK].label;
+    return `<div class="page left" data-k="${k}">${s.left}<div class="foot"><a class="turn prev" href="#${prevK}" aria-label="Previous page: ${prevLbl}"><span class="arr" aria-hidden="true">←</span><span class="lbl">${prevLbl}</span></a><span>${String(i*2+1).padStart(2,'0')}</span></div></div>`;
+  }
+  const nextK = order[i+1], nextLbl = nextK ? S[nextK].label : null;
+  const nextA = nextK ? `<a class="turn next" href="#${nextK}" aria-label="Next page: ${nextLbl}"><span class="lbl">${nextLbl}</span><span class="arr" aria-hidden="true">→</span></a>`
+                      : `<a class="turn next" href="#cover" aria-label="Close the notebook"><span class="lbl">Close</span><span class="arr" aria-hidden="true">↺</span></a>`;
+  return `<div class="page right" data-k="${k}">${s.right}<div class="foot"><span>${String(i*2+2).padStart(2,'0')}</span>${nextA}</div></div>`;
+}
+let book = null, syncing = false, pending = null;
+function goToPage(target){
+  if (reduce()) { book.turnToPage(target); return; }
+  if (book.getState() !== 'read') { pending = target; return; }
+  pending = null; if (book.getCurrentPageIndex() !== target) book.flip(target, 'top');
+}
+function drainPending(){ if (pending === null || book.getState() !== 'read') return; const t = pending; pending = null; if (book.getCurrentPageIndex() !== t) book.flip(t, 'top'); }
+function markTab(k){
+  [...tabs.children].forEach(t => t.dataset.k === k ? t.setAttribute('aria-current','page') : t.removeAttribute('aria-current'));
+  document.title = (k === 'home' ? '' : S[k].label + ' · ') + 'Vera Tornes · UX Design Portfolio';
+}
+const isPhone = () => window.matchMedia('(max-width:820px)').matches;
+let pad = null;
+function padHTML(k){
+  const s = S[k], i = order.indexOf(k), prevK = i === 0 ? 'cover' : order[i-1], nextK = order[i+1];
+  const prevLbl = i === 0 ? 'Cover' : S[prevK].label, nextLbl = nextK ? S[nextK].label : 'Close';
+  return `<article class="padpage" data-k="${k}">
+    <div class="padsheet">${s.left}<hr class="padrule">${s.right}</div>
+    <nav class="padnav" aria-label="Page">
+      <a class="turn prev" href="#${prevK}"><span class="arr" aria-hidden="true">←</span><span class="lbl">${prevLbl}</span></a>
+      <span class="padno">${String(i+1).padStart(2,'0')} / ${String(order.length).padStart(2,'0')}</span>
+      <a class="turn next" href="#${nextK || 'cover'}"><span class="lbl">${nextLbl}</span><span class="arr" aria-hidden="true">${nextK ? '→' : '↺'}</span></a>
+    </nav></article>`;
+}
+function initPad(k){
+  document.getElementById('flip').innerHTML = '<div class="pad" id="pad"><div class="padtop" aria-hidden="true"><span class="padrings"></span></div><div class="padstack" id="padstack">' + padHTML(k) + '</div></div>';
+  const rings = document.querySelector('.padrings'); for (let i = 0; i < 11; i++) rings.appendChild(document.createElement('i'));
+  pad = document.getElementById('padstack'); markTab(k);
+}
+function padGo(k){
+  const old = pad.querySelector('.padpage:last-child'), fwd = order.indexOf(k) > order.indexOf(old.dataset.k);
+  const fresh = document.createRange().createContextualFragment(padHTML(k)).firstElementChild;
+  markTab(k);
+  if (reduce() && !isPhone() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { old.replaceWith(fresh); window.scrollTo({top:0}); return; }
+  if (fwd) {
+    // going forward: the current sheet flips up over the spiral, revealing the next one underneath
+    pad.insertBefore(fresh, old); old.classList.add('flip-up');
+    old.addEventListener('animationend', () => old.remove(), { once:true });
+  } else {
+    // going back: the previous sheet flips down from the spiral onto the pad
+    fresh.classList.add('flip-down'); pad.appendChild(fresh);
+    fresh.addEventListener('animationend', () => { fresh.classList.remove('flip-down'); old.remove(); }, { once:true });
+  }
+  document.getElementById('pad').scrollIntoView({ block:'start', behavior:'smooth' });
+}
+function initBook(k){
+  if (isPhone()) { initPad(k); return; }
+  const el = document.getElementById('flip');
+  el.innerHTML = order.map(x => pageHTML(x,'left') + pageHTML(x,'right')).join('');
+  if (!window.St) { el.innerHTML = '<p style="padding:40px">Could not load the page-turn library.</p>'; return; }
+  const { h, w } = bookSize();
+  const wide = window.innerWidth > 820;
+  if (wide) { document.getElementById('book').style.width = (2 * w) + 'px'; document.getElementById('tabs').style.maxWidth = (2 * w) + 'px'; }
+  book = new St.PageFlip(el, { width:w, height:h, size:'fixed', minWidth:280, maxWidth:w, minHeight:h, maxHeight:h,
+    showCover:false, usePortrait:!wide, autoSize:true, maxShadowOpacity:0.35, flippingTime:650, drawShadow:true,
+    disableFlipByClick:true, clickEventForward:true, mobileScrollSupport:true, swipeDistance:40, startPage: order.indexOf(k) * 2 });
+  book.loadFromHTML(el.querySelectorAll('.page'));
+  // when a page is turned by dragging a corner, keep the address bar and the tabs in sync
+  book.on('flip', e => {
+    if (pending !== null) return;            // the user already asked for another page; don't overwrite it
+    const nk = order[Math.floor(e.data / 2)]; if (!nk || nk === cur) return;
+    cur = nk; markTab(nk); syncing = true; location.hash = nk;   // a corner drag: keep URL and tabs in sync
+  });
+  // play a queued request only after the library has fully settled on the new page
+  book.on('changeState', e => {
+    // hide the spiral rings while a page is moving, so they never sit on top of the turning page
+    document.body.classList.toggle('turning', e.data !== 'read');
+    if (e.data === 'read') setTimeout(drainPending, 60);
+  });
+  markTab(k);
+}
+const closedEl = document.getElementById('closed'), bookEl = document.getElementById('book'), front = document.getElementById('front');
+function showClosed(){ setTimeout(slapStickers, 250);
+
+  cur = 'cover'; front.classList.remove('opening');
+  closedEl.classList.remove('hidden'); bookEl.classList.add('hidden'); document.body.classList.add('is-closed');
+  [...tabs.children].forEach(t => t.removeAttribute('aria-current'));
+  document.title = 'Vera Tornes · UX Design Portfolio';
+}
+function openTo(k){
+  document.body.classList.remove('is-closed');
+  const reveal = () => { closedEl.classList.add('hidden'); bookEl.classList.remove('hidden');
+    if (!book && !pad) initBook(k); else if (pad) padGo(k); else { book.turnToPage(order.indexOf(k) * 2); markTab(k); }
+    spread.focus({ preventScroll:true }); };
+  if (reduce()) { reveal(); return; }
+  front.classList.add('opening'); setTimeout(reveal, 420);
+}
+function show(k){
+  if (syncing) { syncing = false; return; }
+  if (k === '' || k === 'cover') { showClosed(); return; }
+  if (!S[k]) k = 'home';
+  if (k === cur) return;
+  const deepLink = cur === null, wasClosed = cur === 'cover' || deepLink;
+  cur = k;
+  if (deepLink) { document.body.classList.remove('is-closed'); closedEl.classList.add('hidden'); bookEl.classList.remove('hidden'); initBook(k); return; }
+  if (wasClosed) { openTo(k); return; }
+  if (pad) padGo(k); else goToPage(order.indexOf(k) * 2);
+  markTab(k);
+}
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (e.altKey || e.metaKey || e.ctrlKey) return;
+  const all = ['cover', ...order], i = all.indexOf(cur ?? 'cover');
+  if (e.key === 'ArrowRight' && i < all.length - 1) { location.hash = all[i+1]; }
+  if (e.key === 'ArrowLeft' && i > 0) { location.hash = all[i-1]; }
+});
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+// landing on the site with no section shows the closed notebook; deep links open straight to their page
+show(location.hash.slice(1));
+
+function stage(b){ const open = b.getAttribute('aria-expanded') === 'true'; b.closest('.proc').querySelectorAll('.st-row').forEach(x => x.setAttribute('aria-expanded','false')); b.setAttribute('aria-expanded', String(!open)); }
+function tear(el){
+  if (el.getAttribute('aria-pressed') === 'true') return;
+  el.parentElement.querySelectorAll('.strip').forEach(s => s.setAttribute('aria-pressed','false'));
+  const label = el.textContent.trim(), from = el.getBoundingClientRect(), box = document.getElementById('picked');
+  el.setAttribute('aria-pressed','true'); el.blur();
+  const land = () => {
+    box.innerHTML = `<span class="lbl">Re:</span><span class="tab-on-letter">${label}<button type="button" aria-label="Remove ${label}" onclick="untear()">×</button></span>`;
+    document.getElementById('n').focus({ preventScroll:true });
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { land(); return; }
+  const to = box.getBoundingClientRect();
+  const f = document.createElement('div'); f.className = 'flying';
+  f.style.cssText = `left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px`;
+  f.innerHTML = `<span>${label}</span>`; document.body.appendChild(f);
+  const dx = to.left + 60 - from.left, dy = to.top - from.top - from.height / 2 + 22;
+  f.animate([
+    { transform:'translate(0,0) rotate(0deg)' },
+    { transform:`translate(${dx * .5}px, ${dy * .5 - 60}px) rotate(50deg)`, offset:.5 },
+    { transform:`translate(${dx}px, ${dy}px) rotate(90deg) scale(.6)`, opacity:.2 }
+  ], { duration:550, easing:'cubic-bezier(.22,1,.36,1)' }).finished.then(() => { f.remove(); land(); });
+}
+function untear(){
+  document.querySelectorAll('.strip').forEach(s => s.setAttribute('aria-pressed','false'));
+  document.getElementById('picked').innerHTML = '<span class="lbl">Re:</span><span class="none">← tear off what you need</span>';
+}
+function send(e){
+  e.preventDefault();
+  const f = document.getElementById('letter'), checks = [['n','Please add your name.'],['e','Please add an email I can reply to, like you@company.com.'],['m','Tell me a little about your product.']];
+  let firstBad = null;
+  checks.forEach(([id,msg]) => { const el = document.getElementById(id), ok = el.checkValidity() && el.value.trim();
+    document.getElementById(id+'-err').textContent = ok ? '' : msg; el.setAttribute('aria-invalid', !ok); if (!ok && !firstBad) firstBad = el; });
+  if (firstBad) { firstBad.focus(); return; }
+  const b = document.getElementById('sendbtn'); b.disabled = true; b.textContent = 'Sending…';
+  setTimeout(() => {
+    f.style.transition = 'transform 500ms cubic-bezier(.55,0,.2,1), opacity 500ms'; f.style.transform = 'translateY(-30px)'; f.style.opacity = 0;
+    const msg = "Thanks, I'll get back to you within 2 days.  — V.", t = document.getElementById('typed'); let i = 0;
+    setTimeout(function tick(){ if (i <= msg.length) { t.textContent = msg.slice(0, i++); setTimeout(tick, 35 + Math.random()*35); } }, 500);
+  }, 600);
+}
+</script>
+</body>
+</html>
