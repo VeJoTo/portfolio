@@ -1060,6 +1060,9 @@
   .flyer.is-sent .strip { opacity:.45; cursor:default !important; filter:saturate(.4); }
   .flyer.is-sent .strip:hover { transform:none !important; }
   .flyer.is-sent { position:relative; }
+
+  .typed .more-q { display:block; margin-top:22px; font-family:"Nunito", system-ui, sans-serif; font-size:16px; line-height:1.5; }
+  .typed .more-q .go { display:inline-flex; min-height:44px; align-items:center; font-weight:700; text-decoration:underline !important; text-decoration-thickness:1.5px; text-underline-offset:4px; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
@@ -1504,7 +1507,7 @@ function send(e){
   const b = document.getElementById('sendbtn'); b.disabled = true; b.textContent = 'Sending…';
   lockRequest();
   const env = document.getElementById('envelope'), t = document.getElementById('typed');
-  const thanks = () => { f.style.display='none'; env.style.display='none'; t.textContent = "Thanks, I'll get back to you as soon as possible. — V."; t.classList.add('show'); };
+  const thanks = () => { f.style.display='none'; env.style.display='none'; t.innerHTML = "Thanks, I'll get back to you as soon as possible. — V.<span class=\"more-q\">More questions? <a class=\"go\" href=\"mailto:vera@tinkertank.no\">vera@tinkertank.no</a></span>"; t.classList.add('show'); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { f.style.display='none'; thanks(); return; }
   // 1 the letter folds down into the envelope, 2 the flap closes, 3 the wax seal is pressed, 4 the envelope slides away, 5 thanks
   f.classList.add('folding'); env.classList.add('env-show');
