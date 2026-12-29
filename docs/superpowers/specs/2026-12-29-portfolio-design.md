@@ -193,5 +193,7 @@ Built up from Vera's references (brand guideline, notebook, tear-off flyer, type
 - **Name:** plain "Vera Tornes / UX design portfolio" text in the top-left corner, with no card and no header CTA. The CTAs live on the cover and the pages.
 - **Responsive:** 1024px and up shows the two-page book, which also sizes to fit the screen width. Below 1024px (phones and tablets) it becomes the top-bound notepad. There is no horizontal scroll, and touch targets are at least 44px at 375, 768, 1024 and 1440.
 - **Cover:** a "2★27" badge under the buttons: tilted dark number cards with a stitched red felt star in place of the 0.
-- **Clients:** a taped paper map of southern Norway (real coastline, Natural Earth via world-atlas) with pins for Bergen and Skien and a dashed route between them. The Everviz = Bergen and Guru Finans = Skien pairing needs Vera's confirmation.
+- **Clients:** a taped paper map of southern Norway (real coastline, Natural Earth via world-atlas) with pins for Bergen and Skien and a dashed route between them. Vera confirmed Everviz is in Bergen and Guru Finans is in Skien.
 - Tear-off strips no longer swing out over the page edge, and nothing moves while a page is turning.
+
+- UX review and full content inventory: `docs/superpowers/specs/2026-12-29-ux-review-and-content.md`.
