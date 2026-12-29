@@ -147,7 +147,7 @@
     transition: border-color 150ms, background 150ms, box-shadow 150ms; }
   .letter input::placeholder, .letter textarea::placeholder { color:#a8a296; font-style:italic; }
   .letter input:hover, .letter textarea:hover { border-bottom-color:var(--ink); background:#fff; }
-  .letter input:focus, .letter textarea:focus { outline:none; border-bottom-color:var(--ink); background:#fff; box-shadow:0 0 0 3px rgba(236,220,170,.9); }
+
   .letter input[aria-invalid="true"], .letter textarea[aria-invalid="true"] { border-bottom-color:#a03a32; }
   .letter textarea { width:100%; resize:vertical; height:150px; margin-top:6px; border:1px solid #cfc8ba; border-bottom:2px solid #8c867b; border-radius:4px;
     background-image: repeating-linear-gradient(transparent 0 27px, #ece6da 27px 28px); background-position:0 6px; background-attachment:local; }
@@ -944,9 +944,9 @@
   }
 
   /* text fields: obvious when you're in one */
-  input[type=text], input[type=email], textarea { transition: box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease; }
-  input[type=text]:hover, input[type=email]:hover, textarea:hover { background-color:#fff !important; }
-  input[type=text]:focus, input[type=email]:focus, textarea:focus {
+  input:not([type=hidden]), textarea { transition: box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+  input:not([type=hidden]):hover, textarea:hover { background-color:#fff !important; }
+  input:not([type=hidden]):focus, textarea:focus {
     outline:none !important; background-color:#fff !important; border-bottom-color:#2b2320 !important;
     box-shadow: 0 0 0 2px #2b2320, 0 0 0 5px rgba(201,85,62,.28) !important; border-radius:4px; caret-color:#c9553e; }
   /* phones: selected tab gets a clear marker now that the dot is gone */
@@ -1312,7 +1312,7 @@ const S = {
       <div class="label">A letter to Vera</div>
       <form class="letter" id="letter" novalidate onsubmit="send(event)">
         <div class="re" id="picked" aria-live="polite"><span class="lbl">Re:</span><span class="none">—</span></div>
-        <div class="ln"><label for="n">From: *</label><input id="n" required autocomplete="name" placeholder="Type your name"></div>
+        <div class="ln"><label for="n">From: *</label><input type="text" id="n" required autocomplete="name" placeholder="Type your name"></div>
         <div class="err" id="n-err"></div>
         <div class="ln"><label for="e">Email: *</label><input id="e" type="email" required autocomplete="email" placeholder="you@company.com"></div>
         <div class="err" id="e-err"></div>
