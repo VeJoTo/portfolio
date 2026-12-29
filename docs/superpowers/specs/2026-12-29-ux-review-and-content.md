@@ -111,7 +111,7 @@ Vera edits everything in the admin. **Bold** = needed for launch.
 - **Need options** (the tear-off strips): currently "Understand my users", "A new design", "Fix what's broken", "Not sure yet"
 - **Promise note**: currently "a clear plan up front, weekly updates, no surprises"
 - **Confirmation message** shown after sending, **auto-reply email text** to the sender
-- **Reply time** you commit to (e.g. "within 2 working days")
+- **Reply time**: "as soon as possible" (Vera, 2026-12-29)
 
 ### Messages (created by visitors, read in the admin)
 - Name, email, selected needs, message, date sent, status (new / replied / archived)

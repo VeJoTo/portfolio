@@ -1495,7 +1495,7 @@ function send(e){
   if (firstBad) { firstBad.focus(); return; }
   const b = document.getElementById('sendbtn'); b.disabled = true; b.textContent = 'Sending…';
   const env = document.getElementById('envelope'), t = document.getElementById('typed');
-  const thanks = () => { f.style.display='none'; env.style.display='none'; t.textContent = "Thanks, I'll get back to you within 2 days. — V."; t.classList.add('show'); };
+  const thanks = () => { f.style.display='none'; env.style.display='none'; t.textContent = "Thanks, I'll get back to you as soon as possible. — V."; t.classList.add('show'); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { f.style.display='none'; thanks(); return; }
   // 1 the letter folds down into the envelope, 2 the flap closes, 3 the wax seal is pressed, 4 the envelope slides away, 5 thanks
   f.classList.add('folding'); env.classList.add('env-show');
