@@ -212,3 +212,7 @@ Built up from Vera's references (brand guideline, notebook, tear-off flyer, type
 - **Type floor:** reading text 16px, small capital labels 13px, nothing smaller.
 - **Click feedback:** a red star spins out from the pointer on click (mouse only, skipped with Reduce Motion).
 - Cover ID card no longer has "Believes in".
+
+## Future ideas
+
+- **A new book every year, on a bookshelf** (Vera, 2026-12-29). Each year gets its own notebook: 2027 is the first, and the cover year badge changes each year. Earlier years stay available as books on a shelf that visitors can pull out and flip through. Not part of the first build. To keep it easy to add later, store projects, clients and cover details with the year (edition) they belong to.
