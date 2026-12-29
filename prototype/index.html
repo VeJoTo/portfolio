@@ -1063,6 +1063,13 @@
 
   .typed .more-q { display:block; margin-top:22px; font-family:"Nunito", system-ui, sans-serif; font-size:16px; line-height:1.5; }
   .typed .more-q .go { display:inline-flex; min-height:44px; align-items:center; font-weight:700; text-decoration:underline !important; text-decoration-thickness:1.5px; text-underline-offset:4px; }
+
+  /* seal: the red felt star from the cover instead of a V.T. wax seal */
+  .env-seal.env-star { background:none !important; box-shadow:none !important; width:62px !important; height:60px !important; margin:-30px 0 0 -31px !important; border-radius:0 !important;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+  .env-seal.env-star svg { width:100%; height:100%; display:block; transform:rotate(-8deg); }
+  .env-seal.env-star .felt { fill:#a8352a; stroke:#efe5d3; stroke-width:4; stroke-linejoin:round; }
+  .env-seal.env-star .stitch { fill:none; stroke:#efe5d3; stroke-width:2.4; stroke-dasharray:5 3.5; stroke-linejoin:round; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
@@ -1330,7 +1337,7 @@ const S = {
         <div class="err" id="m-err"></div>
         <button class="btn" id="sendbtn">Send mail</button>
       </form>
-      <div class="envelope" id="envelope" aria-hidden="true"><div class="env-back"></div><div class="env-paper"></div><div class="env-front"></div><div class="env-flap"></div><div class="env-seal">V.T.</div></div>
+      <div class="envelope" id="envelope" aria-hidden="true"><div class="env-back"></div><div class="env-paper"></div><div class="env-front"></div><div class="env-flap"></div><div class="env-seal env-star"><svg viewBox="0 0 100 96" aria-hidden="true"><path class="felt" d="M50 3l13.6 29.4 32 3.6-23.8 21.8 6.6 31.6L50 73.2 21.6 89.4l6.6-31.6L4.4 36l32-3.6z"/><path class="stitch" d="M50 13l10.4 22.4 24.4 2.8-18.2 16.6 5 24.2L50 66.6 28 79l5-24.2-18.2-16.6 24.4-2.8z"/></svg></div></div>
       <div class="typed" id="typed" aria-live="polite"></div>`},
 };
 const order = Object.keys(S);
