@@ -674,6 +674,9 @@
   #flip .page { box-shadow: inset 0 0 40px rgba(120,95,60,.10); }
   /* the corner arrow shares the class name 'next' with the 'Like what you see' paragraph style; undo that paragraph's margin and rule */
   .turn.next { margin:0 !important; padding-top:0 !important; border-top:0 !important; }
+  /* paper must stay warm cream: the grain only tints, it never darkens. Warm tan specks at low strength, no grey shadow */
+  #flip .page::before, .padpage::before, .idc::before, .bcard::before, .flyer::before { opacity:.28 !important; mix-blend-mode:normal !important; filter: sepia(.6) saturate(1.4) hue-rotate(-10deg); }
+  #flip .page { box-shadow: inset 0 0 30px rgba(196,160,110,.10) !important; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
