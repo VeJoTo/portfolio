@@ -1127,6 +1127,14 @@
   </div>
 
 <script>
+// The page-curl library prevents the default on every press inside the book so it can start a drag.
+// It lets links and buttons through, but not form fields, so fields could never get focus.
+// Stop those presses before they reach the library: the browser then focuses the field as normal.
+(() => {
+  const isField = t => t && t.closest && t.closest('input, textarea, select, label, [contenteditable="true"]');
+  ['mousedown', 'touchstart'].forEach(type => window.addEventListener(type, e => { if (isField(e.target)) e.stopPropagation(); }, { capture:true, passive:true }));
+})();
+
 // click feedback: the cursor itself spins. The real cursor hides for a moment and an identical star
 // takes its exact place (same size, same tip position), turns once while following the mouse, then hands back.
 (() => {
