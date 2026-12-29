@@ -634,6 +634,26 @@
   .bcard.work-at .logo { font-family:"Instrument Serif", serif; font-weight:400; font-size:30px; }
   .bcard.work-at p { font-size:13px; line-height:1.5; margin:0 0 4px; }
   .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  /* closed and open book start at the same height: keep the tab row's space while closed (just invisible) */
+  @media (min-width:821px){
+    body.is-closed .tabs { display:flex !important; visibility:hidden; }
+    .closed { margin-top:var(--closed-nudge, 0px) !important; }
+  }
+  .idc-head { display:flex; flex-direction:column; justify-content:space-between; align-self:stretch; }
+  .idc-name { margin-top:auto !important; padding-top:18px; }
+  /* the book itself is a programmatic focus target for screen readers, not a control: no focus ring around it */
+  #main:focus, #main:focus-visible { outline:none !important; box-shadow:none !important; }
+  /* smaller photo so the card has no empty gap; stamp moves to the photo's top-left corner, clear of the text */
+  .idc-photo img { width:88px !important; height:104px !important; }
+  .idc-photo { width:104px !important; }
+  .stamp { right:auto !important; left:-34px !important; top:-16px !important; bottom:auto !important; width:70px !important; height:70px !important; }
+  .idc-head { justify-content:flex-start; }
+  /* buttons line up with the card above: same width, same tilt, equal halves, rims kept inside the card's edges */
+  .sb-actions { padding:0 4px !important; transform:rotate(-1deg) !important; gap:14px !important; }
+  .sb-actions .ticket.primary, .sb-actions .ticket:not(.primary) { transform:none !important; }
+  .sb-actions .ticket:hover, .sb-actions .ticket:focus-visible { transform:translateY(-3px) !important; }
+  /* stamp sits on the photo's bottom-left corner, off the text */
+  .stamp { left:-30px !important; top:auto !important; bottom:-22px !important; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
@@ -669,7 +689,7 @@
           <div class="idc-top">
             <div class="idc-head">
               <div class="idc-brand">PORTFOLIO <svg class="asterisk" style="width:26px;height:26px;vertical-align:top;margin-left:2px" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="9" rx="4.2" ry="9" transform="rotate(0 20 20)"/><ellipse cx="20" cy="9" rx="4.2" ry="9" transform="rotate(60 20 20)"/><ellipse cx="20" cy="9" rx="4.2" ry="9" transform="rotate(120 20 20)"/><ellipse cx="20" cy="9" rx="4.2" ry="9" transform="rotate(180 20 20)"/><ellipse cx="20" cy="9" rx="4.2" ry="9" transform="rotate(240 20 20)"/><ellipse cx="20" cy="9" rx="4.2" ry="9" transform="rotate(300 20 20)"/></g></svg></div>
-              <p class="mono">The holder of this card is a certified UX designer</p>
+              <p class="mono">UX designer</p>
             </div>
             <div class="idc-photo">
               <span class="corners" aria-hidden="true"></span>
@@ -695,13 +715,11 @@
           <a class="ticket primary" href="#work">See my work <span class="go-i" aria-hidden="true">→</span></a>
           <a class="ticket" href="#contact">Work with me <span class="go-i" aria-hidden="true">→</span></a>
         </div>
-        <button type="button" class="open" onclick="location.hash='home'">Open the notebook <span aria-hidden="true">→</span></button>
       </div>
     </section>
     <div class="book" id="book">
       <div class="cover" aria-hidden="true"></div>
       <div class="stack" aria-hidden="true"></div>
-      <div class="plate" aria-hidden="true">Vera Tornes · UX Portfolio</div>
       <main class="spread" id="main" tabindex="-1"><div id="flip"></div></main>
       <div class="rings" id="rings" aria-hidden="true"></div>
       <div class="elastic" aria-hidden="true"></div>
@@ -717,6 +735,7 @@ function slapStickers(){ try { if (sessionStorage.getItem('slapped')) return; se
     el.addEventListener('animationend', () => el.classList.remove('slap','second'), { once:true }); }); }
 
 // fit the closed cover to the screen height (never smaller than designed, at most 1.4x)
+function alignClosed(){ if (isPhone()) return; const tabs = document.getElementById('tabs').getBoundingClientRect(); const desired = tabs.bottom - 14; const front = document.querySelector('.closed .front'); if (!front || document.getElementById('closed').classList.contains('hidden')) return; document.documentElement.style.setProperty('--closed-nudge','0px'); const now = front.getBoundingClientRect().top; document.documentElement.style.setProperty('--closed-nudge', Math.round(desired - now) + 'px'); }
 function bookSize(){ const h = Math.max(600, Math.min(780, window.innerHeight - 170)); return { h, w: Math.round(h * 0.72) }; }
 // the closed book is exactly one page of the open book (plus its cover board), so it doesn't change size when it opens
 function fitCover(){
@@ -725,7 +744,7 @@ function fitCover(){
   document.documentElement.style.setProperty('--cover-scale', sc.toFixed(4));
   document.documentElement.style.setProperty('--front-h', ((h + 28) / sc).toFixed(1) + 'px');
 }
-window.addEventListener('DOMContentLoaded', fitCover); window.addEventListener('resize', fitCover);
+window.addEventListener('DOMContentLoaded', () => { fitCover(); alignClosed(); }); window.addEventListener('resize', () => { fitCover(); alignClosed(); });
 function cov(c,b){ document.body.dataset.cover=c; document.querySelectorAll('.swatches button').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); }
 const S = {
   home: { color:'var(--cream)', label:'Home', left:`
@@ -742,16 +761,13 @@ const S = {
       <a class="card work-card" href="#work"><span class="thumb" style="background:var(--lav)"></span><span><span class="badge school">School project</span><h2>Library app redesign</h2><p><b>5 of 5</b> testers finished the task</p></span></a>
       <p class="next"><a class="go" href="#work">See all my work <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
   work: { color:'var(--sky)', label:'Work', left:`
-      <div class="label">Section 02 · Work</div>
       <h1>Things I've made better.</h1>
-      <p>Client work first. School projects are labelled, because honest beats impressive.</p>
       <a class="card" href="#work" style="position:relative"><span class="tape" style="left:40%;top:-11px;transform:rotate(-3deg)"></span><span class="badge">Client work</span><h2>Checkout, rebuilt</h2><p>6 steps → 2 · +38% sales</p></a>`,
     right:`
       <a class="card" href="#work"><span class="badge">Client work</span><h2>Support tickets halved</h2><p>−50% tickets in 2 months</p></a>
       <a class="card" href="#work"><span class="badge school">School project</span><h2>Library app redesign</h2><p>5 of 5 testers finished the task</p></a>
       <p class="next"><a class="go" href="#contact">Like what you see? Work with me <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
   clients: { color:'var(--coral)', label:'Clients', left:`
-      <div class="label">Section 03 · Who I've worked with</div>
       <h1>Teams who trusted me with their product.</h1>
       <a class="bcard" href="#work" style="transform:rotate(-1.5deg)"><span class="clipped" aria-hidden="true"></span>
         <div class="logo">Everviz</div><div class="what">UX improvement · UI design</div>
@@ -762,7 +778,6 @@ const S = {
         <blockquote>[A short quote from someone at Guru Finans goes here. To be supplied.]</blockquote><cite>Name, role at Guru Finans</cite></a>
       <p class="next"><a class="go" href="#contact">Your team could be next <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
   services: { color:'var(--sage)', label:'Services', left:`
-      <div class="label">Section 04 · Services</div>
       <h1>What I can do for you.</h1>
       <h2>User insight</h2><p>Find out what your users actually need, and why they get stuck.</p>
       <h2>UI design</h2><p>A product that looks trustworthy and is easy to use.</p>
@@ -773,7 +788,6 @@ const S = {
       <p class="proc-sub">Click a stage to see what happens.</p>
       <ol class="proc"><li class="st" style="--c:var(--olive2)"><button type="button" class="st-row" aria-expanded="true" onclick="stage(this)"><span>Stage One</span><span>Listen</span></button><div class="st-body"><p>We talk about your product, your goals and what's not working. You get a short written plan.</p></div></li><li class="st" style="--c:var(--sky)"><button type="button" class="st-row" aria-expanded="false" onclick="stage(this)"><span>Stage Two</span><span>Learn from users</span></button><div class="st-body"><p>I interview and observe real users, so we know where they get stuck and why.</p></div></li><li class="st" style="--c:var(--cream)"><button type="button" class="st-row" aria-expanded="false" onclick="stage(this)"><span>Stage Three</span><span>Sketch & test</span></button><div class="st-body"><p>Quick sketches and clickable prototypes, tested with users before anything is built.</p></div></li><li class="st" style="--c:#f6efcf"><button type="button" class="st-row" aria-expanded="false" onclick="stage(this)"><span>Stage Four</span><span>Design</span></button><div class="st-body"><p>Polished screens and a simple design system your developers can build from.</p></div></li><li class="st" style="--c:var(--sage)"><button type="button" class="st-row" aria-expanded="false" onclick="stage(this)"><span>Stage Five</span><span>Measure</span></button><div class="st-body"><p>After launch we check the numbers: did sign-ups, sales or support tickets move?</p></div></li><li class="st" style="--c:var(--coral)"><button type="button" class="st-row" aria-expanded="false" onclick="stage(this)"><span>Stage Six</span><span>Hand off</span></button><div class="st-body"><p>Files, notes and a walkthrough, so your team can keep going without me.</p></div></li></ol>`},
   about: { color:'var(--cream)', label:'About', left:`
-      <div class="label">Section 05 · About</div>
       <h1>Who you'd be working with.</h1>
       <p>Adaptive, creative and responsible. I start by listening, because the real problem is rarely the one on the brief.</p>
       <div style="position:relative;width:180px;height:210px;background:#fff;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,.1);transform:rotate(-3deg);margin:18px 0 0 12px"><span class="tape" style="left:44px;top:-10px;transform:rotate(3deg)"></span><img src="vera.png" alt="Vera Tornes" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block"></div>`,
@@ -790,7 +804,6 @@ const S = {
       <p class="hand" style="font-size:30px;margin-top:8px">Vera Tornes</p>
       <p class="next" style="display:flex;gap:24px;flex-wrap:wrap"><a class="go" href="#work">See my work <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="go" href="#contact">Work with me <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
   contact: { color:'var(--coral)', label:'Contact', left:`
-      <div class="label">Section 06 · Contact</div>
       <div class="flyer" role="group" aria-labelledby="q">
         <span class="tape" style="left:42%; top:-11px; transform:rotate(2deg)" aria-hidden="true"></span>
         <h1 class="q" id="q">what do you need?</h1>
@@ -801,19 +814,19 @@ const S = {
           <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>Not sure yet</span></button>
         </div>
       </div>
-      <p class="hint">Tear off a strip. It goes on your letter. Change your mind any time.</p>
+      <p class="hint">Tear off what you need.</p>
       <div class="pi" style="background:var(--butter); transform:rotate(-1.5deg); width:280px"><b>My promise:</b> a clear plan up front, weekly updates, no surprises.</div>`,
     right:`
       <div class="label">A letter to Vera</div>
       <form class="letter" id="letter" novalidate onsubmit="send(event)">
-        <div class="re" id="picked" aria-live="polite"><span class="lbl">Re:</span><span class="none">← tear off what you need</span></div>
+        <div class="re" id="picked" aria-live="polite"><span class="lbl">Re:</span><span class="none">—</span></div>
         <div class="ln"><label for="n">From: *</label><input id="n" required autocomplete="name" placeholder="Type your name"></div>
         <div class="err" id="n-err"></div>
         <div class="ln"><label for="e">Email: *</label><input id="e" type="email" required autocomplete="email" placeholder="you@company.com"></div>
         <div class="err" id="e-err"></div>
         <label for="m">Dear Vera, *</label>
         <textarea id="m" required placeholder="What's going on with your product? What would you like to change?"></textarea>
-        <div class="help">A few sentences is plenty. I'll reply by email.</div>
+        <div class="help">A few sentences is plenty.</div>
         <div class="err" id="m-err"></div>
         <button class="btn" id="sendbtn">Send letter</button>
       </form>
@@ -916,6 +929,7 @@ function showClosed(){ setTimeout(slapStickers, 250);
   closedEl.classList.remove('hidden'); bookEl.classList.add('hidden'); document.body.classList.add('is-closed');
   [...tabs.children].forEach(t => t.removeAttribute('aria-current'));
   document.title = 'Vera Tornes · UX Design Portfolio';
+  requestAnimationFrame(alignClosed);
 }
 function openTo(k){
   document.body.classList.remove('is-closed');
@@ -972,7 +986,7 @@ function tear(el){
 }
 function untear(){
   document.querySelectorAll('.strip').forEach(s => s.setAttribute('aria-pressed','false'));
-  document.getElementById('picked').innerHTML = '<span class="lbl">Re:</span><span class="none">← tear off what you need</span>';
+  document.getElementById('picked').innerHTML = '<span class="lbl">Re:</span><span class="none">—</span>';
 }
 function send(e){
   e.preventDefault();

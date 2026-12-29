@@ -51,7 +51,7 @@ The site should make clients feel Vera is **adaptive, creative and responsible**
 
 ## 4. Site structure — the portfolio is a notebook
 
-**Reference prototype:** `.superpowers/brainstorm/*/content/notebook-v18.html` (open it in a browser). It supersedes every earlier mockup. Where this document and the prototype disagree, this document wins.
+**Reference prototype:** `prototype/index.html` (in the repo) (open it in a browser). It supersedes every earlier mockup. Where this document and the prototype disagree, this document wins.
 
 ### The notebook frame
 - **It opens closed.** Landing on the site (no section in the URL) shows the **closed notebook cover**, which is not a gate:
@@ -124,6 +124,10 @@ At `/admin`, a single account (email + password) with no sign-up. **After launch
 - **No sound anywhere.**
 - **Phone (≤820px) is a top-bound spiral notepad:** one sheet per section (left and right content stacked, normal scrolling), "← Previous · 03 / 06 · Next →" at the bottom of each sheet, the sheet flips up over the spiral going forward and down going back, and the tabs become a horizontal row.
 - **Page turning on computers:** a request made while a page is turning is queued and played when the turn ends, so the last click always wins. The spiral rings and elastic band hide while a page is moving.
+- **No text noise (Vera):** remove any text that gives the visitor nothing, such as repeated section labels, repeated name plates, meta commentary and instructions longer than a few words. Keep text that does a job, like field labels, the one-line helper on the process tickets and the CTAs.
+- **The cover holds:** PORTFOLIO, "UX designer", the photo with its stamp, then Name / Specialty / Believes in / Works at (TinkerTank) / Worked with, and two side-by-side sticker-style buttons that line up with the card's edges. There's no "Open the notebook" link, because the tabs and buttons already do that.
+- **About** has a "Currently" business card: TinkerTank, UX consultant at a product studio in Bergen, with a link to tinkertank.no that opens in a new tab.
+- **The closed book and the open book start at the same height**, so nothing moves when the book opens. The programmatic focus target (the book) shows no focus ring, while real controls keep theirs.
 - **Touch targets:** every clickable element is **at least 44×44px**, with **at least 8px between targets**. This is checked automatically on every view.
 
 ## 5. Project content model
