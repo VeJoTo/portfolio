@@ -679,6 +679,72 @@
   #flip .page { box-shadow: inset 0 0 30px rgba(196,160,110,.10) !important; }
   .tabs { transition: opacity 220ms ease; }
   body.is-closed .tabs { opacity:0; }
+
+  /* ===== Work: project list + gliding hero object ===== */
+  .plist { list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .prow { width:100%; min-height:44px; text-align:left; background:#fffdf8; border:1px solid var(--line); border-radius:6px; padding:12px 14px; cursor:pointer; display:grid; gap:3px; color:var(--ink);
+    transition: border-color 160ms, transform 200ms var(--ease), box-shadow 200ms; }
+  .prow .badge { justify-self:start; }
+  .prow .pt { font-family:"Instrument Serif", serif; font-size:24px; line-height:1.05; letter-spacing:-.01em; }
+  .prow .pr { font-size:13px; color:var(--muted); }
+  .prow:hover, .prow:focus-visible { border-color:var(--ink); transform:translateX(4px); }
+  .prow[aria-pressed="true"] { border-color:var(--ink); box-shadow: inset 4px 0 0 var(--coral); }
+  .hero-stage { position:relative; height:420px; margin-top:6px; }
+  .hero-obj { position:absolute; inset:0; margin:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; }
+  .phone { width:150px; height:290px; border-radius:26px; background:#2b2420; padding:10px 8px; box-shadow:0 18px 30px -10px rgba(35,30,25,.45); transform:rotate(-6deg); display:grid; grid-template-rows: 22% 30% 18% 1fr; gap:6px; }
+  .phone span { border-radius:8px; display:block; }
+  .phone span:first-child { border-radius:16px 16px 8px 8px; }
+  .hero-obj figcaption { display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center; }
+  .hero-obj .cap { font-size:24px; }
+  .hero-obj .meta { font-size:11px; }
+  .go.small { font-size:13px; min-height:44px; }
+  .hero-pi { position:absolute !important; right:6%; top:8%; width:120px; transform:rotate(5deg) !important; font-size:17px !important; padding:12px !important; }
+  .hero-obj.enter { animation: heroIn 420ms cubic-bezier(.22,1,.36,1) both; }
+  .hero-obj.leave { animation: heroOut 260ms cubic-bezier(.4,0,1,1) both; }
+  @keyframes heroIn { from { opacity:0; transform: translateX(28px) rotate(2deg); } to { opacity:1; transform:none; } }
+  @keyframes heroOut { to { opacity:0; transform: translateX(-24px) rotate(-2deg); } }
+
+  /* ===== Services: numbered rows ===== */
+  .svc-note { font-size:20px; color:var(--navy); text-align:right; margin:-4px 0 4px; transform:rotate(-4deg); }
+  .svc-list { list-style:none; margin:0 0 18px; padding:0; }
+  .svc-row { width:100%; min-height:56px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:12px; padding:8px 2px; background:none; border:0; border-bottom:1px solid var(--ink); cursor:pointer; color:var(--ink); text-align:left; }
+  .svc-row .n { font-family:"Instrument Serif", serif; font-size:26px; }
+  .svc-row .t { font-family:"Instrument Serif", serif; font-size:26px; letter-spacing:-.01em; }
+  .svc-row .a { font-size:20px; transition: transform 220ms var(--ease); }
+  .svc-row:hover .a, .svc-row:focus-visible .a { transform:translateX(5px); }
+  .svc-row[aria-expanded="true"] .a { transform:rotate(90deg); }
+  .svc-body { display:grid; grid-template-rows:0fr; transition: grid-template-rows 280ms var(--ease); }
+  .svc-body > p { overflow:hidden; margin:0; font-size:14px; }
+  .svc-row[aria-expanded="true"] + .svc-body { grid-template-rows:1fr; }
+  .svc-row[aria-expanded="true"] + .svc-body > p { padding:10px 2px 14px; }
+
+  /* ===== About: photo-booth strip ===== */
+  .booth { position:relative; width:126px; background:#fffdf8; padding:8px 8px 26px; box-shadow:0 6px 14px rgba(0,0,0,.14); transform:rotate(-4deg); margin:18px 0 0 16px; display:flex; flex-direction:column; gap:6px; }
+  .booth img { width:100%; height:110px; object-fit:cover; display:block; }
+  .booth-foot { position:absolute; left:0; right:0; bottom:6px; text-align:center; font-family:"DM Mono", monospace; font-size:10px; letter-spacing:.1em; color:var(--muted); }
+
+  /* ===== Contact: envelope + wax seal ===== */
+  #letter.folding { transform-origin:50% 100%; animation: fold 450ms cubic-bezier(.55,0,.25,1) forwards; }
+  @keyframes fold { to { transform: translateY(60px) scale(.45) rotateX(30deg); opacity:.0; } }
+  .envelope { position:absolute; left:50%; top:46%; width:240px; height:150px; margin:-75px 0 0 -120px; opacity:0; pointer-events:none; perspective:600px; z-index:5; transition: opacity 200ms; }
+  .envelope.show { opacity:1; }
+  .env-back, .env-front, .env-flap { position:absolute; inset:0; }
+  .env-back { background:#8aa0b4; border-radius:4px; }
+  .env-paper { position:absolute; left:14px; right:14px; top:-40px; height:120px; background:var(--paper); border-radius:2px; box-shadow:0 2px 4px rgba(0,0,0,.12); transition: transform 300ms var(--ease); }
+  .envelope.filled .env-paper { transform:translateY(46px); }
+  .env-front { background:#b4c0cd; clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); border-radius:4px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.06); }
+  .env-flap { background:#9fb1c2; clip-path: polygon(0 0, 100% 0, 50% 58%); transform-origin:50% 0; transform: rotateX(180deg); transition: transform 380ms cubic-bezier(.4,0,.2,1); z-index:2; }
+  .envelope.closed .env-flap { transform: rotateX(0deg); }
+  .env-seal { position:absolute; left:50%; top:52%; width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; z-index:3;
+    background: radial-gradient(circle at 40% 35%, #d9675b, #a8382f 70%); color:#f6d9d3; font-family:"Instrument Serif", serif; font-size:16px; display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 2px 4px rgba(0,0,0,.3), inset 0 0 0 4px rgba(0,0,0,.08); transform: scale(0); }
+  .envelope.sealed .env-seal { animation: seal 380ms cubic-bezier(.2,1.6,.4,1) forwards; }
+  @keyframes seal { 0% { transform: scale(1.6); opacity:0; } 100% { transform: scale(1); opacity:1; } }
+  .envelope.away { transition: transform 500ms cubic-bezier(.55,0,.2,1), opacity 500ms; transform: translateX(160px) rotate(8deg); opacity:0; }
+  .typed { opacity:0; transition: opacity 300ms ease; font-family:"Nothing You Could Do", cursive !important; font-size:24px !important; line-height:1.4 !important; margin-top:40px; }
+  .typed.show { opacity:1; }
+  .page.right[data-k="contact"], .padsheet { position:relative; }
+  @media (prefers-reduced-motion: reduce){ .hero-obj.enter, .hero-obj.leave { animation:none; } }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
@@ -787,10 +853,13 @@ const S = {
       <p class="next"><a class="go" href="#work">See all my work <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
   work: { color:'var(--sky)', label:'Work', left:`
       <h1>Things I've made better.</h1>
-      <a class="card" href="#work" style="position:relative"><span class="tape" style="left:40%;top:-11px;transform:rotate(-3deg)"></span><span class="badge">Client work</span><h2>Checkout, rebuilt</h2><p>6 steps → 2 · +38% sales</p></a>`,
+      <ul class="plist" role="list">
+        <li><button type="button" class="prow" aria-pressed="true" data-p="0" onclick="pickProject(this)"><span class="badge">Client work</span><span class="pt">Checkout, rebuilt</span><span class="pr">6 steps → 2 · +38% sales</span></button></li>
+        <li><button type="button" class="prow" aria-pressed="false" data-p="1" onclick="pickProject(this)"><span class="badge">Client work</span><span class="pt">Support tickets halved</span><span class="pr">−50% tickets in 2 months</span></button></li>
+        <li><button type="button" class="prow" aria-pressed="false" data-p="2" onclick="pickProject(this)"><span class="badge school">School project</span><span class="pt">Library app redesign</span><span class="pr">5 of 5 testers finished the task</span></button></li>
+      </ul>`,
     right:`
-      <a class="card" href="#work"><span class="badge">Client work</span><h2>Support tickets halved</h2><p>−50% tickets in 2 months</p></a>
-      <a class="card" href="#work"><span class="badge school">School project</span><h2>Library app redesign</h2><p>5 of 5 testers finished the task</p></a>
+      <div class="hero-stage" id="heroStage" aria-live="polite"></div>
       <p class="next"><a class="go" href="#contact">Like what you see? Work with me <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
   clients: { color:'var(--coral)', label:'Clients', left:`
       <h1>Teams who trusted me with their product.</h1>
@@ -804,9 +873,12 @@ const S = {
       <p class="next"><a class="go" href="#contact">Your team could be next <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></p>`},
   services: { color:'var(--sage)', label:'Services', left:`
       <h1>What I can do for you.</h1>
-      <h2>User insight</h2><p>Find out what your users actually need, and why they get stuck.</p>
-      <h2>UI design</h2><p>A product that looks trustworthy and is easy to use.</p>
-      <h2>UX improvement</h2><p>Fix what's costing you customers.</p>
+      <p class="hand svc-note" aria-hidden="true">see how we can work together</p>
+      <ol class="svc-list">
+        <li><button type="button" class="svc-row" aria-expanded="false" onclick="svcRow(this)"><span class="n">001.</span><span class="t">User insight</span><span class="a" aria-hidden="true">→</span></button><div class="svc-body"><p>Find out what your users actually need, and why they get stuck.</p></div></li>
+        <li><button type="button" class="svc-row" aria-expanded="false" onclick="svcRow(this)"><span class="n">002.</span><span class="t">UI design</span><span class="a" aria-hidden="true">→</span></button><div class="svc-body"><p>A product that looks trustworthy and is easy to use.</p></div></li>
+        <li><button type="button" class="svc-row" aria-expanded="false" onclick="svcRow(this)"><span class="n">003.</span><span class="t">UX improvement</span><span class="a" aria-hidden="true">→</span></button><div class="svc-body"><p>Fix what's costing you customers.</p></div></li>
+      </ol>
       <a class="btn" href="#contact">Ask what I'd do for you</a>`,
     right:`
       <h2 class="proc-title">The (process)</h2>
@@ -815,7 +887,9 @@ const S = {
   about: { color:'var(--cream)', label:'About', left:`
       <h1>Who you'd be working with.</h1>
       <p>Adaptive, creative and responsible. I start by listening, because the real problem is rarely the one on the brief.</p>
-      <div style="position:relative;width:180px;height:210px;background:#fff;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,.1);transform:rotate(-3deg);margin:18px 0 0 12px"><span class="tape" style="left:44px;top:-10px;transform:rotate(3deg)"></span><img src="vera.png" alt="Vera Tornes" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block"></div>`,
+      <div class="booth" role="img" aria-label="Photo-booth strip of Vera Tornes"><span class="tape" style="left:28px;top:-10px;transform:rotate(4deg)" aria-hidden="true"></span>
+        <img src="vera.png" alt="" style="object-position:50% 14%"><img src="vera.png" alt="" style="object-position:46% 30%; transform:scale(1.25)"><img src="vera.png" alt="" style="object-position:50% 55%">
+        <span class="booth-foot">V.T. · 2026</span></div>`,
     right:`
       <div class="label">Currently</div>
       <div class="bcard work-at"><span class="clipped" aria-hidden="true"></span>
@@ -855,6 +929,7 @@ const S = {
         <div class="err" id="m-err"></div>
         <button class="btn" id="sendbtn">Send letter</button>
       </form>
+      <div class="envelope" id="envelope" aria-hidden="true"><div class="env-back"></div><div class="env-paper"></div><div class="env-front"></div><div class="env-flap"></div><div class="env-seal">V.T.</div></div>
       <div class="typed" id="typed" aria-live="polite"></div>`},
 };
 const order = Object.keys(S);
@@ -903,12 +978,12 @@ function padHTML(k){
 function initPad(k){
   document.getElementById('flip').innerHTML = '<div class="pad" id="pad"><div class="padtop" aria-hidden="true"><span class="padrings"></span></div><div class="padstack" id="padstack">' + padHTML(k) + '</div></div>';
   const rings = document.querySelector('.padrings'); for (let i = 0; i < 11; i++) rings.appendChild(document.createElement('i'));
-  pad = document.getElementById('padstack'); markTab(k);
+  pad = document.getElementById('padstack'); markTab(k); setTimeout(initHero);
 }
 function padGo(k){
   const old = pad.querySelector('.padpage:last-child'), fwd = order.indexOf(k) > order.indexOf(old.dataset.k);
   const fresh = document.createRange().createContextualFragment(padHTML(k)).firstElementChild;
-  markTab(k);
+  markTab(k); setTimeout(initHero);
   if (reduce() && !isPhone() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { old.replaceWith(fresh); window.scrollTo({top:0}); return; }
   if (fwd) {
     // going forward: the current sheet flips up over the spiral, revealing the next one underneath
@@ -932,7 +1007,7 @@ function initBook(k){
   book = new St.PageFlip(el, { width:w, height:h, size:'fixed', minWidth:280, maxWidth:w, minHeight:h, maxHeight:h,
     showCover:false, usePortrait:!wide, autoSize:true, maxShadowOpacity:0.35, flippingTime:650, drawShadow:true,
     disableFlipByClick:true, clickEventForward:true, mobileScrollSupport:true, swipeDistance:40, startPage: order.indexOf(k) * 2 });
-  book.loadFromHTML(el.querySelectorAll('.page'));
+  book.loadFromHTML(el.querySelectorAll('.page')); setTimeout(initHero);
   // when a page is turned by dragging a corner, keep the address bar and the tabs in sync
   book.on('flip', e => {
     if (pending !== null) return;            // the user already asked for another page; don't overwrite it
@@ -1021,12 +1096,39 @@ function send(e){
     document.getElementById(id+'-err').textContent = ok ? '' : msg; el.setAttribute('aria-invalid', !ok); if (!ok && !firstBad) firstBad = el; });
   if (firstBad) { firstBad.focus(); return; }
   const b = document.getElementById('sendbtn'); b.disabled = true; b.textContent = 'Sending…';
-  setTimeout(() => {
-    f.style.transition = 'transform 500ms cubic-bezier(.55,0,.2,1), opacity 500ms'; f.style.transform = 'translateY(-30px)'; f.style.opacity = 0;
-    const msg = "Thanks, I'll get back to you within 2 days.  — V.", t = document.getElementById('typed'); let i = 0;
-    setTimeout(function tick(){ if (i <= msg.length) { t.textContent = msg.slice(0, i++); setTimeout(tick, 35 + Math.random()*35); } }, 500);
-  }, 600);
+  const env = document.getElementById('envelope'), t = document.getElementById('typed');
+  const thanks = () => { f.style.display='none'; env.style.display='none'; t.textContent = "Thanks, I'll get back to you within 2 days. — V."; t.classList.add('show'); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { f.style.display='none'; thanks(); return; }
+  // 1 the letter folds down into the envelope, 2 the flap closes, 3 the wax seal is pressed, 4 the envelope slides away, 5 thanks
+  f.classList.add('folding'); env.classList.add('show');
+  setTimeout(() => { f.style.visibility='hidden'; env.classList.add('filled'); }, 450);
+  setTimeout(() => env.classList.add('closed'), 750);
+  setTimeout(() => env.classList.add('sealed'), 1150);
+  setTimeout(() => env.classList.add('away'), 1900);
+  setTimeout(thanks, 2350);
 }
+// Work: pick a project; its hero object glides in on the right page
+const PROJECTS = [
+  { title:'Checkout, rebuilt', meta:'UX improvement · client work', note:'2 steps was enough!', screen:['#b4c0cd','#efe6d4','#eba38c'] },
+  { title:'Support tickets halved', meta:'User insight · client work', note:'users asked the same 3 things', screen:['#ecdcaa','#fffdf8','#aab38f'] },
+  { title:'Library app redesign', meta:'UI design · school project', note:'5/5 found the book', screen:['#c3c0e3','#fffdf8','#b4c0cd'] }
+];
+function heroHTML(i){ const p = PROJECTS[i];
+  return `<figure class="hero-obj" data-i="${i}"><div class="phone" aria-hidden="true"><span style="background:${p.screen[0]}"></span><span style="background:${p.screen[1]}"></span><span style="background:${p.screen[2]}"></span><span style="background:${p.screen[1]}"></span></div>
+    <figcaption><span class="hand cap">{${p.title}}</span><span class="mono meta">${p.meta}</span><a class="go small" href="#work">Case study ${'<span class="arr" aria-hidden="true">→</span>'}</a></figcaption>
+    <span class="pi hero-pi" aria-hidden="true">${p.note}</span></figure>`; }
+function pickProject(btn){
+  const i = +btn.dataset.p, stage = document.getElementById('heroStage'); if (!stage) return;
+  btn.closest('.plist').querySelectorAll('.prow').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  const old = stage.querySelector('.hero-obj'); if (old && +old.dataset.i === i) return;
+  const fresh = document.createRange().createContextualFragment(heroHTML(i)).firstElementChild; fresh.classList.add('enter');
+  if (old) { old.classList.add('leave'); old.addEventListener('animationend', () => old.remove(), { once:true }); }
+  stage.appendChild(fresh); fresh.addEventListener('animationend', () => fresh.classList.remove('enter'), { once:true });
+}
+document.addEventListener('mouseover', e => { const b = e.target.closest && e.target.closest('.prow'); if (b && b.getAttribute('aria-pressed') !== 'true') pickProject(b); });
+function initHero(){ document.querySelectorAll('#heroStage').forEach(st => { if (!st.children.length) st.innerHTML = heroHTML(0); }); }
+// Services: numbered rows open one at a time
+function svcRow(b){ const open = b.getAttribute('aria-expanded') === 'true'; b.closest('.svc-list').querySelectorAll('.svc-row').forEach(x => x.setAttribute('aria-expanded','false')); b.setAttribute('aria-expanded', String(!open)); }
 </script>
 </body>
 </html>
