@@ -1055,6 +1055,11 @@
   .flyer { overflow:visible !important; }
   .flyer .strips { overflow:hidden; }
   .flyer > .tape { z-index:5 !important; }
+
+  /* sent: strips are visibly locked */
+  .flyer.is-sent .strip { opacity:.45; cursor:default !important; filter:saturate(.4); }
+  .flyer.is-sent .strip:hover { transform:none !important; }
+  .flyer.is-sent { position:relative; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
@@ -1465,6 +1470,7 @@ function renderPicked(focusName){
   if (focusName) document.getElementById('n').focus({ preventScroll:true });
 }
 function tear(el){
+  if (window.requestSent) return;
   if (el.getAttribute('aria-pressed') === 'true') { el.setAttribute('aria-pressed','false'); renderPicked(); return; } // tap the stub again to put it back
   const label = el.textContent.trim(), from = el.getBoundingClientRect(), box = document.getElementById('picked');
   el.setAttribute('aria-pressed','true'); el.blur();
@@ -1482,18 +1488,21 @@ function tear(el){
   ], { duration:550, easing:'cubic-bezier(.22,1,.36,1)' }).finished.then(() => { f.remove(); land(); });
 }
 function untear(btn){
+  if (window.requestSent) return;
   const label = btn ? btn.parentElement.firstChild.textContent.trim() : null;
   document.querySelectorAll('.strip').forEach(s => { if (!label || s.textContent.trim() === label) s.setAttribute('aria-pressed','false'); });
   renderPicked();
 }
 function send(e){
   e.preventDefault();
+  if (window.requestSent) return;
   const f = document.getElementById('letter'), checks = [['n','Please add your name.'],['e','Please add an email I can reply to, like you@company.com.'],['m','Tell me a little about your product.']];
   let firstBad = null;
   checks.forEach(([id,msg]) => { const el = document.getElementById(id), ok = el.checkValidity() && el.value.trim();
     document.getElementById(id+'-err').textContent = ok ? '' : msg; el.setAttribute('aria-invalid', !ok); if (!ok && !firstBad) firstBad = el; });
   if (firstBad) { firstBad.focus(); return; }
   const b = document.getElementById('sendbtn'); b.disabled = true; b.textContent = 'Sending…';
+  lockRequest();
   const env = document.getElementById('envelope'), t = document.getElementById('typed');
   const thanks = () => { f.style.display='none'; env.style.display='none'; t.textContent = "Thanks, I'll get back to you as soon as possible. — V."; t.classList.add('show'); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { f.style.display='none'; thanks(); return; }
@@ -1542,6 +1551,17 @@ function svcRow(b){ const open = b.getAttribute('aria-expanded') === 'true'; b.c
   document.addEventListener('pointerdown', e => { if (document.body.classList.contains('menu-open') && !e.target.closest('#tabs, #menuBtn')) set(false); });
   window.addEventListener('hashchange', () => document.body.classList.contains('menu-open') && set(false));
 })();
+
+// after a request is sent, the "what do you need?" strips can't be changed any more
+function lockRequest(){
+  window.requestSent = true;
+  document.querySelectorAll('.flyer').forEach(f => f.classList.add('is-sent'));
+  document.querySelectorAll('.strip').forEach(st => { st.disabled = true; st.setAttribute('aria-disabled','true'); st.tabIndex = -1; });
+  document.querySelectorAll('#picked button').forEach(b => b.remove());
+  document.querySelectorAll('.hint').forEach(h => { if (/Tear off/.test(h.textContent)) h.textContent = 'Request sent. Thanks!'; });
+}
+// if the page is rebuilt (resize, turning back), keep it locked
+new MutationObserver(() => { if (window.requestSent && document.querySelector('.strip:not([disabled])')) lockRequest(); }).observe(document.body, { childList:true, subtree:true });
 </script>
 </body>
 </html>
