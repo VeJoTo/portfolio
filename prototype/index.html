@@ -914,9 +914,9 @@
   @media (min-width:1024px) and (max-width:1439px){ .who { position:static; margin:16px 24px 0; } }
 
   /* cover: one CTA that opens the book on Home */
-  .sb-actions.one { display:flex !important; justify-content:center; gap:12px; flex-wrap:wrap; }
+  .sb-actions.one { display:flex !important; flex-direction:row !important; justify-content:center; align-items:center; gap:14px; flex-wrap:nowrap !important; }
   .sb-actions.one .ticket { justify-content:center; }
-  .sb-actions.one .ticket.primary { flex:1.4 1 0; } .sb-actions.one .ticket:not(.primary) { flex:1 1 0; }
+  .sb-actions.one .ticket, .sb-actions.one .ticket.primary { flex:0 0 auto !important; padding:14px 18px !important; min-height:48px; width:auto !important; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
