@@ -216,3 +216,4 @@ Built up from Vera's references (brand guideline, notebook, tear-off flyer, type
 ## Future ideas
 
 - **A new book every year, on a bookshelf** (Vera, 2026-12-29). Each year gets its own notebook: 2027 is the first, and the cover year badge changes each year. Earlier years stay available as books on a shelf that visitors can pull out and flip through. Not part of the first build. To keep it easy to add later, store projects, clients and cover details with the year (edition) they belong to.
+- **Fonts (updated):** Instrument Serif (headings), **Nunito** (menu, labels, buttons, body; replaced DM Mono on 2026-12-29), Nothing You Could Do (handwriting). Still exactly 3.

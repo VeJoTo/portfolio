@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vera Tornes · UX Design Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito:wght@400;600;700;800&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
 <style>
   :root { --pearl:#f6f1e4; --ink:#3d3128; --muted:#5f5a52; --line:#d8d2c6; --paper:#fbf9f4;
     --rose:#c8564b; --pink:#eba38c; --slate:#9fadbd; --sky:#b4c0cd; --butter:#ecdcaa; --olive:#aab38f; --lav:#ece3d1; --cream:#efe6d4; --coral:#eba38c; --sage:#aab38f; --navy:#34497a; --red:#c8564b; --cover:#3b4a56;
@@ -12,8 +12,8 @@
   * { box-sizing:border-box; }
   /* form controls never fall back to the browser's own font */
   button, input, textarea, select { font-family:inherit; }
-  .strip { font-family:"DM Mono", ui-monospace, monospace; }
-  body { margin:0; background:var(--pearl); color:var(--ink); font-family:"DM Mono", ui-monospace, monospace; font-size:16px; overflow-x:hidden; }
+  .strip { font-family:"Nunito", system-ui, sans-serif; }
+  body { margin:0; background:var(--pearl); color:var(--ink); font-family:"Nunito", system-ui, sans-serif; font-size:16px; overflow-x:hidden; }
   :focus-visible { outline:3px solid var(--slate); outline-offset:3px; border-radius:4px; }
   .skip { position:absolute; left:-9999px; } .skip:focus { left:16px; top:8px; background:#fff; padding:8px 12px; z-index:100; }
   .proto { text-align:center; font-size:13px; color:var(--muted); margin:12px 16px 0; }
@@ -22,12 +22,12 @@
   .who { display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:1040px; margin:18px auto 0; padding:0 16px; }
   .who .name { font-weight:700; font-size:20px; letter-spacing:-.01em; text-decoration:none; color:var(--ink); }
   .who .name small { display:block; font-weight:400; font-size:14px; letter-spacing:0; color:var(--muted); margin-top:2px; }
-  .who .role { font-family:"DM Mono", ui-monospace, monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .who .role { font-family:"Nunito", system-ui, sans-serif; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
   .who .cta { padding:10px 18px; border-radius:999px; background:var(--ink); color:var(--pearl); text-decoration:none; font-size:14px; min-height:44px; display:inline-flex; align-items:center; }
 
   /* index tabs along the top edge: horizontal, readable, always visible */
   .tabs { display:flex; gap:6px; max-width:1000px; margin:22px auto 0; padding:0 30px; position:relative; z-index:2; flex-wrap:wrap; }
-  .tab { min-height:44px; padding:10px 18px 14px; border:0; border-radius:10px 10px 0 0; cursor:pointer; font-family:"DM Mono", ui-monospace, monospace; font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink);
+  .tab { min-height:44px; padding:10px 18px 14px; border:0; border-radius:10px 10px 0 0; cursor:pointer; font-family:"Nunito", system-ui, sans-serif; font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink);
     transform:translateY(6px); transition:transform 200ms var(--ease); box-shadow:0 -2px 6px rgba(0,0,0,.06); text-decoration:none; }
   .tab:hover { transform:translateY(2px); }
   .tab[aria-current="page"] { transform:translateY(0); font-weight:700; }
@@ -36,7 +36,7 @@
   .desk { padding:0 16px 80px; }
   .book { position:relative; max-width:1000px; margin:0 auto; perspective:2400px; }
   .cover { position:absolute; inset:-14px -14px -20px -14px; background:var(--cover); border-radius:14px; box-shadow:0 24px 50px rgba(35,35,35,.22); }
-  .plate { position:absolute; left:50%; bottom:-17px; transform:translateX(-50%); background:#e9e3d6; color:var(--ink); font-family:"DM Mono", ui-monospace, monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; padding:3px 12px; border-radius:2px; z-index:3; white-space:nowrap; }
+  .plate { position:absolute; left:50%; bottom:-17px; transform:translateX(-50%); background:#e9e3d6; color:var(--ink); font-family:"Nunito", system-ui, sans-serif; font-size:11px; letter-spacing:.1em; text-transform:uppercase; padding:3px 12px; border-radius:2px; z-index:3; white-space:nowrap; }
   .elastic { position:absolute; right:22px; top:-20px; bottom:-24px; width:12px; background:#2a2f33; border-radius:3px; z-index:30; box-shadow:-2px 0 4px rgba(0,0,0,.2); }
   .stack { position:absolute; left:0; right:0; bottom:-8px; height:10px; background:repeating-linear-gradient(#f3efe6 0 1px, #ddd7cb 1px 2px); border-radius:0 0 6px 6px; }
   .spread { position:relative; display:grid; grid-template-columns:1fr 1fr; min-height:600px; z-index:5; }
@@ -48,8 +48,8 @@
   .rings { position:absolute; left:50%; top:22px; bottom:22px; width:34px; margin-left:-17px; display:flex; flex-direction:column; justify-content:space-between; z-index:25; pointer-events:none; }
   .rings i { display:block; height:12px; border:3px solid #9aa0a4; border-radius:8px; background:linear-gradient(#c9cdd0,#8e9498); box-shadow:0 2px 2px rgba(0,0,0,.25); }
 
-  .label { font-weight:500; font-family:"DM Mono", ui-monospace, monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-  .foot { position:absolute; left:48px; right:48px; bottom:20px; display:flex; justify-content:space-between; font-family:"DM Mono", ui-monospace, monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .label { font-weight:500; font-family:"Nunito", system-ui, sans-serif; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .foot { position:absolute; left:48px; right:48px; bottom:20px; display:flex; justify-content:space-between; font-family:"Nunito", system-ui, sans-serif; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
   .right .foot { left:72px; }
   h1 { font-size:clamp(26px,3.2vw,38px); line-height:1.12; margin:14px 0 14px; font-weight:700; letter-spacing:-.015em; }
   h2 { font-size:20px; margin:20px 0 6px; font-weight:600; }
@@ -70,14 +70,14 @@
   .bcard { position:relative; background:#fff; border-radius:4px; padding:22px 22px 18px; box-shadow:0 6px 18px rgba(0,0,0,.09); margin:26px 0 30px; color:var(--ink); text-decoration:none; display:block; transition:transform 250ms var(--ease), box-shadow 250ms; }
   .bcard:hover { transform:rotate(0deg) translateY(-3px) !important; box-shadow:0 10px 24px rgba(0,0,0,.12); }
   .bcard .logo { font-weight:700; font-size:24px; letter-spacing:-.015em; }
-  .bcard .what { font-family:"DM Mono", ui-monospace, monospace; font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin:4px 0 12px; }
+  .bcard .what { font-family:"Nunito", system-ui, sans-serif; font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin:4px 0 12px; }
   .bcard blockquote { margin:0; font-size:16px; line-height:1.55; color:#3a3732; }
   .bcard cite { display:block; margin-top:8px; font-style:normal; font-size:14px; color:var(--muted); }
   .bcard .clipped { position:absolute; top:-12px; right:28px; width:16px; height:52px; border:2px solid #8f8a82; border-radius:9px; }
   .bcard .clipped::after { content:""; position:absolute; left:3px; top:6px; width:6px; height:34px; border:2px solid #8f8a82; border-radius:5px; }
   .chip i { width:8px; height:8px; border-radius:50%; }
   .hl { background: linear-gradient(transparent 58%, var(--butter) 58%); }
-  .btn { display:inline-flex; align-items:center; min-height:44px; margin-top:6px; padding:10px 20px; background:var(--ink); color:var(--pearl); border-radius:999px; font-size:15px; border:0; cursor:pointer; font-family:"DM Mono", ui-monospace, monospace; text-decoration:none; transition:transform 150ms var(--ease); }
+  .btn { display:inline-flex; align-items:center; min-height:44px; margin-top:6px; padding:10px 20px; background:var(--ink); color:var(--pearl); border-radius:999px; font-size:15px; border:0; cursor:pointer; font-family:"Nunito", system-ui, sans-serif; text-decoration:none; transition:transform 150ms var(--ease); }
   .btn:active { transform:scale(.97); }
   .btn.ghost { background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink); margin-left:8px; }
   .ctas { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; } .ctas .btn.ghost { margin-left:0; }
@@ -92,7 +92,7 @@
   .card h2 { margin:6px 0 2px; } .card p { margin:0; line-height:1.5; }
   .before { border:1px dashed #8c867b; color:var(--muted); background:transparent; }
   .row { display:flex; gap:14px; } .row > div { flex:1; }
-  .badge { display:inline-block; font-family:"DM Mono", ui-monospace, monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:3px; background:var(--sky); }
+  .badge { display:inline-block; font-family:"Nunito", system-ui, sans-serif; font-size:12px; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:3px; background:var(--sky); }
   .badge.school { background:var(--lav); }
 
   /* page turn: 600ms, interruptible, purely visual */
@@ -106,7 +106,7 @@
   .coverlid { position:absolute; inset:-14px -14px -20px 50%; background:var(--cover); border-radius:0 14px 14px 0; z-index:40; transform-origin:left center; transition: transform 700ms cubic-bezier(.65,0,.35,1) 250ms; display:flex; align-items:center; justify-content:center; backface-visibility:hidden; }
   .coverlid .lbl { background:#e9e3d6; padding:22px 30px; text-align:center; border-radius:3px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
   .coverlid .lbl b { display:block; font-size:26px; font-weight:700; letter-spacing:-.01em; }
-  .coverlid .lbl span { font-family:"DM Mono", ui-monospace, monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .coverlid .lbl span { font-family:"Nunito", system-ui, sans-serif; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
   .opened .coverlid { transform: rotateY(-180deg); pointer-events:none; }
 
   /* tear-off flyer */
@@ -117,7 +117,7 @@
   .strip { position:relative; height:170px; border:0; border-right:1px dashed #cfc8ba; background:#fff; cursor:pointer; padding:12px 0; color:var(--ink);
     transform-origin: 50% 0; transition: transform 300ms var(--ease), box-shadow 300ms, opacity 300ms;
     clip-path: polygon(0 0,100% 0,100% 96%,85% 100%,70% 96%,50% 100%,30% 96%,15% 100%,0 96%); }
-  .strip span { display:inline-block; writing-mode:vertical-rl; transform:rotate(180deg); font-family:"DM Mono", ui-monospace, monospace; font-size:14px; letter-spacing:.04em; text-transform:uppercase; }
+  .strip span { display:inline-block; writing-mode:vertical-rl; transform:rotate(180deg); font-family:"Nunito", system-ui, sans-serif; font-size:14px; letter-spacing:.04em; text-transform:uppercase; }
   .strip:last-child { border-right:0; }
   .strip:hover { z-index:3; clip-path:none; transform: rotate(14deg) translateY(4px); box-shadow:0 8px 18px rgba(0,0,0,.14); border-right-color:transparent; }
   .strip:focus-visible { outline-offset:-4px; }
@@ -125,11 +125,11 @@
   .strip[aria-pressed="true"] { background:transparent; cursor:default; transform:none; box-shadow:none; clip-path: polygon(0 0,100% 0,100% 9%,85% 12%,70% 8%,50% 12%,30% 8%,15% 12%,0 9%); background:#fff; }
   .strip[aria-pressed="true"] span { visibility:hidden; }
   .flying { position:fixed; z-index:200; pointer-events:none; background:var(--butter); box-shadow:0 10px 24px rgba(0,0,0,.18); display:flex; align-items:center; justify-content:center; }
-  .flying span { writing-mode:vertical-rl; transform:rotate(180deg); font-family:"DM Mono", ui-monospace, monospace; font-size:14px; text-transform:uppercase; letter-spacing:.04em; }
+  .flying span { writing-mode:vertical-rl; transform:rotate(180deg); font-family:"Nunito", system-ui, sans-serif; font-size:14px; text-transform:uppercase; letter-spacing:.04em; }
   /* the picked strip lands on the letter as a taped tab */
   .re { display:flex; align-items:center; gap:10px; min-height:44px; flex-wrap:wrap; }
   .re .lbl { color:var(--muted); }
-  .tab-on-letter { position:relative; display:inline-flex; align-items:center; gap:10px; background:var(--butter); padding:4px 10px 4px 14px; font-family:"DM Mono", ui-monospace, monospace; font-size:14px; text-transform:uppercase; letter-spacing:.04em; transform:rotate(-1.5deg); box-shadow:0 3px 8px rgba(0,0,0,.1); }
+  .tab-on-letter { position:relative; display:inline-flex; align-items:center; gap:10px; background:var(--butter); padding:4px 10px 4px 14px; font-family:"Nunito", system-ui, sans-serif; font-size:14px; text-transform:uppercase; letter-spacing:.04em; transform:rotate(-1.5deg); box-shadow:0 3px 8px rgba(0,0,0,.1); }
   .tab-on-letter::before { content:""; position:absolute; left:-8px; top:50%; width:22px; height:12px; margin-top:-6px; background:rgba(255,255,255,.65); transform:rotate(-8deg); }
   .tab-on-letter button { border:0; background:none; cursor:pointer; font:inherit; font-size:18px; line-height:1; min-width:32px; min-height:32px; color:var(--ink); border-radius:50%; }
   .tab-on-letter button:hover { background:rgba(0,0,0,.08); }
@@ -137,7 +137,7 @@
   .hint { font-size:14px; color:var(--muted); margin-top:12px; }
 
   /* typed letter */
-  .letter { font-family:"DM Mono", ui-monospace, monospace; font-size:16px; line-height:32px; }
+  .letter { font-family:"Nunito", system-ui, sans-serif; font-size:16px; line-height:32px; }
   .letter .ln { display:flex; gap:10px; align-items:baseline; }
   .letter label { color:var(--muted); white-space:nowrap; }
   /* fields look like blanks on a form: a white strip with a solid writing line, lighter hint text */
@@ -151,11 +151,11 @@
   .letter input[aria-invalid="true"], .letter textarea[aria-invalid="true"] { border-bottom-color:#a03a32; }
   .letter textarea { width:100%; resize:vertical; height:150px; margin-top:6px; border:1px solid #cfc8ba; border-bottom:2px solid #8c867b; border-radius:4px;
     background-image: repeating-linear-gradient(transparent 0 27px, #ece6da 27px 28px); background-position:0 6px; background-attachment:local; }
-  .letter .help { font-family:"DM Mono", ui-monospace, monospace; font-size:13px; color:var(--muted); line-height:18px; margin-top:4px; }
-  .err { color:#a03a32; font-family:"DM Mono", ui-monospace, monospace; font-size:14px; line-height:20px; min-height:20px; }
+  .letter .help { font-family:"Nunito", system-ui, sans-serif; font-size:13px; color:var(--muted); line-height:18px; margin-top:4px; }
+  .err { color:#a03a32; font-family:"Nunito", system-ui, sans-serif; font-size:14px; line-height:20px; min-height:20px; }
   .picked { font-family:"Nothing You Could Do", cursive; font-size:24px; color:var(--rose); line-height:32px; }
-  .typed { font-family:"DM Mono", ui-monospace, monospace; font-size:17px; line-height:32px; min-height:32px; }
-  .snd { background:none; border:0; font-family:"DM Mono", ui-monospace, monospace; font-size:13px; color:var(--muted); cursor:pointer; text-transform:uppercase; letter-spacing:.06em; min-height:44px; padding:0 8px; }
+  .typed { font-family:"Nunito", system-ui, sans-serif; font-size:17px; line-height:32px; min-height:32px; }
+  .snd { background:none; border:0; font-family:"Nunito", system-ui, sans-serif; font-size:13px; color:var(--muted); cursor:pointer; text-transform:uppercase; letter-spacing:.06em; min-height:44px; padding:0 8px; }
 
 
   /* closed notebook = the landing view. It is not a gate: the key info and both main actions are on the cover */
@@ -175,7 +175,7 @@
   .closed .actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
   .closed .actions .btn { background:var(--pearl); color:var(--ink); }
   .closed .actions .btn.ghost { background:transparent; color:var(--pearl); box-shadow:inset 0 0 0 1.5px var(--pearl); margin-left:0; }
-  .closed .open { font-family:"DM Mono", ui-monospace, monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#d7d2c7; background:none; border:0; cursor:pointer; min-height:44px; display:inline-flex; align-items:center; gap:8px; }
+  .closed .open { font-family:"Nunito", system-ui, sans-serif; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#d7d2c7; background:none; border:0; cursor:pointer; min-height:44px; display:inline-flex; align-items:center; gap:8px; }
   .closed .open:hover { color:#fff; }
   .closed .front.opening { transition: transform 700ms cubic-bezier(.65,0,.35,1), opacity 700ms; transform: rotateY(-110deg); opacity:0; }
   .hidden { display:none !important; }
@@ -184,7 +184,7 @@
   .closed { transform:translateX(-80px); }
   .sidetabs { position:absolute; top:72px; right:-136px; display:flex; flex-direction:column; gap:4px; z-index:-1; }
   .sidetab { display:flex; align-items:center; width:156px; min-height:44px; padding:0 12px 0 30px; border-radius:0 6px 6px 0; white-space:nowrap;
-    font-family:"DM Mono", ui-monospace, monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:none;
+    font-family:"Nunito", system-ui, sans-serif; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:none;
     /* shading at the root so each tab looks tucked between the pages */
     box-shadow: inset 22px 0 14px -12px rgba(0,0,0,.28), 2px 2px 5px rgba(0,0,0,.10); transition:transform 200ms var(--ease); }
   .sidetab:hover, .sidetab:focus-visible { transform:translateX(8px); }
@@ -214,7 +214,7 @@
   /* 3. actions: primary is visibly stronger */
   .sb-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .sb-actions > a { min-width:0; }
   .ticket { position:relative; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:56px; padding:0 22px 0 24px; color:var(--ink); text-decoration:none; background:var(--sky);
-    font-family:"DM Mono", ui-monospace, monospace; font-weight:600; font-size:18px; white-space:nowrap; box-shadow:0 4px 10px rgba(0,0,0,.25); transition:transform 200ms var(--ease), box-shadow 200ms;
+    font-family:"Nunito", system-ui, sans-serif; font-weight:600; font-size:18px; white-space:nowrap; box-shadow:0 4px 10px rgba(0,0,0,.25); transition:transform 200ms var(--ease), box-shadow 200ms;
     -webkit-mask: radial-gradient(circle 4px at 0 50%, transparent 97%, #000) left/8px 12px repeat-y, radial-gradient(circle 4px at 100% 50%, transparent 97%, #000) right/8px 12px repeat-y, linear-gradient(#000,#000) center/calc(100% - 14px) 100% no-repeat; }
   .ticket.primary { background:var(--coral); }
   .ticket:hover, .ticket:focus-visible { transform:translateY(-3px); box-shadow:0 8px 16px rgba(0,0,0,.3); }
@@ -276,7 +276,7 @@
   .w-blush { background:#efc9c3; }
 
   /* ---- ID card cover (inspired by an ID-card reference: underlined fill-in lines, mono print, photo-booth photo, rubber stamp) ---- */
-  .mono { font-family:"DM Mono", ui-monospace, monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink); margin:0; line-height:1.5; }
+  .mono { font-family:"Nunito", system-ui, sans-serif; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink); margin:0; line-height:1.5; }
   .mono.b { font-weight:500; }
   .idc { position:relative; background:#f8f6f1; color:var(--ink); padding:22px 22px 16px; border-radius:6px; box-shadow:0 12px 26px rgba(0,0,0,.35); transform:rotate(-1deg); }
   .idc-top { display:grid; grid-template-columns:1fr auto; gap:16px; align-items:start; }
@@ -301,7 +301,7 @@
       linear-gradient(var(--ink),var(--ink)) top right/14px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) top right/2px 14px no-repeat,
       linear-gradient(var(--ink),var(--ink)) bottom left/14px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) bottom left/2px 14px no-repeat,
       linear-gradient(var(--ink),var(--ink)) bottom right/14px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) bottom right/2px 14px no-repeat; }
-  .stamp { position:absolute; width:84px; height:84px; left:-46px; bottom:-26px; color:rgba(52,73,122,.62); transform:rotate(-14deg); font-family:"DM Mono", monospace; mix-blend-mode:multiply; }
+  .stamp { position:absolute; width:84px; height:84px; left:-46px; bottom:-26px; color:rgba(52,73,122,.62); transform:rotate(-14deg); font-family:"Nunito", system-ui, sans-serif; mix-blend-mode:multiply; }
   .idc-foot { display:flex; justify-content:space-between; margin-top:16px; padding-top:10px; border-top:1px solid #d8d2c6; }
   @media (max-width:1023px){ .idc-body { grid-template-columns:1fr; } .idc-photo { justify-self:center; } .idc-top { flex-direction:column; } }
 
@@ -325,7 +325,7 @@
   .hl.pink { background: radial-gradient(rgba(61,49,40,.14) .8px, transparent 1.1px) 0 0/4px 4px, #f4b6b0; color:#a3271f; }
   .hl.ink { background: radial-gradient(rgba(255,255,255,.08) .8px, transparent 1.1px) 0 0/4px 4px, var(--ink); color:var(--pearl); }
   /* dotted oval badge for tiny notes */
-  .oval { display:inline-flex; align-items:center; justify-content:center; text-align:center; padding:14px 22px; border-radius:50%; border:3px dotted var(--navy); font-family:"DM Mono", monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; line-height:1.3; }
+  .oval { display:inline-flex; align-items:center; justify-content:center; text-align:center; padding:14px 22px; border-radius:50%; border:3px dotted var(--navy); font-family:"Nunito", system-ui, sans-serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase; line-height:1.3; }
   .asterisk { display:inline-block; width:34px; height:34px; color:#b3261e; }
 
   /* ---- process stack: perforated stage tickets, one open at a time ---- */
@@ -338,7 +338,7 @@
     mask: radial-gradient(circle 6px at 50% 0, transparent 96%, #000) top/18px 100% repeat-x; }
   .st:first-child { margin-top:0; }
   .st-row { width:100%; display:flex; justify-content:space-between; gap:12px; align-items:center; min-height:52px; padding:16px 16px 10px; border:0; background:none; cursor:pointer;
-    font-family:"DM Mono", monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:underline; text-underline-offset:3px; text-align:left; }
+    font-family:"Nunito", system-ui, sans-serif; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:underline; text-underline-offset:3px; text-align:left; }
   .st-row:hover span:last-child { transform:translateX(-3px); }
   .st-row span:last-child { text-align:right; transition:transform 200ms var(--ease); }
   .st-body { display:grid; grid-template-rows:0fr; transition: grid-template-rows 300ms var(--ease); }
@@ -362,7 +362,7 @@
 
   /* page-turn arrows, like the corner of a book page */
   .foot { align-items:center; }
-  .turn { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 4px; color:var(--ink); text-decoration:none; font-family:"DM Mono", monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  .turn { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 4px; color:var(--ink); text-decoration:none; font-family:"Nunito", system-ui, sans-serif; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
   .turn .arr { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--ink); font-size:16px; transition:transform 200ms var(--ease), background 200ms, color 200ms; }
   .turn:hover .arr, .turn:focus-visible .arr { background:var(--ink); color:var(--pearl); }
   .turn.prev:hover .arr { transform:translateX(-3px); }
@@ -447,7 +447,7 @@
     .padsheet .pi { position:relative !important; transform:rotate(-1deg) !important; }
     .padrule { border:0; border-top:1px dashed #cfc8ba; margin:24px 0; }
     .padnav { display:flex; justify-content:space-between; align-items:center; padding:10px 14px 14px; border-top:1px solid var(--line); }
-    .padno { font-family:"DM Mono", monospace; font-size:12px; color:var(--muted); }
+    .padno { font-family:"Nunito", system-ui, sans-serif; font-size:12px; color:var(--muted); }
     .padnav .turn .lbl { display:inline; }
     .flip-up { z-index:3; animation: padUp 420ms cubic-bezier(.55,0,.25,1) forwards; }
     .flip-down { z-index:3; animation: padDown 420ms cubic-bezier(.2,.7,.3,1); }
@@ -467,7 +467,7 @@
     .sidetab { width:auto !important; padding:0 14px !important; border-radius:8px !important; box-shadow:0 2px 5px rgba(0,0,0,.1) !important; }
     .swatches { bottom:auto; top:auto; position:static; margin:24px auto 0; width:max-content; }
   }
-  .swatches { position:fixed; left:16px; bottom:16px; z-index:200; display:flex; gap:8px; align-items:center; background:#fff; padding:8px 12px; border-radius:999px; box-shadow:0 4px 14px rgba(0,0,0,.12); font-family:"DM Mono", monospace; font-size:12px; }
+  .swatches { position:fixed; left:16px; bottom:16px; z-index:200; display:flex; gap:8px; align-items:center; background:#fff; padding:8px 12px; border-radius:999px; box-shadow:0 4px 14px rgba(0,0,0,.12); font-family:"Nunito", system-ui, sans-serif; font-size:12px; }
   .swatches button { width:30px; height:30px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.2); cursor:pointer; }
   .swatches button[aria-pressed="true"] { box-shadow:0 0 0 2px var(--ink); }
   /* ---- the closed cover reads as a real hardback book ---- */
@@ -721,7 +721,7 @@
   /* ===== About: photo-booth strip ===== */
   .booth { position:relative; width:126px; background:#fffdf8; padding:8px 8px 26px; box-shadow:0 6px 14px rgba(0,0,0,.14); transform:rotate(-4deg); margin:18px 0 0 16px; display:flex; flex-direction:column; gap:6px; }
   .booth img { width:100%; height:110px; object-fit:cover; display:block; }
-  .booth-foot { position:absolute; left:0; right:0; bottom:6px; text-align:center; font-family:"DM Mono", monospace; font-size:10px; letter-spacing:.1em; color:var(--muted); }
+  .booth-foot { position:absolute; left:0; right:0; bottom:6px; text-align:center; font-family:"Nunito", system-ui, sans-serif; font-size:10px; letter-spacing:.1em; color:var(--muted); }
 
   /* ===== Contact: envelope + wax seal ===== */
   #letter.folding { transform-origin:50% 100%; animation: fold 450ms cubic-bezier(.55,0,.25,1) forwards; }
@@ -785,7 +785,7 @@
       background:rgba(250,246,238,.9); padding:18px 22px 20px; border-radius:12px; box-shadow:0 4px 16px rgba(43,35,32,.14); backdrop-filter:blur(4px); }
     .side-name { font-family:"Instrument Serif", serif; font-size:40px; line-height:1; letter-spacing:-.02em; color:var(--ink); text-decoration:none; }
     .side-role { font-family:"Instrument Serif", serif; font-size:17px; color:var(--muted); }
-    .side-cta { margin-top:14px; display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:999px; background:var(--ink); color:var(--pearl); text-decoration:none; font-family:"DM Mono", monospace; font-size:14px; letter-spacing:.04em; transition: transform 160ms var(--ease); }
+    .side-cta { margin-top:14px; display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:999px; background:var(--ink); color:var(--pearl); text-decoration:none; font-family:"Nunito", system-ui, sans-serif; font-size:14px; letter-spacing:.04em; transition: transform 160ms var(--ease); }
     .side-cta:hover, .side-cta:focus-visible { transform:translateY(-2px); }
     .closed.is-opening .side-id { opacity:0; transition: opacity 120ms; }
   }
@@ -868,9 +868,9 @@
   .cmap .route { fill:none; stroke:#c9553e; stroke-width:2.4; stroke-dasharray:6 6; stroke-linecap:round; }
   .cmap .pin { fill:#c9553e; stroke:#fbf7f0; stroke-width:2.5; }
   .cmap .pin-c { fill:#fbf7f0; }
-  .cmap .m-city { font-family:"DM Mono", monospace; font-size:17px; letter-spacing:.08em; fill:#2b2320; paint-order:stroke; stroke:#efe5d3; stroke-width:7px; stroke-linejoin:round; }
+  .cmap .m-city { font-family:"Nunito", system-ui, sans-serif; font-size:17px; letter-spacing:.08em; fill:#2b2320; paint-order:stroke; stroke:#efe5d3; stroke-width:7px; stroke-linejoin:round; }
   .cmap .m-client { font-family:"Nothing You Could Do", cursive; font-size:22px; fill:#2f5f6a; paint-order:stroke; stroke:#efe5d3; stroke-width:7px; stroke-linejoin:round; }
-  .cmap .m-n { font-family:"DM Mono", monospace; font-size:13px; fill:rgba(43,35,32,.6); }
+  .cmap .m-n { font-family:"Nunito", system-ui, sans-serif; font-size:13px; fill:rgba(43,35,32,.6); }
   .cmap figcaption { font-family:"Nothing You Could Do", cursive; font-size:17px; color:#2b2320; margin-top:6px; text-align:center; }
   .cmap-tape { position:absolute; top:-10px; left:50%; width:90px; height:22px; transform:translateX(-50%) rotate(2deg); background:rgba(220,199,164,.85); z-index:2; }
 
@@ -991,10 +991,10 @@
   .cv { list-style:none; margin:6px 0 14px; padding:0; }
   .cv-row { display:grid; grid-template-columns:96px 1fr; gap:14px; padding:8px 0; border-bottom:1px dashed rgba(43,35,32,.25); align-items:baseline; }
   .cv-row:last-child { border-bottom:0; }
-  .cv .yr { font-family:"DM Mono", monospace; font-size:13px; color:#4a3f3a; letter-spacing:.02em; }
+  .cv .yr { font-family:"Nunito", system-ui, sans-serif; font-size:13px; color:#4a3f3a; letter-spacing:.02em; }
   .cv-what { display:flex; flex-direction:column; gap:1px; }
   .cv .org { font-family:"Instrument Serif", Georgia, serif; font-size:21px; line-height:1.15; color:var(--ink); }
-  .cv .role { font-family:"DM Mono", monospace; font-size:14px; line-height:1.4; color:#4a3f3a; }
+  .cv .role { font-family:"Nunito", system-ui, sans-serif; font-size:14px; line-height:1.4; color:#4a3f3a; }
   @media (max-width:640px){ .about-mid { grid-template-columns:1fr; } .cv-row { grid-template-columns:82px 1fr; } }
 
   /* compact CV rows so both pages fit */
@@ -1013,6 +1013,18 @@
   /* cover buttons: exactly the card's width, two equal halves, aligned to the card edges */
   .sb-actions.one { padding:0 !important; gap:12px !important; justify-content:stretch !important; }
   .sb-actions.one .ticket, .sb-actions.one .ticket.primary { flex:1 1 0 !important; min-width:0; padding:14px 10px !important; justify-content:center !important; text-align:center; white-space:nowrap; transform:none !important; }
+
+  /* Nunito: a touch heavier than the old typewriter font so labels and buttons hold their own */
+  body { font-family:"Nunito", system-ui, sans-serif; }
+  .tab, .sidetab, .ticket, .btn, .go, .label, .badge, .lbl { font-weight:700; }
+  .page p, .bcard blockquote { font-weight:500; }
+  .cv .yr, .foot span, .pr { font-variant-numeric: tabular-nums; }
+
+  .tab[aria-current="page"] { font-weight:800 !important; }
+
+  /* cover buttons: smaller, equal, centred as a pair */
+  .sb-actions.one { justify-content:center !important; gap:12px !important; }
+  .closed .front .sb-actions.one .ticket, .closed .front .sb-actions.one .ticket.primary { flex:0 0 146px !important; width:146px !important; min-width:0 !important; max-width:146px !important; min-height:38px !important; padding:8px 8px !important; font-size:12px !important; box-shadow:0 0 0 3px #fffdf8, 0 3px 8px rgba(0,0,0,.18) !important; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
