@@ -1205,7 +1205,7 @@ function initBook(k){
   if (wide) { document.getElementById('book').style.width = (2 * w) + 'px'; document.getElementById('tabs').style.maxWidth = (2 * w) + 'px'; }
   book = new St.PageFlip(el, { width:w, height:h, size:'fixed', minWidth:280, maxWidth:w, minHeight:h, maxHeight:h,
     showCover:false, usePortrait:!wide, autoSize:true, maxShadowOpacity:0.35, flippingTime:650, drawShadow:true,
-    disableFlipByClick:true, clickEventForward:true, mobileScrollSupport:true, swipeDistance:40, startPage: order.indexOf(k) * 2 });
+    disableFlipByClick:true, clickEventForward:true, mobileScrollSupport:true, showPageCorners:false, swipeDistance:40, startPage: order.indexOf(k) * 2 });
   book.loadFromHTML(el.querySelectorAll('.page')); setTimeout(initHero);
   // when a page is turned by dragging a corner, keep the address bar and the tabs in sync
   book.on('flip', e => {
