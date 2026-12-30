@@ -14,7 +14,7 @@
   button, input, textarea, select { font-family:inherit; }
   .strip { font-family:"Nunito", system-ui, sans-serif; }
   body { margin:0; background:var(--pearl); color:var(--ink); font-family:"Nunito", system-ui, sans-serif; font-size:16px; overflow-x:hidden; }
-  :focus-visible { outline:3px solid var(--slate); outline-offset:3px; border-radius:4px; }
+  :focus-visible { outline:3px solid var(--ink); outline-offset:3px; border-radius:4px; }
   .skip { position:absolute; left:-9999px; } .skip:focus { left:16px; top:8px; background:#fff; padding:8px 12px; z-index:100; }
   .proto { text-align:center; font-size:13px; color:var(--muted); margin:12px 16px 0; }
 
@@ -1025,7 +1025,7 @@
 
   /* cover buttons: smaller, equal, centred as a pair */
   .sb-actions.one { justify-content:center !important; gap:12px !important; }
-  .closed .front .sb-actions.one .ticket, .closed .front .sb-actions.one .ticket.primary { flex:0 0 146px !important; width:146px !important; min-width:0 !important; max-width:146px !important; min-height:38px !important; padding:8px 8px !important; font-size:12px !important; box-shadow:0 0 0 3px #fffdf8, 0 3px 8px rgba(0,0,0,.18) !important; }
+  .closed .front .sb-actions.one .ticket, .closed .front .sb-actions.one .ticket.primary { flex:0 0 146px !important; width:146px !important; min-width:0 !important; max-width:146px !important; min-height:44px !important; padding:8px 8px !important; font-size:12px !important; box-shadow:0 0 0 3px #fffdf8, 0 3px 8px rgba(0,0,0,.18) !important; }
 
   /* ---- phones: a Menu button opens the tabs as a stacked list of index tabs ---- */
   .menu-btn { display:none; }
@@ -1203,7 +1203,7 @@ function placeSide(){
   el.style.left = Math.round(r.left - gap - w) + 'px'; el.style.top = Math.round(r.top + window.scrollY - window.scrollY) + 'px';
 }
 window.addEventListener('resize', placeSide);
-matchMedia('(max-width:1023px)').addEventListener('change', () => location.reload());
+matchMedia('(max-width:1023px)').addEventListener('change', () => { saveLetter(); location.reload(); });
 let _rz; window.addEventListener('resize', () => { clearTimeout(_rz); _rz = setTimeout(() => { if (!isPhone() && window.book && book.getOrientation) { const {w,h} = bookSize(); const cur = book.getCurrentPageIndex(); book.update && book.update(); } }, 250); });
 window.addEventListener('scroll', placeSide, { passive:true });
 
@@ -1214,15 +1214,17 @@ function slapStickers(){ try { if (sessionStorage.getItem('slapped')) return; se
 
 // fit the closed cover to the screen height (never smaller than designed, at most 1.4x)
 function alignClosed(){ if (isPhone()) return; const tabs = document.getElementById('tabs').getBoundingClientRect(); const desired = tabs.bottom - 14; const front = document.querySelector('.closed .front'); if (!front || document.getElementById('closed').classList.contains('hidden')) return; document.documentElement.style.setProperty('--closed-nudge','0px'); const now = front.getBoundingClientRect().top; document.documentElement.style.setProperty('--closed-nudge', Math.round(desired - now) + 'px'); }
-function bookSize(){ let h = Math.max(560, Math.min(780, window.innerHeight - 170)); let w = Math.round(h * 0.72);
+function bookSize(minH = 740){ let h = Math.max(minH, Math.min(780, window.innerHeight - 170)); // under 740 the page content no longer fits; short screens scroll instead
+  let w = Math.round(h * 0.72);
   const side = 100; // room for the name panel on one side, tabs on the other
   const maxW = Math.floor((window.innerWidth - 2*side) / 2);
-  if (w > maxW) { w = Math.max(380, maxW); h = Math.round(w / 0.72); }
+  if (w > maxW) { w = Math.max(380, maxW); }
   return { h, w }; }
 // the closed book is exactly one page of the open book (plus its cover board), so it doesn't change size when it opens
+// (except on short screens, where the cover stays small enough to keep its buttons in view)
 function fitCover(){
   if (isPhone()) { document.documentElement.style.removeProperty('--cover-scale'); document.documentElement.style.removeProperty('--front-h'); return; }
-  const { h, w } = bookSize(), naturalW = 440, sc = (w + 28) / naturalW;
+  const { h, w } = bookSize(560), naturalW = 440, sc = (w + 28) / naturalW;
   document.documentElement.style.setProperty('--cover-scale', sc.toFixed(4));
   document.documentElement.style.setProperty('--front-h', ((h + 28) / sc).toFixed(1) + 'px');
 }
@@ -1324,10 +1326,10 @@ const S = {
         <span class="tape" style="left:42%; top:-11px; transform:rotate(2deg)" aria-hidden="true"></span>
         <h1 class="q" id="q">what do you need?</h1>
         <div class="strips">
-          <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>Understand my users</span></button>
-          <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>A new design</span></button>
-          <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>UX redesign</span></button>
-          <button type="button" class="strip" aria-pressed="false" onclick="tear(this)"><span>Not sure yet</span></button>
+          <button type="button" class="strip" aria-label="Understand my users" aria-pressed="false" onclick="tear(this)"><span>Understand my users</span></button>
+          <button type="button" class="strip" aria-label="A new design" aria-pressed="false" onclick="tear(this)"><span>A new design</span></button>
+          <button type="button" class="strip" aria-label="UX redesign" aria-pressed="false" onclick="tear(this)"><span>UX redesign</span></button>
+          <button type="button" class="strip" aria-label="Not sure yet" aria-pressed="false" onclick="tear(this)"><span>Not sure yet</span></button>
         </div>
       </div>
       <p class="hint">Tear off what you need.</p>
@@ -1336,12 +1338,12 @@ const S = {
       <div class="label">A letter to Vera</div>
       <form class="letter" id="letter" novalidate onsubmit="send(event)">
         <div class="re" id="picked" aria-live="polite"><span class="lbl">Re:</span><span class="none">—</span></div>
-        <div class="ln"><label for="n">From: *</label><input type="text" id="n" required autocomplete="name" placeholder="Type your name"></div>
+        <div class="ln"><label for="n">From: *</label><input type="text" id="n" aria-describedby="n-err" required autocomplete="name" placeholder="Type your name"></div>
         <div class="err" id="n-err"></div>
-        <div class="ln"><label for="e">Email: *</label><input id="e" type="email" required autocomplete="email" placeholder="you@company.com"></div>
+        <div class="ln"><label for="e">Email: *</label><input id="e" aria-describedby="e-err" type="email" required autocomplete="email" placeholder="you@company.com"></div>
         <div class="err" id="e-err"></div>
         <label for="m">Dear Vera, *</label>
-        <textarea id="m" required placeholder="What's going on with your product? What would you like to change?"></textarea>
+        <textarea id="m" aria-describedby="m-err" required placeholder="What's going on with your product? What would you like to change?"></textarea>
         <div class="help">A few sentences is plenty.</div>
         <div class="err" id="m-err"></div>
         <button class="btn" id="sendbtn">Send mail</button>
@@ -1368,7 +1370,7 @@ function pageHTML(k, side){
                       : `<a class="turn next" href="#cover" aria-label="Close the notebook"><span class="lbl">Close</span><span class="arr" aria-hidden="true">↺</span></a>`;
   return `<div class="page right" data-k="${k}">${s.right}<div class="foot"><span>${String(i*2+2).padStart(2,'0')}</span>${nextA}</div></div>`;
 }
-let book = null, syncing = false, pending = null;
+let book = null, syncing = false, pending = null, opening = 0;
 function goToPage(target){
   if (reduce()) { book.turnToPage(target); return; }
   if (book.getState() !== 'read') { pending = target; return; }
@@ -1393,30 +1395,59 @@ function padHTML(k){
     </nav></article>`;
 }
 function initPad(k){
-  document.getElementById('flip').innerHTML = '<div class="pad" id="pad"><div class="padtop" aria-hidden="true"><span class="padrings"></span></div><div class="padstack" id="padstack">' + padHTML(k) + '</div></div>';
+  document.getElementById('flip').innerHTML = '<div class="pad" id="pad"><div class="padtop" aria-hidden="true"><span class="padrings"></span></div><div class="padstack" id="padstack"></div></div>';
   const rings = document.querySelector('.padrings'); for (let i = 0; i < 11; i++) rings.appendChild(document.createElement('i'));
-  pad = document.getElementById('padstack'); markTab(k); setTimeout(initHero);
+  pad = document.getElementById('padstack'); pad.appendChild(padSheet(k)); markTab(k); setTimeout(initHero);
 }
+// the contact sheet is built once and reused, so a half-written letter (or the thank-you note) survives a page turn
+let contactSheet = null;
+function padSheet(k){
+  if (k === 'contact' && contactSheet) return contactSheet;
+  const el = document.createRange().createContextualFragment(padHTML(k)).firstElementChild;
+  if (k === 'contact') { contactSheet = el; restoreLetter(el); }
+  return el;
+}
+function settle(sheet){ sheet.classList.remove('flip-up','flip-down'); sheet.onanimationend = null; }
 function padGo(k){
   const old = pad.querySelector('.padpage:last-child'), fwd = order.indexOf(k) > order.indexOf(old.dataset.k);
-  const fresh = document.createRange().createContextualFragment(padHTML(k)).firstElementChild;
-  markTab(k); setTimeout(initHero);
-  if (reduce() && !isPhone() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { old.replaceWith(fresh); window.scrollTo({top:0}); return; }
+  // a quick there-and-back can leave a sheet from the previous turn: only one may stay
+  pad.querySelectorAll('.padpage').forEach(p => { if (p !== old) p.remove(); });
+  settle(old); markTab(k); setTimeout(initHero);
+  if (old.dataset.k === k) { window.scrollTo({top:0}); return; }
+  const fresh = padSheet(k); settle(fresh);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { old.replaceWith(fresh); if (k === 'contact') renderPicked(); window.scrollTo({top:0}); return; }
   if (fwd) {
     // going forward: the current sheet flips up over the spiral, revealing the next one underneath
     pad.insertBefore(fresh, old); old.classList.add('flip-up');
-    old.addEventListener('animationend', () => old.remove(), { once:true });
+    old.onanimationend = e => { if (e.target === old) { settle(old); old.remove(); } };
   } else {
     // going back: the previous sheet flips down from the spiral onto the pad
     fresh.classList.add('flip-down'); pad.appendChild(fresh);
-    fresh.addEventListener('animationend', () => { fresh.classList.remove('flip-down'); old.remove(); }, { once:true });
+    fresh.onanimationend = e => { if (e.target === fresh) { settle(fresh); old.remove(); } };
   }
+  if (k === 'contact') renderPicked();
   document.getElementById('pad').scrollIntoView({ block:'start', behavior:'smooth' });
+}
+// switching between the pad and the book reloads the page: carry the letter across (this tab only)
+function saveLetter(){
+  const root = pad ? contactSheet : document; if (!root || !root.querySelector('#letter')) return;
+  const v = id => root.querySelector('#' + id).value;
+  try { sessionStorage.setItem('letter', JSON.stringify({ n:v('n'), e:v('e'), m:v('m'), sent:!!window.requestSent,
+    picked:[...root.querySelectorAll('.strip[aria-pressed="true"]')].map(x => x.textContent.trim()) })); } catch(e) {}
+}
+function restoreLetter(root){
+  let d = null; try { d = JSON.parse(sessionStorage.getItem('letter')); sessionStorage.removeItem('letter'); } catch(e) {}
+  if (!d) return;
+  ['n','e','m'].forEach(id => root.querySelector('#' + id).value = d[id]);
+  root.querySelectorAll('.strip').forEach(x => x.setAttribute('aria-pressed', String(d.picked.includes(x.textContent.trim()))));
+  renderPicked(false, root);
+  if (d.sent) { showThanks(root); lockRequest(root); }
 }
 function initBook(k){
   if (isPhone()) { initPad(k); return; }
   const el = document.getElementById('flip');
   el.innerHTML = order.map(x => pageHTML(x,'left') + pageHTML(x,'right')).join('');
+  restoreLetter(el);
   if (!window.St) { el.innerHTML = '<p style="padding:40px">Could not load the page-turn library.</p>'; return; }
   const { h, w } = bookSize();
   const wide = window.innerWidth > 820;
@@ -1455,10 +1486,12 @@ function openTo(k){
     spread.focus({ preventScroll:true }); requestAnimationFrame(placeSide); };
   if (reduce()) { reveal(); return; }
   document.body.classList.add('side-turning'); setTimeout(() => document.body.classList.remove('side-turning'), 520);
-  closedEl.classList.add('is-opening'); front.classList.add('opening'); setTimeout(reveal, 420);
+  closedEl.classList.add('is-opening'); front.classList.add('opening'); opening = setTimeout(() => { opening = 0; reveal(); }, 420);
 }
 function show(k){
   if (syncing) { syncing = false; return; }
+  // a second move while the cover is still opening: start over from the cover
+  if (opening) { clearTimeout(opening); opening = 0; closedEl.classList.remove('is-opening'); front.classList.remove('opening'); cur = 'cover'; }
   if (k === '' || k === 'cover') { showClosed(); return; }
   if (!S[k]) k = 'home';
   if (k === cur) return;
@@ -1477,14 +1510,17 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft' && i > 0) { location.hash = all[i-1]; }
 });
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+// "Skip to content" moves focus, it is not a page in the book
+document.querySelector('a[href="#main"]').addEventListener('click', e => { e.preventDefault(); const t = cur === 'cover' ? closedEl : spread; if (!t.hasAttribute('tabindex')) t.tabIndex = -1; t.focus(); });
 // landing on the site with no section shows the closed notebook; deep links open straight to their page
 show(location.hash.slice(1));
 
 function stage(b){ const open = b.getAttribute('aria-expanded') === 'true'; b.closest('.proc').querySelectorAll('.st-row').forEach(x => x.setAttribute('aria-expanded','false')); b.setAttribute('aria-expanded', String(!open)); }
 // tear-off strips: pick as many needs as you like; each lands on the letter as its own tab
 function pickedTags(){ return [...document.querySelectorAll('.strip[aria-pressed="true"]')].map(s => s.textContent.trim()); }
-function renderPicked(focusName){
-  const box = document.getElementById('picked'), tags = pickedTags();
+function renderPicked(focusName, root = document){
+  const box = root.querySelector('#picked'), tags = [...root.querySelectorAll('.strip[aria-pressed="true"]')].map(s => s.textContent.trim());
+  if (!box || window.requestSent) return;
   box.innerHTML = '<span class="lbl">Re:</span>' + (tags.length ? '<span class="tags">' + tags.map(t => `<span class="tab-on-letter">${t}<button type="button" aria-label="Remove ${t}" onclick="untear(this)">×</button></span>`).join('') + '</span>' : '<span class="none">—</span>');
   if (focusName) document.getElementById('n').focus({ preventScroll:true });
 }
@@ -1493,7 +1529,7 @@ function tear(el){
   if (el.getAttribute('aria-pressed') === 'true') { el.setAttribute('aria-pressed','false'); renderPicked(); return; } // tap the stub again to put it back
   const label = el.textContent.trim(), from = el.getBoundingClientRect(), box = document.getElementById('picked');
   el.setAttribute('aria-pressed','true'); el.blur();
-  const land = () => renderPicked(pickedTags().length === 1 && !document.getElementById('n').value);
+  const land = () => renderPicked(!isPhone() && pickedTags().length === 1 && !document.getElementById('n').value);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { land(); return; }
   const to = box.getBoundingClientRect();
   const f = document.createElement('div'); f.className = 'flying';
@@ -1512,6 +1548,10 @@ function untear(btn){
   document.querySelectorAll('.strip').forEach(s => { if (!label || s.textContent.trim() === label) s.setAttribute('aria-pressed','false'); });
   renderPicked();
 }
+function showThanks(root){
+  root.querySelector('#letter').style.display = 'none'; root.querySelector('#envelope').style.display = 'none';
+  const t = root.querySelector('#typed'); t.innerHTML = "Thanks, I'll get back to you as soon as possible. — V.<span class=\"more-q\">More questions? <a class=\"go\" href=\"mailto:vera@tinkertank.no\">vera@tinkertank.no</a></span>"; t.classList.add('show');
+}
 function send(e){
   e.preventDefault();
   if (window.requestSent) return;
@@ -1522,8 +1562,8 @@ function send(e){
   if (firstBad) { firstBad.focus(); return; }
   const b = document.getElementById('sendbtn'); b.disabled = true; b.textContent = 'Sending…';
   lockRequest();
-  const env = document.getElementById('envelope'), t = document.getElementById('typed');
-  const thanks = () => { f.style.display='none'; env.style.display='none'; t.innerHTML = "Thanks, I'll get back to you as soon as possible. — V.<span class=\"more-q\">More questions? <a class=\"go\" href=\"mailto:vera@tinkertank.no\">vera@tinkertank.no</a></span>"; t.classList.add('show'); };
+  const env = document.getElementById('envelope');
+  const sheet = f.parentElement, thanks = () => showThanks(sheet);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { f.style.display='none'; thanks(); return; }
   // 1 the letter folds down into the envelope, 2 the flap closes, 3 the wax seal is pressed, 4 the envelope slides away, 5 thanks
   f.classList.add('folding'); env.classList.add('env-show');
@@ -1572,12 +1612,12 @@ function svcRow(b){ const open = b.getAttribute('aria-expanded') === 'true'; b.c
 })();
 
 // after a request is sent, the "what do you need?" strips can't be changed any more
-function lockRequest(){
+function lockRequest(root = document){
   window.requestSent = true;
-  document.querySelectorAll('.flyer').forEach(f => f.classList.add('is-sent'));
-  document.querySelectorAll('.strip').forEach(st => { st.disabled = true; st.setAttribute('aria-disabled','true'); st.tabIndex = -1; });
-  document.querySelectorAll('#picked button').forEach(b => b.remove());
-  document.querySelectorAll('.hint').forEach(h => { if (/Tear off/.test(h.textContent)) h.textContent = 'Request sent. Thanks!'; });
+  root.querySelectorAll('.flyer').forEach(f => f.classList.add('is-sent'));
+  root.querySelectorAll('.strip').forEach(st => { st.disabled = true; st.setAttribute('aria-disabled','true'); st.tabIndex = -1; });
+  root.querySelectorAll('#picked button').forEach(b => b.remove());
+  root.querySelectorAll('.hint').forEach(h => { if (/Tear off/.test(h.textContent)) h.textContent = 'Request sent. Thanks!'; });
 }
 // if the page is rebuilt (resize, turning back), keep it locked
 new MutationObserver(() => { if (window.requestSent && document.querySelector('.strip:not([disabled])')) lockRequest(); }).observe(document.body, { childList:true, subtree:true });
